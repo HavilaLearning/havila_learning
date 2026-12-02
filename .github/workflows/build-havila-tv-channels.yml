@@ -550,9 +550,9 @@ jobs:
           if catalog.get("version") != 6:
               raise SystemExit("Canonical JSON version must be 6")
 
-          if len(channels) != 260:
+          if len(channels) != 254:
               raise SystemExit(
-                  f"Expected 260 JSON channels; found {len(channels)}"
+                  f"Expected 254 JSON channels; found {len(channels)}"
               )
 
           ids = []
@@ -586,9 +586,9 @@ jobs:
           # Validate generated Kotlin catalog entry count.
           entries = re.findall(r"(?m)^\s{8}c\(\"", s)
 
-          if len(entries) != 260:
+          if len(entries) != 254:
               raise SystemExit(
-                  f"Expected 260 Kotlin channel entries; found {len(entries)}"
+                  f"Expected 254 Kotlin channel entries; found {len(entries)}"
               )
 
           # Parse CategoryDef blocks, including multiline definitions.
@@ -791,8 +791,8 @@ jobs:
               f"{len(set(individual_logos))}"
           )
 
-          print("JSON catalog: 260 channels validated")
-          print("Kotlin catalog: 260 entries validated")
+          print("JSON catalog: 254 channels validated")
+          print("Kotlin catalog: 254 entries validated")
           print("Official categories: 7")
           print("Category logos: 7")
           print("Category backgrounds: 35")
