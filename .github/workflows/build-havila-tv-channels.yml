@@ -703,44 +703,17 @@ jobs:
                   f"CategoryDef mismatch: {sorted(definitions)}"
               )
 
-          # Validate MainActivity category background mapping.
-          start = m.find("private fun categoryBackgrounds")
-
-          if start < 0:
-              raise SystemExit("categoryBackgrounds function not found")
-
-          background_block = m[start:]
-
+          # Backgrounds are owned and validated in CategoryDef.
+          # Do not look for a duplicate categoryBackgrounds function in MainActivity.
           for category, resource in required.items():
-              match = re.search(
-                  rf'"{re.escape(category)}"\s*->\s*listOf\(([^)]*)\)',
-                  background_block
-              )
-
-              if not match:
-                  raise SystemExit(
-                      f"Missing background mapping: {category}"
-                  )
-
-              found = re.findall(
-                  r"R\.drawable\.([A-Za-z0-9_]+)",
-                  match.group(1)
-              )
-
               expected = [
                   f"{resource}_{i:02d}" for i in range(1, 6)
               ]
 
-              if found != expected:
-                  raise SystemExit(
-                      f"Incorrect backgrounds for {category}: {found}"
-                  )
-
-              # Validate logo and five backgrounds exist.
               for name in [resource] + expected:
                   if not (drawable / f"{name}.xml").is_file():
                       raise SystemExit(
-                          f"Missing drawable resource: {name}.xml"
+                          f"Missing drawable resource for {category}: {name}.xml"
                       )
 
           # Validate category carousel remains inside CategoryContent.
