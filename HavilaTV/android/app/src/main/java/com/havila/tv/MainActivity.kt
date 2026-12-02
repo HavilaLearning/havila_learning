@@ -199,7 +199,7 @@ private fun DashboardContent(context: Context, menuRequester: FocusRequester, se
 
 @Composable
 private fun HomeContent(context: Context, menuRequester: FocusRequester, onCategorySelected: (Int) -> Unit) {
-    val featuredChannels = remember { ChannelRepository.channels.filter { it.id in featuredMozambiqueIds && hasPlayableSource(it) } }
+    val featuredChannels = remember { ChannelRepository.channels.filter { isFeaturedMozambiqueChannel(it) && hasPlayableSource(it) }.sortedBy { featuredChannelPriority(it.name) } }
     Column(Modifier.fillMaxSize().padding(start = 20.dp, top = 8.dp)) {
         SectionTitle("PRINCIPAIS CANAIS DE MOÇAMBIQUE")
         LazyRow(Modifier.fillMaxWidth().focusGroup(), horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(end = 20.dp)) { items(featuredChannels, key = { it.id }) { channel -> FeaturedChannelCard(channel, context, menuRequester) } }
@@ -229,7 +229,7 @@ private fun CategoryContent(context: Context, menuRequester: FocusRequester, ini
     LaunchedEffect(category.name, selectedSubcategory, channels) { awaitFrame(); awaitFrame(); runCatching { if (channels.isNotEmpty()) firstChannelRequester.requestFocus() } }
 
     var backgroundIndex by remember(category.name) { mutableStateOf(0) }
-    val backgrounds = categoryBackgrounds(category)
+    val backgrounds = category.backgroundRes
     LaunchedEffect(category.name) { while (true) { kotlinx.coroutines.delay(5_000); backgroundIndex = (backgroundIndex + 1) % backgrounds.size } }
 
     Box(Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp))) {
@@ -402,6 +402,23 @@ private fun displaySubcategory(value: String): String = when (value) {
     "News" -> "Notícias"; "Weather" -> "Meteorologia"; "Business" -> "Negócios"; "Legislative" -> "Legislativo"; "Public" -> "Serviço Público"; "General" -> "Geral"; "Sports" -> "Desporto"; "Auto" -> "Automobilismo"; "Outdoor" -> "Ar Livre"; "Religious" -> "Religioso"; "Movies" -> "Filmes"; "Series" -> "Séries"; "Classic" -> "Clássicos"; "Kids" -> "Infantil"; "Animation" -> "Animação"; "Music" -> "Música"; "Entertainment" -> "Entretenimento"; "Comedy" -> "Comédia"; "Interactive" -> "Interativo"; "Relax" -> "Relaxamento"; "Family" -> "Família"; "Culture" -> "Cultura"; "Documentary" -> "Documentários"; "Education" -> "Educação"; "Science" -> "Ciência"; "Lifestyle" -> "Estilo de vida"; "Cooking" -> "Culinária"; "Travel" -> "Viagens"; "Shop" -> "Compras"; else -> value
 }
 
+private fun isFeaturedMozambiqueChannel(channel: Channel): Boolean {
+    val name = channel.name.lowercase()
+    return name.contains("tvm") ||
+        Regex("""\\bstv\\b""").containsMatchIn(name) ||
+        name.contains("miramar")
+}
+
+private fun featuredChannelPriority(name: String): Int {
+    val value = name.lowercase()
+    return when {
+        value.contains("tvm") -> 0
+        Regex("""\\bstv\\b""").containsMatchIn(value) -> 1
+        value.contains("miramar") -> 2
+        else -> 3
+    }
+}
+
 private fun channelsFor(category: String, subcategory: String): List<Channel> = ChannelRepository.channels.filter { it.category == category && it.subcategory == subcategory && hasPlayableSource(it) }
 private fun hasPlayableSource(channel: Channel): Boolean = channel.streamUrl?.let(PlaylistResolver::isDirectMediaUrl) == true || channel.playlistUrls.isNotEmpty()
 
@@ -415,18 +432,3 @@ private fun openChannel(context: Context, channel: Channel) {
     context.startActivity(intent)
 }
 
-/*
- * Five rotating slots are provided for every category. The current branch has
- * nine bundled Mozambique images; these are used as the safe compile-time
- * fallback until the five category-specific image files are committed.
- */
-private fun categoryBackgrounds(category: CategoryDefinition): List<Int> = when (category.name) {
-    "Notícias" -> listOf(R.drawable.noticias_01, R.drawable.noticias_02, R.drawable.noticias_03, R.drawable.noticias_04, R.drawable.noticias_05)
-    "Desporto" -> listOf(R.drawable.desporto_01, R.drawable.desporto_02, R.drawable.desporto_03, R.drawable.desporto_04, R.drawable.desporto_05)
-    "Religião" -> listOf(R.drawable.gospel_01, R.drawable.gospel_02, R.drawable.gospel_03, R.drawable.gospel_04, R.drawable.gospel_05)
-    "Filmes" -> listOf(R.drawable.filmes_01, R.drawable.filmes_02, R.drawable.filmes_03, R.drawable.filmes_04, R.drawable.filmes_05)
-    "Música" -> listOf(R.drawable.musica_01, R.drawable.musica_02, R.drawable.musica_03, R.drawable.musica_04, R.drawable.musica_05)
-    "Descobrir" -> listOf(R.drawable.havila_kids_01, R.drawable.havila_kids_02, R.drawable.havila_kids_03, R.drawable.havila_kids_04, R.drawable.havila_kids_05)
-    "Família" -> listOf(R.drawable.familia_01, R.drawable.familia_02, R.drawable.familia_03, R.drawable.familia_04, R.drawable.familia_05)
-    else -> listOf(R.drawable.mozambique_baia_maputo)
-}
