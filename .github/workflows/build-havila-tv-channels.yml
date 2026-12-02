@@ -420,7 +420,7 @@ jobs:
           pos = 0
 
           while True:
-              start = text.find("CategoryDef(", pos)
+              start = text.find('CategoryDef("', pos)
 
               if start < 0:
                   break
@@ -624,7 +624,7 @@ jobs:
           pos = 0
 
           while True:
-              start = t.find("CategoryDef(", pos)
+              start = t.find('CategoryDef("', pos)
 
               if start < 0:
                   break
