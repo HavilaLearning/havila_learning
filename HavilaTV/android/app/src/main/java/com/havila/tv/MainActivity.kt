@@ -405,7 +405,7 @@ private fun displaySubcategory(value: String): String = when (value) {
 private fun isFeaturedMozambiqueChannel(channel: Channel): Boolean {
     val name = channel.name.lowercase()
     return name.contains("tvm") ||
-        Regex("""\\bstv\\b""").containsMatchIn(name) ||
+        Regex("""\bstv\b""").containsMatchIn(name) ||
         name.contains("miramar")
 }
 
@@ -413,7 +413,7 @@ private fun featuredChannelPriority(name: String): Int {
     val value = name.lowercase()
     return when {
         value.contains("tvm") -> 0
-        Regex("""\\bstv\\b""").containsMatchIn(value) -> 1
+        Regex("""\bstv\b""").containsMatchIn(value) -> 1
         value.contains("miramar") -> 2
         else -> 3
     }
