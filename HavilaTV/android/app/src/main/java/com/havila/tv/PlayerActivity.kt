@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
+import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.activity.ComponentActivity
@@ -16,6 +17,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.MimeTypes
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.exoplayer.dash.DashMediaSource
 import androidx.media3.datasource.DefaultHttpDataSource
@@ -43,6 +45,7 @@ class PlayerActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         enterImmersiveTvMode()
         liveChannels = ChannelRepository.channels.filter(::hasPlayableSource)
         openRequestedChannel(intent)
@@ -128,7 +131,18 @@ class PlayerActivity : ComponentActivity() {
                     MimeTypes.APPLICATION_MPD -> setMimeType(MimeTypes.APPLICATION_MPD)
                 }
             }.build()
-            val newPlayer = ExoPlayer.Builder(this).build()
+            val loadControl = DefaultLoadControl.Builder()
+                .setBufferDurationsMs(
+                    15_000,
+                    60_000,
+                    2_500,
+                    5_000
+                )
+                .setPrioritizeTimeOverSizeThresholds(true)
+                .build()
+            val newPlayer = ExoPlayer.Builder(this)
+                .setLoadControl(loadControl)
+                .build()
             newPlayer.addListener(object : Player.Listener {
                 override fun onPlaybackStateChanged(playbackState: Int) {
                     if (playbackState == Player.STATE_READY) playbackFailed = false
@@ -150,14 +164,6 @@ class PlayerActivity : ComponentActivity() {
             }
             val root = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
             root.addView(newPlayerView, FrameLayout.LayoutParams(-1, -1))
-            val info = TextView(this).apply {
-                text = "HAVILA TV  |  $name"
-                setTextColor(Color.WHITE)
-                textSize = 14f
-                setBackgroundColor(Color.argb(150, 0, 0, 0))
-                setPadding(20, 10, 20, 10)
-            }
-            root.addView(info, FrameLayout.LayoutParams(-2, -2).apply { leftMargin = 28; topMargin = 28 })
             player = newPlayer
             playerView = newPlayerView
             setContentView(root)
@@ -273,6 +279,7 @@ class PlayerActivity : ComponentActivity() {
         resolveJob?.cancel()
         playerScope.cancel()
         releasePlayerOnly()
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         super.onDestroy()
     }
 }
