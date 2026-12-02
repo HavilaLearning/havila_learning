@@ -1,3 +1,4 @@
+
 name: Havila TV — Repair, Validate & Build
 
 on:
@@ -12,110 +13,824 @@ permissions:
 jobs:
   repair-validate-build:
     runs-on: ubuntu-latest
+
     steps:
+      # --------------------------------------------------
+      # 1. Checkout
+      # --------------------------------------------------
       - name: Checkout
         uses: actions/checkout@v4
         with:
           ref: fix-havila-tv-channels
           fetch-depth: 1
 
-      - name: Ensure category logos and five-image carousel assets
+      # --------------------------------------------------
+      # 2. Generate Kotlin catalog from canonical JSON
+      # --------------------------------------------------
+      - name: Regenerate ChannelRepository from canonical JSON
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+          from textwrap import dedent
+
+          src = Path("HavilaTV/catalog/channels.json")
+          out = Path("HavilaTV/android/app/src/main/java/com/havila/tv/ChannelRepository.kt")
+
+          if not src.is_file():
+              raise SystemExit(f"Canonical catalog not found: {src}")
+
+          data = json.loads(src.read_text(encoding="utf-8"))
+          channels = data.get("channels", [])
+
+          OFFICIAL = {
+              "Notícias", "Desporto", "Religião", "Filmes",
+              "Música", "Descobrir", "Família"
+          }
+
+          VALID_SUBS = {
+              "Notícias": {"Notícias", "Negócios", "Legislativo", "Público", "Meteorologia"},
+              "Desporto": {"Desporto", "Outdoor", "Auto"},
+              "Religião": {"Religião"},
+              "Filmes": {"Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"},
+              "Música": {"Música"},
+              "Descobrir": {"Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"},
+              "Família": {"Família", "Crianças", "Animação", "Culinária"}
+          }
+
+          problems = []
+
+          if data.get("version") != 6:
+              problems.append(
+                  f"Expected catalog version 6; found {data.get('version')}"
+              )
+
+          if len(channels) != 260:
+              problems.append(
+                  f"Expected 260 channels; found {len(channels)}"
+              )
+
+          ids = []
+
+          for i, channel in enumerate(channels, 1):
+              for key in ("id", "name", "category", "subcategory", "streamUrl"):
+                  if not str(channel.get(key, "")).strip():
+                      problems.append(f"Channel {i}: empty field '{key}'")
+
+              category = channel.get("category")
+              subcategory = channel.get("subcategory")
+
+              if category not in OFFICIAL:
+                  problems.append(
+                      f"Channel {i}: invalid category '{category}'"
+                  )
+              elif subcategory not in VALID_SUBS[category]:
+                  problems.append(
+                      f"Channel {i}: invalid subcategory '{subcategory}' "
+                      f"for '{category}'"
+                  )
+
+              ids.append(channel.get("id"))
+
+          if len(ids) != len(set(ids)):
+              problems.append("Duplicate channel IDs found")
+
+          if problems:
+              raise SystemExit(
+                  "Catalog validation failed:\n- " + "\n- ".join(problems)
+              )
+
+          def esc(value):
+              return (
+                  str(value)
+                  .replace("\\", "\\\\")
+                  .replace('"', '\\"')
+                  .replace("$", "\\$")
+                  .replace("\n", "\\n")
+                  .replace("\r", "\\r")
+                  .replace("\t", "\\t")
+              )
+
+          lines = []
+
+          for channel in channels:
+              args = [
+                  f'"{esc(channel[key])}"'
+                  for key in (
+                      "id", "name", "category",
+                      "subcategory", "streamUrl"
+                  )
+              ]
+
+              logo = str(channel.get("logoUrl", "")).strip()
+
+              if logo:
+                  args.append(f'"{esc(logo)}"')
+
+              lines.append("        c(" + ", ".join(args) + "),")
+
+          header = dedent("""\
+          package com.havila.tv
+
+          /**
+           * Catálogo Havila TV gerado automaticamente a partir de channels.json.
+           * Não editar manualmente.
+           */
+          object ChannelRepository {
+              private fun c(
+                  id: String,
+                  name: String,
+                  category: String,
+                  subcategory: String,
+                  streamUrl: String,
+                  logoUrl: String? = null
+              ) = Channel(
+                  id = id,
+                  name = name,
+                  category = category,
+                  description = subcategory,
+                  streamUrl = streamUrl,
+                  isLive = true,
+                  logoUrl = logoUrl,
+                  aliases = listOf(name),
+                  subcategory = subcategory
+              )
+
+              val channels = listOf(
+          """)
+
+          footer = dedent("""\
+              )
+
+              fun byCategory(category: String): List<Channel> =
+                  channels.filter { it.category == category }
+
+              fun bySubcategory(category: String, subcategory: String): List<Channel> =
+                  channels.filter {
+                      it.category == category && it.subcategory == subcategory
+                  }
+          }
+          """)
+
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_text(
+              header + "\n".join(lines) + "\n" + footer + "\n",
+              encoding="utf-8"
+          )
+
+          print(
+              f"Generated catalog version {data['version']}: "
+              f"{len(channels)} channels"
+          )
+
+      # --------------------------------------------------
+      # 3. Generate category logos and backgrounds
+      # --------------------------------------------------
+      - name: Ensure official category logos and carousel assets
         shell: python
         run: |
           from pathlib import Path
-          d=Path("HavilaTV/android/app/src/main/res/drawable-nodpi"); d.mkdir(parents=True,exist_ok=True)
-          cats={
-            "noticias":("#1E5A78","M40,22h80v56H40z M50,32h48v7H50z M50,47h60v7H50z M50,62h42v7H50z"),
-            "desporto":("#24734B","M80,18L98,40 122,44 104,62 108,86 80,74 52,86 56,62 38,44 62,40z"),
-            "gospel":("#6B4A9A","M70,16h20v27h27v14H90v27H70V57H43V43h27z"),
-            "filmes":("#8A3E49","M36,24h88v52H36z M48,24l12,26-12,26 M72,24l12,26-12,26 M96,24l12,26-12,26"),
-            "musica":("#2E7180","M88,18v45c-4,-3-9,-5-14,-5-13,0-22,8-22,18s9,18 22,18 22,-8 22,-18V33l32,-8v35c-4,-3-9,-5-14,-5-13,0-22,8-22,18s9,18 22,18 22,-8 22,-18V18z"),
-            "havila_kids":("#9A7426","M80,18c-18,0-32,14-32,32s14,32 32,32 32,-14 32,-32S98,18 80,18z M68,46h4 M88,46h4 M68,60c8,7 16,7 24,0"),
-            "familia":("#6B5630","M80,18c-7,0-12,5-12,12s5,12 12,12 12,-5 12,-12-5,-12-12,-12z M54,31c-6,0-10,4-10,10s4,10 10,10 10,-4 10,-10-4,-10-10,-10z M106,31c-6,0-10,4-10,10s4,10 10,10 10,-4 10,-10-4,-10-10,-10z M58,82V66c0,-12 9,-20 22,-20s22,8 22,20v16z M34,82V70c0,-9 7,-16 16,-16 6,0 11,3 14,8v20z M96,62c3,-5 8,-8 14,-8 9,0 16,7 16,16v12z")
-          }
-          for n,(bg,shape) in cats.items():
-            (d/f"{n}.xml").write_text(f'''<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="160dp" android:height="100dp" android:viewportWidth="160" android:viewportHeight="100"><path android:fillColor="{bg}" android:pathData="M0,0h160v100H0z"/><path android:fillColor="#FFFFFF" android:pathData="{shape[1:] if shape.startswith('M') else shape}"/></vector>\n''',encoding="utf-8")
-          palettes={"noticias":["#081D2B","#123A52","#1E5A78","#0D3146","#204C63"],"desporto":["#0A2518","#174C31","#24734B","#123D2A","#2B6A49"],"gospel":["#1C1230","#3A2460","#6B4A9A","#2A1C48","#584078"],"filmes":["#241014","#4A2027","#8A3E49","#34191F","#6E303A"],"musica":["#0A2830","#1A4B56","#2E7180","#123C47","#3A7F8B"],"havila_kids":["#3A2608","#674710","#9A7426","#5A3C0C","#B18A38"],"familia":["#251D11","#49391F","#6B5630","#3A2E19","#806A3D"]}
-          for cat,colors in palettes.items():
-            for i,bg in enumerate(colors,1):
-              a=["#F2C14E","#FFFFFF","#D9A441","#9ED7FF","#FFD76A"][i-1]
-              paths=[f"M0,0h1600v900H0z",f"M0,760 Q300,560 600,760 T1200,740 T1600,760 V900 H0z",f"M1050,80 L1450,300 L1250,520 L900,280z",f"M120,180 L520,180 L430,260 L120,260z"]
-              if cat=="gospel": paths.append("M760,100h80v260h260v80H840v260h-80V440H500v-80h260z")
-              if cat=="filmes": paths.append("M1080,180 L1420,380 L1080,580z")
-              if cat=="musica": paths.append("M220,700h70V360h200v70H360v270z M520,620h70V260h200v70H660v290z")
-              if cat=="havila_kids": paths.append("M180,250 L260,120 L340,250 L500,210 L400,340 L500,470 L340,430 L260,560 L180,430 L20,470 L120,340 L20,210z")
-              if cat=="desporto": paths.append("M980,600 L1160,420 L1340,600 L1160,780z")
-              if cat=="familia": paths.append("M600,650 Q800,420 1000,650 L1000,760 L600,760z")
-              p=d/f"{cat}_{i:02d}.xml"
-              p.write_text(f'''<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="1600dp" android:height="900dp" android:viewportWidth="1600" android:viewportHeight="900"><path android:fillColor="{bg}" android:pathData="{paths[0]}"/><path android:fillColor="{a}" android:fillAlpha="0.15" android:pathData="{paths[1]}"/><path android:fillColor="{a}" android:fillAlpha="0.12" android:pathData="{paths[2]}"/><path android:fillColor="{a}" android:fillAlpha="0.10" android:pathData="{paths[3]}"/>{''.join(f'<path android:fillColor="{a}" android:fillAlpha="0.12" android:pathData="{x}"/>' for x in paths[4:])}</vector>\n''',encoding="utf-8")
-          print("Category logos: 7; category carousel backgrounds: 7 x 5 = 35")
 
-      - name: Repair duplicate channel IDs and connect category logo fallback
+          d = Path("HavilaTV/android/app/src/main/res/drawable-nodpi")
+          d.mkdir(parents=True, exist_ok=True)
+
+          cats = {
+              "noticias": (
+                  "#1E5A78",
+                  "M40,22h80v56H40z M50,32h48v7H50z M50,47h60v7H50z M50,62h42v7H50z"
+              ),
+              "desporto": (
+                  "#24734B",
+                  "M80,18L98,40 122,44 104,62 108,86 80,74 52,86 56,62 38,44 62,40z"
+              ),
+              "religiao": (
+                  "#6B4A9A",
+                  "M70,16h20v27h27v14H90v27H70V57H43V43h27z"
+              ),
+              "filmes": (
+                  "#8A3E49",
+                  "M36,24h88v52H36z M48,24l12,26-12,26 M72,24l12,26-12,26 M96,24l12,26-12,26"
+              ),
+              "musica": (
+                  "#2E7180",
+                  "M88,18v45c-4,-3-9,-5-14,-5-13,0-22,8-22,18s9,18 22,18 22,-8 22,-18V33l32,-8v35c-4,-3-9,-5-14,-5-13,0-22,8-22,18s9,18 22,18 22,-8 22,-18V18z"
+              ),
+              "descobrir": (
+                  "#3A6C8A",
+                  "M64,18a26,26 0 1,0 0,52a26,26 0 1,0 0,-52z M83,68l25,25h-12L74,71z"
+              ),
+              "familia": (
+                  "#6B5630",
+                  "M80,18c-7,0-12,5-12,12s5,12 12,12 12,-5 12,-12-5,-12-12,-12z M54,31c-6,0-10,4-10,10s4,10 10,10 10,-4 10,-10-4,-10-10,-10z M106,31c-6,0-10,4-10,10s4,10 10,10 10,-4 10,-10-4,-10-10,-10z M58,82V66c0,-12 9,-20 22,-20s22,8 22,20v16z M34,82V70c0,-9 7,-16 16,-16 6,0 11,3 14,8v20z M96,62c3,-5 8,-8 14,-8 9,0 16,7 16,16v12z"
+              )
+          }
+
+          palettes = {
+              "noticias": ["#081D2B","#123A52","#1E5A78","#0D3146","#204C63"],
+              "desporto": ["#0A2518","#174C31","#24734B","#123D2A","#2B6A49"],
+              "religiao": ["#1C1230","#3A2460","#6B4A9A","#2A1C48","#584078"],
+              "filmes": ["#241014","#4A2027","#8A3E49","#34191F","#6E303A"],
+              "musica": ["#0A2830","#1A4B56","#2E7180","#123C47","#3A7F8B"],
+              "descobrir": ["#102A3A","#1D4B63","#3A6C8A","#24465B","#5689A3"],
+              "familia": ["#251D11","#49391F","#6B5630","#3A2E19","#806A3D"]
+          }
+
+          # Generate the new category logos first.
+          for name, (bg, shape) in cats.items():
+              content = f'''<?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="160dp"
+              android:height="100dp"
+              android:viewportWidth="160"
+              android:viewportHeight="100">
+              <path android:fillColor="{bg}" android:pathData="M0,0h160v100H0z"/>
+              <path android:fillColor="#FFFFFF" android:pathData="{shape}"/>
+          </vector>
+          '''
+              (d / f"{name}.xml").write_text(content, encoding="utf-8")
+
+          # Generate five backgrounds for each category.
+          for cat, colors in palettes.items():
+              for i, bg in enumerate(colors, 1):
+                  accent = [
+                      "#F2C14E", "#FFFFFF", "#D9A441",
+                      "#9ED7FF", "#FFD76A"
+                  ][i - 1]
+
+                  paths = [
+                      "M0,0h1600v900H0z",
+                      "M0,760 Q300,560 600,760 T1200,740 T1600,760 V900 H0z",
+                      "M1050,80 L1450,300 L1250,520 L900,280z",
+                      "M120,180 L520,180 L430,260 L120,260z"
+                  ]
+
+                  if cat == "religiao":
+                      paths.append(
+                          "M760,100h80v260h260v80H840v260h-80V440H500v-80h260z"
+                      )
+
+                  if cat == "filmes":
+                      paths.append("M1080,180 L1420,380 L1080,580z")
+
+                  if cat == "musica":
+                      paths.append(
+                          "M220,700h70V360h200v70H360v270z "
+                          "M520,620h70V260h200v70H660v290z"
+                      )
+
+                  if cat == "descobrir":
+                      paths.append(
+                          "M700,220a150,150 0 1,0 300,0a150,150 0 1,0 -300,0z "
+                          "M950,340l220,220h-90L900,400z"
+                      )
+
+                  if cat == "desporto":
+                      paths.append("M980,600 L1160,420 L1340,600 L1160,780z")
+
+                  if cat == "familia":
+                      paths.append(
+                          "M600,650 Q800,420 1000,650 L1000,760 L600,760z"
+                      )
+
+                  extra = "".join(
+                      f'<path android:fillColor="{accent}" '
+                      f'android:fillAlpha="0.12" android:pathData="{p}"/>'
+                      for p in paths[4:]
+                  )
+
+                  content = f'''<?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="1600dp"
+              android:height="900dp"
+              android:viewportWidth="1600"
+              android:viewportHeight="900">
+              <path android:fillColor="{bg}" android:pathData="{paths[0]}"/>
+              <path android:fillColor="{accent}" android:fillAlpha="0.15" android:pathData="{paths[1]}"/>
+              <path android:fillColor="{accent}" android:fillAlpha="0.12" android:pathData="{paths[2]}"/>
+              <path android:fillColor="{accent}" android:fillAlpha="0.10" android:pathData="{paths[3]}"/>
+              {extra}
+          </vector>
+          '''
+                  (d / f"{cat}_{i:02d}.xml").write_text(
+                      content, encoding="utf-8"
+                  )
+
+          # Remove only the exact obsolete category resources.
+          # Individual channel logos are preserved.
+          for old in ("gospel", "havila_kids"):
+              targets = [f"{old}.xml"] + [
+                  f"{old}_{i:02d}.xml" for i in range(1, 6)
+              ]
+
+              for name in targets:
+                  p = d / name
+                  if p.exists():
+                      p.unlink()
+
+          print("Generated 7 category logos and 35 backgrounds.")
+
+      # --------------------------------------------------
+      # 4. Update Kotlin resources and subcategories
+      # --------------------------------------------------
+      - name: Update Kotlin category definitions and resources
         shell: python
         run: |
           from pathlib import Path
           import re
-          repo=Path("HavilaTV/android/app/src/main/java/com/havila/tv/ChannelRepository.kt"); main=Path("HavilaTV/android/app/src/main/java/com/havila/tv/MainActivity.kt")
-          s=repo.read_text(encoding="utf-8"); entry_re=re.compile(r'^(\s*c\(\s*")([^"]+)("\s*,.*)$',re.M); seen=set(); counters={}; duplicates=[]
-          def repair(m):
-            pre,cid,suf=m.groups()
-            if cid not in seen: seen.add(cid); counters[cid]=1; return m.group(0)
-            counters[cid]=counters.get(cid,1)+1; nid=f"{cid}-{counters[cid]}"
-            while nid in seen: counters[cid]+=1; nid=f"{cid}-{counters[cid]}"
-            seen.add(nid); duplicates.append((cid,nid)); return pre+nid+suf
-          repo.write_text(entry_re.sub(repair,s),encoding="utf-8")
-          mt=main.read_text(encoding="utf-8")
-          old='else -> Text(channelInitials(channel.name), color = White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)'
-          new='''else -> {\n                val categoryLogo = categoryDefinitions.firstOrNull { it.name.equals(channel.category, ignoreCase = true) }?.logoRes\n                if (categoryLogo != null) {\n                    Image(painter = painterResource(id = categoryLogo), contentDescription = channel.category, modifier = Modifier.fillMaxSize().padding(8.dp), contentScale = ContentScale.Fit)\n                } else {\n                    Text(channelInitials(channel.name), color = White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)\n                }\n            }'''
-          if old in mt: mt=mt.replace(old,new,1)
-          elif "categoryDefinitions.firstOrNull { it.name.equals(channel.category, ignoreCase = true) }?.logoRes" not in mt: raise SystemExit("Channel logo rendering block not found")
-          main.write_text(mt,encoding="utf-8")
-          print(f"Duplicate ID repairs applied: {len(duplicates)}")
-          for a,b in duplicates: print(f"  {a} -> {b}")
 
-      - name: Validate complete catalogue and category artwork
+          base = Path("HavilaTV/android/app/src/main/java/com/havila/tv")
+
+          main = base / "MainActivity.kt"
+          support = base / "TvUiSupport.kt"
+
+          for path in (main, support):
+              if not path.is_file():
+                  raise SystemExit(f"Required Kotlin file not found: {path}")
+
+          replacements = {
+              "gospel": "religiao",
+              "havila_kids": "descobrir"
+          }
+
+          # Replace only exact category resource names.
+          # Do not change gospel_channel_logo or other channel logos.
+          for path in (main, support):
+              content = path.read_text(encoding="utf-8")
+
+              for old, new in replacements.items():
+                  names = [old] + [
+                      f"{old}_{i:02d}" for i in range(1, 6)
+                  ]
+
+                  for name in names:
+                      replacement = new + name[len(old):]
+
+                      content = re.sub(
+                          rf"R\.drawable\.{re.escape(name)}\b",
+                          f"R.drawable.{replacement}",
+                          content
+                      )
+
+              path.write_text(content, encoding="utf-8")
+              print(f"Updated resources in {path.name}")
+
+          # Official category subcategories.
+          valid_subs = {
+              "Notícias": ["Notícias", "Negócios", "Legislativo", "Público", "Meteorologia"],
+              "Desporto": ["Desporto", "Outdoor", "Auto"],
+              "Religião": ["Religião"],
+              "Filmes": ["Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"],
+              "Música": ["Música"],
+              "Descobrir": ["Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"],
+              "Família": ["Família", "Crianças", "Animação", "Culinária"]
+          }
+
+          text = support.read_text(encoding="utf-8")
+
+          def matching_paren(source, opening):
+              depth = 0
+              in_string = False
+              escaped = False
+
+              for i in range(opening, len(source)):
+                  ch = source[i]
+
+                  if in_string:
+                      if escaped:
+                          escaped = False
+                      elif ch == "\\":
+                          escaped = True
+                      elif ch == '"':
+                          in_string = False
+                      continue
+
+                  if ch == '"':
+                      in_string = True
+                  elif ch == '(':
+                      depth += 1
+                  elif ch == ')':
+                      depth -= 1
+                      if depth == 0:
+                          return i
+
+              raise ValueError("Unclosed Kotlin parentheses")
+
+          # Find and update CategoryDef blocks, including multiline definitions.
+          definitions = []
+          pos = 0
+
+          while True:
+              start = text.find("CategoryDef(", pos)
+
+              if start < 0:
+                  break
+
+              opening = start + len("CategoryDef")
+              closing = matching_paren(text, opening)
+
+              block = text[start:closing + 1]
+
+              name_match = re.match(
+                  r'CategoryDef\s*\(\s*"([^"]+)"',
+                  block
+              )
+
+              if not name_match:
+                  raise SystemExit(
+                      f"Cannot read category name near: {block[:100]}"
+                  )
+
+              category = name_match.group(1)
+
+              if category not in valid_subs:
+                  raise SystemExit(
+                      f"Unexpected CategoryDef category: {category}"
+                  )
+
+              list_match = re.search(r"\blistOf\s*\(", block)
+
+              if not list_match:
+                  raise SystemExit(
+                      f"Subcategory list not found for {category}"
+                  )
+
+              list_open = block.find("(", list_match.start())
+              list_close = matching_paren(block, list_open)
+
+              values = ", ".join(
+                  f'"{item}"' for item in valid_subs[category]
+              )
+
+              updated_block = (
+                  block[:list_open + 1]
+                  + values
+                  + block[list_close:]
+              )
+
+              definitions.append(
+                  (start, closing + 1, updated_block, category)
+              )
+
+              pos = closing + 1
+
+          found_categories = [item[3] for item in definitions]
+
+          if len(found_categories) != 7:
+              raise SystemExit(
+                  f"Expected 7 CategoryDef entries; found {len(found_categories)}"
+              )
+
+          if set(found_categories) != set(valid_subs):
+              raise SystemExit(
+                  f"CategoryDef mismatch: {found_categories}"
+              )
+
+          # Apply replacements from the end to preserve string positions.
+          for start, end, updated_block, category in reversed(definitions):
+              text = text[:start] + updated_block + text[end:]
+
+          support.write_text(text, encoding="utf-8")
+
+          print("Updated all seven category subcategory lists.")
+
+      # --------------------------------------------------
+      # 5. Validate complete catalog and category artwork
+      # --------------------------------------------------
+      - name: Validate catalog, categories, subcategories and artwork
         shell: python
         run: |
           from pathlib import Path
-          import re,unicodedata
-          repo=Path("HavilaTV/android/app/src/main/java/com/havila/tv/ChannelRepository.kt"); main=Path("HavilaTV/android/app/src/main/java/com/havila/tv/MainActivity.kt"); support=Path("HavilaTV/android/app/src/main/java/com/havila/tv/TvUiSupport.kt")
-          s=repo.read_text(encoding="utf-8"); m=main.read_text(encoding="utf-8"); t=support.read_text(encoding="utf-8")
-          e=re.findall(r'^\s*c\(\s*"([^"]+)"\s*,\s*"([^"]*)"\s*,\s*"([^"]*)"\s*,\s*"([^"]*)"\s*,\s*"([^"]*)"\s*(?:,\s*"([^"]*)")?\s*\)',s,re.M)
-          if not e: raise SystemExit("No canonical channel entries found")
-          ids=[x[0] for x in e]; names=[x[1] for x in e]; streams=[x[4] for x in e]; logos=[x[5] for x in e]; dup=sorted({x for x in ids if ids.count(x)>1})
-          required=["Notícias","Desporto","Gospel","Filmes","Música","Havila Kids","Família"]
-          def stem(n):
-            n=unicodedata.normalize("NFKD",n); return "".join(c for c in n if not unicodedata.combining(c)).lower().replace(" ","_")
-          cs=m.index("private fun CategoryContent"); ss=m.index("@Composable private fun SectionTitle",cs); cb=m[cs:ss]
-          if "Crossfade(targetState = backgrounds[backgroundIndex]" not in cb: raise SystemExit("Category background carousel is not rendered inside CategoryContent")
-          if "Hero(" in cb: raise SystemExit("Home Hero/background must remain outside CategoryContent")
-          bb=m[m.index("private fun categoryBackgrounds"):]
-          for cat in required:
-            x=re.search(rf'"{re.escape(cat)}"\s*->\s*listOf\(([^)]*)\)',bb)
-            if not x: raise SystemExit(f"Missing category background binding: {cat}")
-            rs=re.findall(r"R\.drawable\.([A-Za-z0-9_]+)",x.group(1)); exp=[f"{stem(cat)}_{i:02d}" for i in range(1,6)]
-            if rs!=exp: raise SystemExit(f"Category {cat} backgrounds invalid: {rs}; expected {exp}")
-            for r in exp:
-              if not (Path("HavilaTV/android/app/src/main/res/drawable-nodpi")/f"{r}.xml").is_file(): raise SystemExit(f"Missing background resource: {r}")
-            if not (Path("HavilaTV/android/app/src/main/res/drawable-nodpi")/f"{stem(cat)}.xml").is_file(): raise SystemExit(f"Missing category logo resource: {stem(cat)}")
-          defs=t[t.index("val categoryDefinitions = listOf("):]
-          for cat in required:
-            x=re.search(rf'CategoryDef\("{re.escape(cat)}".*?R\.drawable\.([A-Za-z0-9_]+)\)',defs,re.S)
-            if not x or x.group(1)!=stem(cat): raise SystemExit(f"Invalid category logo binding: {cat}")
-          if "categoryDefinitions.firstOrNull { it.name.equals(channel.category, ignoreCase = true) }?.logoRes" not in m: raise SystemExit("Channel category-logo fallback is not connected")
-          print(f"Complete catalog entries: {len(e)}"); print(f"Unique channel IDs: {len(set(ids))}"); print(f"Entries with stream URL: {sum(bool(x.strip()) for x in streams)}"); print(f"Entries with direct logo URL: {sum(bool(x.strip()) for x in logos)}"); print(f"Entries using category-logo fallback: {sum(not bool(x.strip()) for x in logos)}"); print("Category logos: 7/7 dedicated"); print("Category carousels: 7/7 with exactly 5 dedicated images"); print("Home background: independent and preserved")
-          if dup: raise SystemExit("Duplicate IDs remain: "+", ".join(dup))
-          if any(not x.strip() for x in names): raise SystemExit("Blank channel name found")
-          if any(not x.strip() for x in streams): raise SystemExit("Missing stream URL")
+          import json
+          import re
 
-      - name: Commit repairs and category artwork if source changed
-        shell: bash
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add HavilaTV/android/app/src/main/java/com/havila/tv/ChannelRepository.kt HavilaTV/android/app/src/main/java/com/havila/tv/MainActivity.kt HavilaTV/android/app/src/main/res/drawable-nodpi
-          if git diff --cached --quiet; then echo "No source or artwork repairs required."; else git commit -m "Consolidate Havila TV category artwork and channel repairs"; git push origin HEAD:fix-havila-tv-channels; fi
+          root = Path("HavilaTV/android/app/src/main")
+          java = root / "java/com/havila/tv"
+          drawable = root / "res/drawable-nodpi"
 
+          catalog_path = Path("HavilaTV/catalog/channels.json")
+          repo = java / "ChannelRepository.kt"
+          main = java / "MainActivity.kt"
+          support = java / "TvUiSupport.kt"
+
+          for path in (catalog_path, repo, main, support):
+              if not path.is_file():
+                  raise SystemExit(f"Required file missing: {path}")
+
+          catalog = json.loads(
+              catalog_path.read_text(encoding="utf-8")
+          )
+
+          s = repo.read_text(encoding="utf-8")
+          m = main.read_text(encoding="utf-8")
+          t = support.read_text(encoding="utf-8")
+
+          required = {
+              "Notícias": "noticias",
+              "Desporto": "desporto",
+              "Religião": "religiao",
+              "Filmes": "filmes",
+              "Música": "musica",
+              "Descobrir": "descobrir",
+              "Família": "familia"
+          }
+
+          valid_subs = {
+              "Notícias": ["Notícias", "Negócios", "Legislativo", "Público", "Meteorologia"],
+              "Desporto": ["Desporto", "Outdoor", "Auto"],
+              "Religião": ["Religião"],
+              "Filmes": ["Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"],
+              "Música": ["Música"],
+              "Descobrir": ["Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"],
+              "Família": ["Família", "Crianças", "Animação", "Culinária"]
+          }
+
+          # Validate canonical JSON.
+          channels = catalog.get("channels", [])
+
+          if catalog.get("version") != 6:
+              raise SystemExit("Canonical JSON version must be 6")
+
+          if len(channels) != 260:
+              raise SystemExit(
+                  f"Expected 260 JSON channels; found {len(channels)}"
+              )
+
+          ids = []
+
+          for i, channel in enumerate(channels, 1):
+              category = channel.get("category")
+              subcategory = channel.get("subcategory")
+
+              if category not in valid_subs:
+                  raise SystemExit(
+                      f"Channel {i}: invalid category '{category}'"
+                  )
+
+              if subcategory not in valid_subs[category]:
+                  raise SystemExit(
+                      f"Channel {i}: invalid subcategory '{subcategory}' "
+                      f"for '{category}'"
+                  )
+
+              for key in ("id", "name", "streamUrl"):
+                  if not str(channel.get(key, "")).strip():
+                      raise SystemExit(
+                          f"Channel {i}: empty field '{key}'"
+                      )
+
+              ids.append(channel.get("id"))
+
+          if len(ids) != len(set(ids)):
+              raise SystemExit("Duplicate IDs in canonical JSON")
+
+          # Validate generated Kotlin catalog entry count.
+          entries = re.findall(r"(?m)^\s{8}c\(\"", s)
+
+          if len(entries) != 260:
+              raise SystemExit(
+                  f"Expected 260 Kotlin channel entries; found {len(entries)}"
+              )
+
+          # Parse CategoryDef blocks, including multiline definitions.
+          def matching_paren(source, opening):
+              depth = 0
+              in_string = False
+              escaped = False
+
+              for i in range(opening, len(source)):
+                  ch = source[i]
+
+                  if in_string:
+                      if escaped:
+                          escaped = False
+                      elif ch == "\\":
+                          escaped = True
+                      elif ch == '"':
+                          in_string = False
+                      continue
+
+                  if ch == '"':
+                      in_string = True
+                  elif ch == '(':
+                      depth += 1
+                  elif ch == ')':
+                      depth -= 1
+                      if depth == 0:
+                          return i
+
+              raise ValueError("Unclosed Kotlin parentheses")
+
+          definitions = {}
+          pos = 0
+
+          while True:
+              start = t.find("CategoryDef(", pos)
+
+              if start < 0:
+                  break
+
+              opening = start + len("CategoryDef")
+              closing = matching_paren(t, opening)
+              block = t[start:closing + 1]
+
+              name_match = re.match(
+                  r'CategoryDef\s*\(\s*"([^"]+)"',
+                  block
+              )
+
+              if not name_match:
+                  raise SystemExit("Cannot parse CategoryDef name")
+
+              category = name_match.group(1)
+
+              if category in definitions:
+                  raise SystemExit(
+                      f"Duplicated CategoryDef: {category}"
+                  )
+
+              list_match = re.search(r"\blistOf\s*\(", block)
+
+              if not list_match:
+                  raise SystemExit(
+                      f"Missing subcategory list: {category}"
+                  )
+
+              list_open = block.find("(", list_match.start())
+              list_close = matching_paren(block, list_open)
+
+              subcategory_text = block[list_open + 1:list_close]
+
+              actual_subs = re.findall(
+                  r'"([^"]+)"',
+                  subcategory_text
+              )
+
+              expected_subs = valid_subs.get(category)
+
+              if expected_subs is None:
+                  raise SystemExit(
+                      f"Unexpected CategoryDef: {category}"
+                  )
+
+              if (
+                  len(actual_subs) != len(expected_subs)
+                  or set(actual_subs) != set(expected_subs)
+              ):
+                  raise SystemExit(
+                      f"Subcategory mismatch for {category}. "
+                      f"Expected: {expected_subs}; found: {actual_subs}"
+                  )
+
+              resource = required[category]
+
+              if f"R.drawable.{resource}" not in block:
+                  raise SystemExit(
+                      f"Incorrect category logo resource: {category}"
+                  )
+
+              for i in range(1, 6):
+                  if f"R.drawable.{resource}_{i:02d}" not in block:
+                      raise SystemExit(
+                          f"Missing carousel resource in CategoryDef: "
+                          f"{resource}_{i:02d}"
+                      )
+
+              definitions[category] = block
+              pos = closing + 1
+
+          if set(definitions) != set(required):
+              raise SystemExit(
+                  f"CategoryDef mismatch: {sorted(definitions)}"
+              )
+
+          # Validate MainActivity category background mapping.
+          start = m.find("private fun categoryBackgrounds")
+
+          if start < 0:
+              raise SystemExit("categoryBackgrounds function not found")
+
+          background_block = m[start:]
+
+          for category, resource in required.items():
+              match = re.search(
+                  rf'"{re.escape(category)}"\s*->\s*listOf\(([^)]*)\)',
+                  background_block
+              )
+
+              if not match:
+                  raise SystemExit(
+                      f"Missing background mapping: {category}"
+                  )
+
+              found = re.findall(
+                  r"R\.drawable\.([A-Za-z0-9_]+)",
+                  match.group(1)
+              )
+
+              expected = [
+                  f"{resource}_{i:02d}" for i in range(1, 6)
+              ]
+
+              if found != expected:
+                  raise SystemExit(
+                      f"Incorrect backgrounds for {category}: {found}"
+                  )
+
+              # Validate logo and five backgrounds exist.
+              for name in [resource] + expected:
+                  if not (drawable / f"{name}.xml").is_file():
+                      raise SystemExit(
+                          f"Missing drawable resource: {name}.xml"
+                      )
+
+          # Validate category carousel remains inside CategoryContent.
+          cs = m.find("private fun CategoryContent")
+
+          if cs < 0:
+              raise SystemExit("CategoryContent function not found")
+
+          ss = m.find(
+              "@Composable private fun SectionTitle",
+              cs
+          )
+
+          if ss < 0:
+              raise SystemExit("SectionTitle marker not found")
+
+          category_content = m[cs:ss]
+
+          if (
+              "Crossfade(targetState = backgrounds[backgroundIndex]" 
+              not in category_content
+          ):
+              raise SystemExit(
+                  "Category background carousel not found in CategoryContent"
+              )
+
+          if "Hero(" in category_content:
+              raise SystemExit(
+                  "Home Hero/background must remain outside CategoryContent"
+              )
+
+          # Old category references must be absent.
+          for path, content in ((main, m), (support, t)):
+              for old in ("gospel", "havila_kids"):
+                  old_names = [old] + [
+                      f"{old}_{i:02d}" for i in range(1, 6)
+                  ]
+
+                  for name in old_names:
+                      if re.search(
+                          rf"R\.drawable\.{re.escape(name)}\b",
+                          content
+                      ):
+                          raise SystemExit(
+                              f"Obsolete category reference {name} "
+                              f"in {path.name}"
+                          )
+
+          # Individual channel logos must remain untouched.
+          # Validate individual channel logo resources.
+          individual_logos = re.findall(
+              r"R\.drawable\.([A-Za-z0-9_]+_logo)\b",
+              m + "\n" + t
+          )
+
+          resource_dirs = list((root / "res").glob("drawable*"))
+          resource_extensions = (
+              ".xml", ".png", ".webp", ".jpg", ".jpeg"
+          )
+
+          for logo in individual_logos:
+              exists = any(
+                  (folder / f"{logo}{ext}").is_file()
+                  for folder in resource_dirs
+                  for ext in resource_extensions
+              )
+
+              if not exists:
+                  raise SystemExit(
+                      f"Missing individual channel logo resource: {logo}"
+                  )
+
+          print(
+              f"Individual channel logos validated: "
+              f"{len(set(individual_logos))}"
+          )
+
+          print("JSON catalog: 260 channels validated")
+          print("Kotlin catalog: 260 entries validated")
+          print("Official categories: 7")
+          print("Category logos: 7")
+          print("Category backgrounds: 35")
+          print("Subcategories: validated against canonical JSON")
+          print("Multiline CategoryDef: supported")
+          print("Old category resource references: none")
+          print("Home Hero/background: preserved")
+
+      # --------------------------------------------------
+      # 6. Configure Android build
+      # --------------------------------------------------
       - name: Set up JDK 17
         uses: actions/setup-java@v5
         with:
@@ -132,14 +847,17 @@ jobs:
           test -f ./app/src/main/java/com/havila/tv/MainActivity.kt
           test -f ./app/src/main/java/com/havila/tv/PlayerActivity.kt
           test -f ./app/src/main/java/com/havila/tv/ChannelRepository.kt
+          test -f ./app/src/main/java/com/havila/tv/TvUiSupport.kt
 
       - name: Install Gradle 8.13
-        working-directory: .
         run: |
           curl -fsSL https://services.gradle.org/distributions/gradle-8.13-bin.zip -o /tmp/gradle.zip
           unzip -q /tmp/gradle.zip -d /tmp
           echo "/tmp/gradle-8.13/bin" >> "$GITHUB_PATH"
 
+      # --------------------------------------------------
+      # 7. Build and verify APK
+      # --------------------------------------------------
       - name: Build complete debug APK
         working-directory: HavilaTV/android
         run: gradle --no-daemon assembleDebug --stacktrace
@@ -150,6 +868,31 @@ jobs:
           test -s app/build/outputs/apk/debug/app-debug.apk
           ls -lh app/build/outputs/apk/debug/app-debug.apk
 
+      # --------------------------------------------------
+      # 8. Commit only after successful APK build
+      # --------------------------------------------------
+      - name: Commit validated source and artwork
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add \
+            HavilaTV/android/app/src/main/java/com/havila/tv/ChannelRepository.kt \
+            HavilaTV/android/app/src/main/java/com/havila/tv/MainActivity.kt \
+            HavilaTV/android/app/src/main/java/com/havila/tv/TvUiSupport.kt \
+            HavilaTV/android/app/src/main/res/drawable-nodpi
+
+          if git diff --cached --quiet; then
+            echo "No source or artwork changes to commit."
+          else
+            git commit -m "Update Havila TV category resources and catalog"
+            git push origin HEAD:fix-havila-tv-channels
+          fi
+
+      # --------------------------------------------------
+      # 9. Upload APK
+      # --------------------------------------------------
       - name: Upload complete APK
         uses: actions/upload-artifact@v4
         with:
