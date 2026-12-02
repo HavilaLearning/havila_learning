@@ -34,6 +34,7 @@ import kotlinx.coroutines.launch
 class PlayerActivity : ComponentActivity() {
     private var player: ExoPlayer? = null
     private var playerView: PlayerView? = null
+    private var playerListener: Player.Listener? = null
     private var channelIndex = -1
     private var liveChannels: List<Channel> = emptyList()
     private var resolveJob: Job? = null
@@ -143,14 +144,19 @@ class PlayerActivity : ComponentActivity() {
             val newPlayer = ExoPlayer.Builder(this)
                 .setLoadControl(loadControl)
                 .build()
-            newPlayer.addListener(object : Player.Listener {
+            val listener = object : Player.Listener {
                 override fun onPlaybackStateChanged(playbackState: Int) {
-                    if (playbackState == Player.STATE_READY) playbackFailed = false
+                    if (player === newPlayer && playbackState == Player.STATE_READY) {
+                        playbackFailed = false
+                    }
                 }
                 override fun onPlayerError(error: PlaybackException) {
-                    if (!isFinishing && !isDestroyed) showPlaybackError(name)
+                    if (player === newPlayer && !playbackFailed && !isFinishing && !isDestroyed) {
+                        showPlaybackError(name)
+                    }
                 }
-            })
+            }
+            newPlayer.addListener(listener)
             newPlayer.setMediaSource(createMediaSource(mediaItem, dataSourceFactory))
             newPlayer.playWhenReady = true
 
@@ -166,6 +172,7 @@ class PlayerActivity : ComponentActivity() {
             root.addView(newPlayerView, FrameLayout.LayoutParams(-1, -1))
             player = newPlayer
             playerView = newPlayerView
+            playerListener = listener
             setContentView(root)
             enterImmersiveTvMode()
             newPlayer.prepare()
@@ -228,9 +235,13 @@ class PlayerActivity : ComponentActivity() {
     }
 
     private fun releasePlayerOnly() {
-        player?.release()
-        player = null
+        val oldPlayer = player
+        playerView?.player = null
+        playerListener?.let { listener -> oldPlayer?.removeListener(listener) }
+        playerListener = null
         playerView = null
+        player = null
+        oldPlayer?.release()
     }
 
     private fun enterImmersiveTvMode() {
