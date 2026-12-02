@@ -65,9 +65,9 @@ jobs:
                   f"Expected catalog version 6; found {data.get('version')}"
               )
 
-          if len(channels) != 260:
+          if len(channels) != 254:
               problems.append(
-                  f"Expected 260 channels; found {len(channels)}"
+                  f"Expected 254 channels; found {len(channels)}"
               )
 
           ids = []
