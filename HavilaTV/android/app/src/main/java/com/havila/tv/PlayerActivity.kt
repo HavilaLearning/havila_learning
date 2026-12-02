@@ -281,9 +281,18 @@ class PlayerActivity : ComponentActivity() {
     private fun hasPlayableSource(channel: Channel): Boolean =
         channel.streamUrl?.let(PlaylistResolver::isDirectMediaUrl) == true || channel.playlistUrls.isNotEmpty()
 
+    override fun onStart() {
+        super.onStart()
+        if (!changingChannel && !playbackFailed) {
+            player?.playWhenReady = true
+        }
+    }
+
     override fun onStop() {
         super.onStop()
-        if (!isChangingConfigurations) player?.pause()
+        if (!isChangingConfigurations) {
+            player?.playWhenReady = false
+        }
     }
 
     override fun onDestroy() {
