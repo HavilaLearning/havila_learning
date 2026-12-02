@@ -58,17 +58,17 @@ val heroSlides = listOf(
  */
 
 val categoryDefinitions = listOf(
-    CategoryDef("Notícias", listOf("Notícias", "Negócios", "Legislative", "Público", "Weather"), "📰", R.drawable.noticias, listOf(R.drawable.noticias_01, R.drawable.noticias_02, R.drawable.noticias_03, R.drawable.noticias_04, R.drawable.noticias_05)),
+    CategoryDef("Notícias", listOf("Notícias", "Negócios", "Legislativo", "Público", "Meteorologia"), "📰", R.drawable.noticias, listOf(R.drawable.noticias_01, R.drawable.noticias_02, R.drawable.noticias_03, R.drawable.noticias_04, R.drawable.noticias_05)),
 
     CategoryDef("Desporto", listOf("Desporto", "Outdoor", "Auto"), "⚽", R.drawable.desporto, listOf(R.drawable.desporto_01, R.drawable.desporto_02, R.drawable.desporto_03, R.drawable.desporto_04, R.drawable.desporto_05)),
 
     CategoryDef("Religião", listOf("Religião"), "✝", R.drawable.gospel, listOf(R.drawable.gospel_01, R.drawable.gospel_02, R.drawable.gospel_03, R.drawable.gospel_04, R.drawable.gospel_05)),
 
-    CategoryDef("Filmes", listOf("Entretenimento", "Filmes", "Séries", "Comédia", "Classic"), "🎬", R.drawable.filmes, listOf(R.drawable.filmes_01, R.drawable.filmes_02, R.drawable.filmes_03, R.drawable.filmes_04, R.drawable.filmes_05)),
+    CategoryDef("Filmes", listOf("Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"), "🎬", R.drawable.filmes, listOf(R.drawable.filmes_01, R.drawable.filmes_02, R.drawable.filmes_03, R.drawable.filmes_04, R.drawable.filmes_05)),
 
     CategoryDef("Música", listOf("Música"), "🎵", R.drawable.musica, listOf(R.drawable.musica_01, R.drawable.musica_02, R.drawable.musica_03, R.drawable.musica_04, R.drawable.musica_05)),
 
-    CategoryDef("Descobrir", listOf("Educação", "Documentário", "Cultura", "Ciência", "General", "Interativo"), "🔎", R.drawable.havila_kids, listOf(R.drawable.havila_kids_01, R.drawable.havila_kids_02, R.drawable.havila_kids_03, R.drawable.havila_kids_04, R.drawable.havila_kids_05)),
+    CategoryDef("Descobrir", listOf("Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"), "🔎", R.drawable.havila_kids, listOf(R.drawable.havila_kids_01, R.drawable.havila_kids_02, R.drawable.havila_kids_03, R.drawable.havila_kids_04, R.drawable.havila_kids_05)),
 
     CategoryDef("Família", listOf("Família", "Crianças", "Animação", "Culinária"), "👨‍👩‍👧", R.drawable.familia, listOf(R.drawable.familia_01, R.drawable.familia_02, R.drawable.familia_03, R.drawable.familia_04, R.drawable.familia_05))
 )
@@ -76,7 +76,6 @@ val categoryDefinitions = listOf(
 
 fun categoryBackgrounds(category: CategoryDefinition): List<Int> = category.backgroundRes
 
-val featuredMozambiqueIds = setOf("tvm", "stv", "miramar")
 
 fun localLogoResource(channelId: String): Int? = when (channelId.lowercase()) {
     "dw-english" -> R.drawable.dw_logo
