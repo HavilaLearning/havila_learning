@@ -62,13 +62,13 @@ val categoryDefinitions = listOf(
 
     CategoryDef("Desporto", listOf("Desporto", "Outdoor", "Auto"), "⚽", R.drawable.desporto, listOf(R.drawable.desporto_01, R.drawable.desporto_02, R.drawable.desporto_03, R.drawable.desporto_04, R.drawable.desporto_05)),
 
-    CategoryDef("Religião", listOf("Religião"), "✝", R.drawable.gospel, listOf(R.drawable.gospel_01, R.drawable.gospel_02, R.drawable.gospel_03, R.drawable.gospel_04, R.drawable.gospel_05)),
+    CategoryDef("Religião", listOf("Religião"), "✝", R.drawable.religiao, listOf(R.drawable.religiao_01, R.drawable.religiao_02, R.drawable.religiao_03, R.drawable.religiao_04, R.drawable.religiao_05)),
 
     CategoryDef("Filmes", listOf("Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"), "🎬", R.drawable.filmes, listOf(R.drawable.filmes_01, R.drawable.filmes_02, R.drawable.filmes_03, R.drawable.filmes_04, R.drawable.filmes_05)),
 
     CategoryDef("Música", listOf("Música"), "🎵", R.drawable.musica, listOf(R.drawable.musica_01, R.drawable.musica_02, R.drawable.musica_03, R.drawable.musica_04, R.drawable.musica_05)),
 
-    CategoryDef("Descobrir", listOf("Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"), "🔎", R.drawable.havila_kids, listOf(R.drawable.havila_kids_01, R.drawable.havila_kids_02, R.drawable.havila_kids_03, R.drawable.havila_kids_04, R.drawable.havila_kids_05)),
+    CategoryDef("Descobrir", listOf("Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"), "🔎", R.drawable.descobrir, listOf(R.drawable.descobrir_01, R.drawable.descobrir_02, R.drawable.descobrir_03, R.drawable.descobrir_04, R.drawable.descobrir_05)),
 
     CategoryDef("Família", listOf("Família", "Crianças", "Animação", "Culinária"), "👨‍👩‍👧", R.drawable.familia, listOf(R.drawable.familia_01, R.drawable.familia_02, R.drawable.familia_03, R.drawable.familia_04, R.drawable.familia_05))
 )

@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="160dp" android:height="100dp" android:viewportWidth="160" android:viewportHeight="100"><path android:fillColor="#6B5630" android:pathData="M0,0h160v100H0z"/><path android:fillColor="#FFFFFF" android:pathData="80,18c-7,0-12,5-12,12s5,12 12,12 12,-5 12,-12-5,-12-12,-12z M54,31c-6,0-10,4-10,10s4,10 10,10 10,-4 10,-10-4,-10-10,-10z M106,31c-6,0-10,4-10,10s4,10 10,10 10,-4 10,-10-4,-10-10,-10z M58,82V66c0,-12 9,-20 22,-20s22,8 22,20v16z M34,82V70c0,-9 7,-16 16,-16 6,0 11,3 14,8v20z M96,62c3,-5 8,-8 14,-8 9,0 16,7 16,16v12z"/></vector>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="100dp"
+    android:viewportWidth="160"
+    android:viewportHeight="100">
+    <path android:fillColor="#6B5630" android:pathData="M0,0h160v100H0z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M80,18c-7,0-12,5-12,12s5,12 12,12 12,-5 12,-12-5,-12-12,-12z M54,31c-6,0-10,4-10,10s4,10 10,10 10,-4 10,-10-4,-10-10,-10z M106,31c-6,0-10,4-10,10s4,10 10,10 10,-4 10,-10-4,-10-10,-10z M58,82V66c0,-12 9,-20 22,-20s22,8 22,20v16z M34,82V70c0,-9 7,-16 16,-16 6,0 11,3 14,8v20z M96,62c3,-5 8,-8 14,-8 9,0 16,7 16,16v12z"/>
+</vector>
