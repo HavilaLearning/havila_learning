@@ -261,9 +261,32 @@ private fun CategoryContent(context: Context, menuRequester: FocusRequester, ini
 @Composable
 private fun CategoryCard(category: CategoryDefinition, selected: Boolean, onSelect: () -> Unit, menuRequester: FocusRequester) {
     var focused by remember { mutableStateOf(false) }
-    Row(Modifier.width(190.dp).height(62.dp).clip(RoundedCornerShape(12.dp)).then(if (selected) Modifier.background(Brush.horizontalGradient(listOf(GoldStart, GoldEnd))) else Modifier.background(category.art)).border(if (focused) 3.dp else 1.dp, if (focused) FocusGold else CardBorder, RoundedCornerShape(12.dp)).onFocusChanged { focused = it.isFocused }.tvAction(onSelect).focusProperties { left = menuRequester }, verticalAlignment = Alignment.CenterVertically) {
-        Image(painter = painterResource(id = category.logoRes), contentDescription = category.name, modifier = Modifier.width(76.dp).height(48.dp).padding(start = 8.dp), contentScale = ContentScale.Fit)
-        Column(Modifier.padding(start = 9.dp, end = 8.dp)) { Text(category.name, color = if (selected) Color(0xFF10151C) else White, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 2); Text("${category.subcategories.size} secções", color = if (selected) Color(0xFF10151C).copy(alpha = .72f) else White.copy(alpha = .68f), fontSize = 8.sp, modifier = Modifier.padding(top = 2.dp)) }
+    Box(
+        Modifier.width(190.dp).height(72.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .border(if (focused) 3.dp else 1.dp, if (focused) FocusGold else CardBorder, RoundedCornerShape(12.dp))
+            .onFocusChanged { focused = it.isFocused }
+            .tvAction(onSelect)
+            .focusProperties { left = menuRequester }
+    ) {
+        Image(
+            painter = painterResource(id = category.backgroundRes.first()),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            alpha = 0.36f,
+            modifier = Modifier.fillMaxSize()
+        )
+        Box(
+            Modifier.fillMaxSize().background(
+                if (selected) Brush.horizontalGradient(listOf(GoldStart.copy(alpha = .92f), GoldEnd.copy(alpha = .84f)))
+                else Brush.horizontalGradient(listOf(Color(0xF0070B12), Color(0xB8070B12), Color(0xD8070B12)))
+            )
+        )
+        Column(Modifier.align(Alignment.CenterStart).padding(horizontal = 13.dp, vertical = 8.dp)) {
+            Text(category.name, color = if (selected) Color(0xFF10151C) else White, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+            val sectionLabel = if (category.subcategories.size == 1) "1 secção" else "${category.subcategories.size} secções"
+            Text(sectionLabel, color = if (selected) Color(0xFF10151C).copy(alpha = .78f) else White.copy(alpha = .82f), fontSize = 9.sp, modifier = Modifier.padding(top = 3.dp))
+        }
     }
 }
 
@@ -306,14 +329,12 @@ private fun ChannelGridCard(channel: Channel, context: Context, firstRequester: 
         when {
             local != null -> Image(painter = painterResource(id = local), contentDescription = channel.name, modifier = Modifier.fillMaxSize().padding(8.dp), contentScale = ContentScale.Fit)
             !channel.logoUrl.isNullOrBlank() && !failed -> AsyncImage(model = channel.logoUrl, contentDescription = channel.name, modifier = Modifier.fillMaxSize().padding(8.dp), contentScale = ContentScale.Fit, onError = { failed = true })
-            else -> {
-                val categoryLogo = categoryDefinitions.firstOrNull { it.name.equals(channel.category, ignoreCase = true) }?.logoRes
-                if (categoryLogo != null) {
-                    Image(painter = painterResource(id = categoryLogo), contentDescription = channel.category, modifier = Modifier.fillMaxSize().padding(8.dp), contentScale = ContentScale.Fit)
-                } else {
-                    Text(channelInitials(channel.name), color = White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
-                }
-            }
+            else -> Text(
+                channelInitials(channel.name),
+                color = White,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.ExtraBold
+            )
         }
     }
 }
