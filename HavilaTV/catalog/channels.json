@@ -53,24 +53,6 @@
   },
   "channels": [
     {
-      "id": "24-horas-spain",
-      "name": "24 Horas (Spain)",
-      "category": "Notícias",
-      "subcategory": "Notícias",
-      "country": "ES",
-      "streamUrl": "https://ztnr.rtve.es/ztnr/1694255.m3u8",
-      "logoUrl": "https://i.ibb.co/21sXZ3GT/24h.png"
-    },
-    {
-      "id": "24-horas-spain-publico",
-      "name": "24 Horas (Spain)",
-      "category": "Notícias",
-      "subcategory": "Público",
-      "country": "ES",
-      "streamUrl": "https://ztnr.rtve.es/ztnr/1694255.m3u8",
-      "logoUrl": "https://i.ibb.co/21sXZ3GT/24h.png"
-    },
-    {
       "id": "24-tv",
       "name": "24 TV",
       "category": "Notícias",
@@ -185,24 +167,6 @@
       "subcategory": "Notícias",
       "country": "UK",
       "streamUrl": "https://vs-cmaf-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/hevc_iptv_mse_v0.mpd",
-      "logoUrl": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_BBC_NEWS/images/LOGO_HD/image.png"
-    },
-    {
-      "id": "bbc-news-north-america",
-      "name": "BBC News North America",
-      "category": "Notícias",
-      "subcategory": "Notícias",
-      "country": "UK",
-      "streamUrl": "http://23.237.104.106:8080/USA_BBC_NEWS/index.m3u8",
-      "logoUrl": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_BBC_NEWS/images/LOGO_HD/image.png"
-    },
-    {
-      "id": "bbc-news-south-asia",
-      "name": "BBC News South Asia",
-      "category": "Notícias",
-      "subcategory": "Notícias",
-      "country": "UK",
-      "streamUrl": "https://mumbai-edge.smartplaytv.in/BBCNews/index.m3u8",
       "logoUrl": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_BBC_NEWS/images/LOGO_HD/image.png"
     },
     {
@@ -465,24 +429,6 @@
       "country": "US",
       "streamUrl": "https://livestream.telvue.com/yumaaz1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
       "logoUrl": "https://i.imgur.com/QsFBCWv.png"
-    },
-    {
-      "id": "100-news",
-      "name": "100% NEWS",
-      "category": "Notícias",
-      "subcategory": "Notícias",
-      "country": "UA",
-      "streamUrl": "http://85.238.112.40:8810/hls_sec/239.33.16.32-.m3u8",
-      "logoUrl": "https://i.imgur.com/bSXKdK5.png"
-    },
-    {
-      "id": "100-news-negocios",
-      "name": "100% NEWS",
-      "category": "Notícias",
-      "subcategory": "Negócios",
-      "country": "UA",
-      "streamUrl": "http://85.238.112.40:8810/hls_sec/239.33.16.32-.m3u8",
-      "logoUrl": "https://i.imgur.com/bSXKdK5.png"
     },
     {
       "id": "apart-tv",
@@ -1583,15 +1529,6 @@
       "logoUrl": "https://images.pluto.tv/channels/63eb9dc84e83e70008abea92/colorLogoPNG.png"
     },
     {
-      "id": "pluto-tv-desenhos-classicos",
-      "name": "Pluto TV Desenhos Classicos",
-      "category": "Filmes",
-      "subcategory": "Séries",
-      "country": "BR",
-      "streamUrl": "https://jmp2.uk/plu-655e5c4d2c46f3000877a54b.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/655e5c4d2c46f3000877a54b/colorLogoPNG.png"
-    },
-    {
       "id": "comedy-central-brasil",
       "name": "Comedy Central Brasil",
       "category": "Filmes",
@@ -2166,15 +2103,6 @@
       "country": "BR",
       "streamUrl": "https://jmp2.uk/plu-5f12136385bccc00070142ed.m3u8",
       "logoUrl": "https://images.pluto.tv/channels/5f12136385bccc00070142ed/colorLogoPNG_1777595293242.png"
-    },
-    {
-      "id": "naruto-brazil",
-      "name": "Naruto Brazil",
-      "category": "Família",
-      "subcategory": "Animação",
-      "country": "US",
-      "streamUrl": "https://jmp2.uk/plu-5f6df5a173d7340007c559f7.m3u8",
-      "logoUrl": "https://i.imgur.com/M8X3Kvc.png"
     },
     {
       "id": "discovery-kids-latin-america-brazil",
