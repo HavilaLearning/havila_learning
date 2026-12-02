@@ -53,6 +53,1455 @@
   },
   "channels": [
     {
+      "id": "cosmos-tv",
+      "name": "Cosmos TV",
+      "category": "Descobrir",
+      "subcategory": "Ciência",
+      "country": "PY",
+      "streamUrl": "https://video.hostingcaaguazu.com:19360/cosmostv/cosmostv.m3u8",
+      "logoUrl": "https://i.imgur.com/dAMyExY.jpg"
+    },
+    {
+      "id": "discovery-science-latin-america",
+      "name": "Discovery Science Latin America",
+      "category": "Descobrir",
+      "subcategory": "Ciência",
+      "country": "US",
+      "streamUrl": "http://45.171.64.30:6060/play/a007/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png"
+    },
+    {
+      "id": "inwonder",
+      "name": "InWonder",
+      "category": "Descobrir",
+      "subcategory": "Ciência",
+      "country": "NL",
+      "streamUrl": "https://amg00861-terninternation-inwonder-samsungau-1k63k.amagi.tv/playlist/amg00861-terninternation-inwonder-samsungau/playlist.m3u8",
+      "logoUrl": "https://cdn.uc.assets.prezly.com/f12e798d-6da4-46e1-8ec5-e391d6762659/InWonder_portrait-purple.png"
+    },
+    {
+      "id": "smithsonian-channel-selects-united-states",
+      "name": "Smithsonian Channel Selects (United States)",
+      "category": "Descobrir",
+      "subcategory": "Ciência",
+      "country": "US",
+      "streamUrl": "https://jmp2.uk/plu-5f21ea08007a49000762d349.m3u8",
+      "logoUrl": "https://i.imgur.com/Kt5j8Vr.png"
+    },
+    {
+      "id": "umsa-tvu-internacional",
+      "name": "UMSA TVU Internacional",
+      "category": "Descobrir",
+      "subcategory": "Ciência",
+      "country": "BO",
+      "streamUrl": "https://edge.enhdtv.com/8026/index.m3u8",
+      "logoUrl": "https://tvu.umsa.bo/documents/780216/12171558/Logo+TVU-Int.png/b67c9c61-7516-e38a-a425-72e61f3824c6?t=1751574228493"
+    },
+    {
+      "id": "wonder",
+      "name": "Wonder",
+      "category": "Descobrir",
+      "subcategory": "Ciência",
+      "country": "UK",
+      "streamUrl": "https://lds-wonder-rakuten.amagi.tv/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/LquGNbh.png"
+    },
+    {
+      "id": "vietnam-today",
+      "name": "Vietnam Today",
+      "category": "Descobrir",
+      "subcategory": "Cultura",
+      "country": "VN",
+      "streamUrl": "https://amagi-live.ondemandkorea.com/amgplt0456.m3u8",
+      "logoUrl": "https://i.imgur.com/xW9rY7s.png"
+    },
+    {
+      "id": "animal-planet-czech-republic",
+      "name": "Animal Planet (Czech Republic)",
+      "category": "Descobrir",
+      "subcategory": "Documentário",
+      "country": "CZ",
+      "streamUrl": "http://88.212.15.17/live/test_animal_planet_hd_hevc/playlist.m3u8",
+      "logoUrl": "https://static.wikia.nocookie.net/logopedia/images/5/5c/Animal_Planet_2018_%28Vertical%29.svg/revision/latest?cb=20190715124953"
+    },
+    {
+      "id": "detetives-medicos",
+      "name": "Detetives Medicos",
+      "category": "Descobrir",
+      "subcategory": "Documentário",
+      "country": "BR",
+      "streamUrl": "https://jmp2.uk/plu-638df93ae2f2a3000737c168.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/638df93ae2f2a3000737c168/colorLogoPNG.png"
+    },
+    {
+      "id": "history-brazil",
+      "name": "History (Brazil)",
+      "category": "Descobrir",
+      "subcategory": "Documentário",
+      "country": "BR",
+      "streamUrl": "http://45.177.114.114/HISTORY/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png"
+    },
+    {
+      "id": "history-2-latin-america-brazil",
+      "name": "History 2 Latin America Brazil",
+      "category": "Descobrir",
+      "subcategory": "Documentário",
+      "country": "US",
+      "streamUrl": "http://45.177.114.114/HISTORY_2/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/History2_logo_%282022%29.svg/500px-History2_logo_%282022%29.svg.png"
+    },
+    {
+      "id": "pluto-tv-investigacao",
+      "name": "Pluto TV Investigacao",
+      "category": "Descobrir",
+      "subcategory": "Documentário",
+      "country": "BR",
+      "streamUrl": "https://jmp2.uk/plu-5f32cf37c9ff2b00082adbc8.m3u8",
+      "logoUrl": "https://i.imgur.com/JlQq0YJ.png"
+    },
+    {
+      "id": "wild-tv",
+      "name": "Wild TV",
+      "category": "Descobrir",
+      "subcategory": "Documentário",
+      "country": "CA",
+      "streamUrl": "https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/a/a7/Wild_TV_logo_2020.png/960px-Wild_TV_logo_2020.png"
+    },
+    {
+      "id": "univer-tv",
+      "name": "Univer TV",
+      "category": "Descobrir",
+      "subcategory": "Educação",
+      "country": "RU",
+      "streamUrl": "https://cdn.universmotri.ru/live/smil:univer.smil/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/r3u0mxr.png"
+    },
+    {
+      "id": "universitaria-tv",
+      "name": "Universitaria TV",
+      "category": "Descobrir",
+      "subcategory": "Educação",
+      "country": "PE",
+      "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/uraniotv/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/OcDimHX.png"
+    },
+    {
+      "id": "tv-zimbo",
+      "name": "TV Zimbo",
+      "category": "Descobrir",
+      "subcategory": "Geral",
+      "country": "AO",
+      "streamUrl": "https://sgn-cdn-video.vods2africa.com/Tv-Zimbo/index.fmp4.m3u8",
+      "logoUrl": "https://i.imgur.com/SFD8CBh.png"
+    },
+    {
+      "id": "rmc-life",
+      "name": "RMC Life",
+      "category": "Descobrir",
+      "subcategory": "Interativo",
+      "country": "FR",
+      "streamUrl": "https://d3dcdjv6dx07iz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-eaaww2dyp3iih/RMC_Life_FR.m3u8",
+      "logoUrl": "https://img1.dc2.oqee.net/channel_pictures/3606/w512"
+    },
+    {
+      "id": "30a-we-love-cars",
+      "name": "30A We Love Cars",
+      "category": "Desporto",
+      "subcategory": "Auto",
+      "country": "US",
+      "streamUrl": "https://30a-tv.com/feeds/vidaa/cars.m3u8",
+      "logoUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxroqfE_hvEApKMQx03sSYXPeEh4ClaF5QSa8XfRwJW_So3vfSN0CjqzxN30H-qEBswqU&usqp=CAU"
+    },
+    {
+      "id": "canal-motor",
+      "name": "Canal Motor",
+      "category": "Desporto",
+      "subcategory": "Auto",
+      "country": "NO",
+      "streamUrl": "https://digicom.hls.iptvdc.com/canalmotor/index.m3u8",
+      "logoUrl": "https://i.imgur.com/nCAt3QN.png"
+    },
+    {
+      "id": "choppertown",
+      "name": "Choppertown",
+      "category": "Desporto",
+      "subcategory": "Auto",
+      "country": "US",
+      "streamUrl": "https://linear-11.frequency.stream/dist/glewedtv/11/hls/master/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/U6cu5Ms.png"
+    },
+    {
+      "id": "discovery-turbo-italy",
+      "name": "Discovery Turbo (Italy)",
+      "category": "Desporto",
+      "subcategory": "Auto",
+      "country": "IT",
+      "streamUrl": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/TURBO/CMAF/index.m3u8",
+      "logoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Discovery_Turbo_Italy.svg/1920px-Discovery_Turbo_Italy.svg.png"
+    },
+    {
+      "id": "discovery-turbo-united-states",
+      "name": "Discovery Turbo (United States)",
+      "category": "Desporto",
+      "subcategory": "Auto",
+      "country": "US",
+      "streamUrl": "http://41.205.93.154/ESPNNEWS/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Discovery_Turbo_2025.svg/1920px-Discovery_Turbo_2025.svg.png"
+    },
+    {
+      "id": "discovery-turbo-latin-america",
+      "name": "Discovery Turbo Latin America",
+      "category": "Desporto",
+      "subcategory": "Auto",
+      "country": "US",
+      "streamUrl": "http://38.134.250.110:8000/play/a01y/index.m3u8",
+      "logoUrl": "https://i.imgur.com/1pQPxu3.png"
+    },
+    {
+      "id": "drive",
+      "name": "Drive",
+      "category": "Desporto",
+      "subcategory": "Auto",
+      "country": "RU",
+      "streamUrl": "https://stream8.cinerama.uz/1421/tracks-v1a1/mono.m3u8",
+      "logoUrl": "https://i.imgur.com/FnuwfSC.png"
+    },
+    {
+      "id": "fierro-a-fondo-tv",
+      "name": "Fierro a Fondo TV",
+      "category": "Desporto",
+      "subcategory": "Auto",
+      "country": "US",
+      "streamUrl": "http://45.70.201.81:8000/play/a00x/index.m3u8",
+      "logoUrl": "https://pbs.twimg.com/profile_images/1903618079696773120/maQJpd9__400x400.jpg"
+    },
+    {
+      "id": "garage-tv-latin-america",
+      "name": "Garage TV Latin America",
+      "category": "Desporto",
+      "subcategory": "Auto",
+      "country": "AR",
+      "streamUrl": "https://stream1.sersat.com/hls/garagetv.m3u8",
+      "logoUrl": "https://i.imgur.com/FqFxog1.png"
+    },
+    {
+      "id": "introuble",
+      "name": "InTrouble",
+      "category": "Desporto",
+      "subcategory": "Auto",
+      "country": "NL",
+      "streamUrl": "https://amg00861-amg00861c6-stirr-us-8229.playouts.now.amagi.tv/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/a40chFI.png"
+    },
+    {
+      "id": "motorvision",
+      "name": "Motorvision",
+      "category": "Desporto",
+      "subcategory": "Auto",
+      "country": "DE",
+      "streamUrl": "https://mvg-mv-xumo.otteravision.com/mvg/mv/mv.m3u8",
+      "logoUrl": "https://i.imgur.com/v4kj8pI.png"
+    },
+    {
+      "id": "pluto-tv-turbo",
+      "name": "Pluto TV Turbo",
+      "category": "Desporto",
+      "subcategory": "Auto",
+      "country": "BR",
+      "streamUrl": "https://jmp2.uk/plu-6014761dfb91870008ea6463.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/6014761dfb91870008ea6463/colorLogoPNG.png"
+    },
+    {
+      "id": "powernation-tv",
+      "name": "PowerNation TV",
+      "category": "Desporto",
+      "subcategory": "Auto",
+      "country": "US",
+      "streamUrl": "https://amg01258-raycomsports-powernationau-samsungau-18bwc.amagi.tv/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/jguTO8E.png"
+    },
+    {
+      "id": "30a-golf-kingdom",
+      "name": "30A Golf Kingdom",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "US",
+      "streamUrl": "https://30a-tv.com/feeds/vidaa/golf.m3u8",
+      "logoUrl": "https://i.imgur.com/Lv53nh4.png"
+    },
+    {
+      "id": "a-spor-sd",
+      "name": "A Spor SD",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "TR",
+      "streamUrl": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8",
+      "logoUrl": "https://i.imgur.com/ZhkZzLf.png"
+    },
+    {
+      "id": "aci-sport-tv-sd",
+      "name": "ACI Sport TV SD",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "IT",
+      "streamUrl": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8",
+      "logoUrl": "https://i.imgur.com/U8cHMOt.png"
+    },
+    {
+      "id": "africa-24-sport",
+      "name": "Africa 24 Sport",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "FR",
+      "streamUrl": "https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8",
+      "logoUrl": "https://i0.wp.com/africa24tv.com/wp-content/uploads/2023/12/LOGO-AFRICASPORT-4-HD-sans-fond.png?fit=512%2C107&ssl=1"
+    },
+    {
+      "id": "as3-sport-tv",
+      "name": "AS3 Sport TV",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "VE",
+      "streamUrl": "https://streamtv.as3sport.online:3394/hybrid/play.m3u8",
+      "logoUrl": "https://i.ibb.co/bRmGbsyV/A3-SPORTTV.jpg"
+    },
+    {
+      "id": "bein-sports-xtra",
+      "name": "beIN SPORTS XTRA",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "US",
+      "streamUrl": "https://bein-xtra-bein.amagi.tv/playlist.m3u8",
+      "logoUrl": "https://i.ibb.co/HT49GPmB/XTRA-2.png"
+    },
+    {
+      "id": "canal-sport-2-sk",
+      "name": "Canal+ Sport 2 SK",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "SK",
+      "streamUrl": "http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport2/live_fullhd?offsetSeconds=0",
+      "logoUrl": "https://static.wikia.nocookie.net/logopedia/images/a/ab/CANAL%2B_SPORT_2.svg/revision/latest?cb=20241028202739"
+    },
+    {
+      "id": "canal-sport-5-sk",
+      "name": "Canal+ Sport 5 SK",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "SK",
+      "streamUrl": "http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport5/live_fullhd?offsetSeconds=0",
+      "logoUrl": "https://static.wikia.nocookie.net/logopedia/images/3/39/CANAL%2B_SPORT_5.svg/revision/latest?cb=20241028202829"
+    },
+    {
+      "id": "cbs-sports-hq",
+      "name": "CBS Sports HQ",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "US",
+      "streamUrl": "https://jmp2.uk/plu-5e9f2c05172a0f0007db4786.m3u8",
+      "logoUrl": "https://i.imgur.com/q8BENJg.png"
+    },
+    {
+      "id": "eleven-sports-2",
+      "name": "Eleven Sports 2",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "PL",
+      "streamUrl": "http://92.114.85.87:8002/play/a00f/index.m3u8",
+      "logoUrl": "https://i.imgur.com/bTIRgqG.png"
+    },
+    {
+      "id": "eleven-sports-4",
+      "name": "Eleven Sports 4",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "PL",
+      "streamUrl": "http://92.114.85.87:8002/play/a00h/index.m3u8",
+      "logoUrl": "https://i.imgur.com/SEKXaAW.png"
+    },
+    {
+      "id": "espn-brazil",
+      "name": "ESPN (Brazil)",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "BR",
+      "streamUrl": "http://181.78.197.59:8000/play/a07z/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png"
+    },
+    {
+      "id": "espn-united-states-hd",
+      "name": "ESPN (United States) HD",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "US",
+      "streamUrl": "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png"
+    },
+    {
+      "id": "espn-4-brazil",
+      "name": "ESPN 4 (Brazil)",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "BR",
+      "streamUrl": "http://181.78.197.59:8000/play/a07n/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ESPN_4_logo.svg/960px-ESPN_4_logo.svg.png"
+    },
+    {
+      "id": "eurosport",
+      "name": "Eurosport",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "IN",
+      "streamUrl": "https://drk6xq0vhn.gpcdn.net/live/euro_sports_hd_abr/index.m3u8",
+      "logoUrl": "https://dtil.tmsimg.com/assets/GNLZZGG002E9LQS.png?lock=720x540"
+    },
+    {
+      "id": "fifa-portuguese",
+      "name": "FIFA+ Portuguese",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "UK",
+      "streamUrl": "https://e3be9ac5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfRklGQVBsdXNQb3J0dWd1ZXNlX0hMUw/playlist.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png"
+    },
+    {
+      "id": "fifa-united-states",
+      "name": "FIFA+ United States",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "UK",
+      "streamUrl": "https://d2w9q46ikgrcwx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-of5cbk3sav3w5/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png"
+    },
+    {
+      "id": "fox-deportes",
+      "name": "Fox Deportes",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "US",
+      "streamUrl": "http://23.237.104.106:8080/USA_FOX_DEPORTES/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/FOX_Deportes_logo.png/960px-FOX_Deportes_logo.png"
+    },
+    {
+      "id": "fox-sports-1",
+      "name": "Fox Sports 1",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "US",
+      "streamUrl": "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8",
+      "logoUrl": "https://i.imgur.com/O9BapV9.png"
+    },
+    {
+      "id": "fox-sports-news",
+      "name": "Fox Sports News",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "AU",
+      "streamUrl": "https://skynewsau-live-premium.akamaized.net/hls/live/2105307/foxsportsnews/live_1080p.m3u8",
+      "logoUrl": "https://i.imgur.com/FhMQrJk.png"
+    },
+    {
+      "id": "fuel-tv",
+      "name": "FUEL TV",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "PT",
+      "streamUrl": "https://amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8",
+      "logoUrl": "https://i.imgur.com/I8mviBy.png"
+    },
+    {
+      "id": "fuel-tv-au",
+      "name": "FUEL TV AU",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "AU",
+      "streamUrl": "https://amg01074-fueltv-fueltvau-samsungau-g09kq.amagi.tv/playlist/amg01074-fueltv-fueltvau-samsungau/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/I8mviBy.png"
+    },
+    {
+      "id": "ge-fast",
+      "name": "ge Fast",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "BR",
+      "streamUrl": "https://amg00716-globo-amg00716c1-tcl-br-9495.playouts.now.amagi.tv/playlist.m3u8",
+      "logoUrl": "https://i.ibb.co/WGXHDnF/logo-ge-fast.png"
+    },
+    {
+      "id": "n-sports",
+      "name": "N Sports",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "BR",
+      "streamUrl": "https://ogc-nsprt-tcl-roku-syndication.otteravision.com/ogc/nsprt/nsprt.m3u8",
+      "logoUrl": "https://i.imgur.com/7QnJojr.png"
+    },
+    {
+      "id": "pluto-tv-e-sports",
+      "name": "Pluto TV E-Sports",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "US",
+      "streamUrl": "https://jmp2.uk/plu-5ff3934600d4c7000733ff49.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/5ff3934600d4c7000733ff49/colorLogoPNG.png"
+    },
+    {
+      "id": "pluto-tv-esportes",
+      "name": "Pluto TV Esportes",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "BR",
+      "streamUrl": "https://jmp2.uk/plu-5f32d2db0af67400077f29c4.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/5f32d2db0af67400077f29c4/colorLogoSVG_1780355759776.svg"
+    },
+    {
+      "id": "red-bull-tv",
+      "name": "Red Bull TV",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "AT",
+      "streamUrl": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png"
+    },
+    {
+      "id": "red-bull-tv-br",
+      "name": "Red Bull TV BR",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "BR",
+      "streamUrl": "https://d03ae6b5c6724c24867e97a3dc04934a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1026-WORBBRPTFAST-WHALETVPLUS/1026/hls/master/playlist.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png"
+    },
+    {
+      "id": "sony-sports-ten-1-hd",
+      "name": "Sony Sports Ten 1 HD",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "IN",
+      "streamUrl": "http://103.185.24.134:3001/SonyTenSports1/index.m3u8",
+      "logoUrl": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SONY_SPORTS_TEN_1/images/LOGO_HD/image.png"
+    },
+    {
+      "id": "viju-sport",
+      "name": "viju+ Sport",
+      "category": "Desporto",
+      "subcategory": "Desporto",
+      "country": "RU",
+      "streamUrl": "http://stream.mcquack.net/333/index.m3u8",
+      "logoUrl": "https://i.imgur.com/fXESG0l.png"
+    },
+    {
+      "id": "30a-darcizzle-offshore",
+      "name": "30A Darcizzle Offshore",
+      "category": "Desporto",
+      "subcategory": "Outdoor",
+      "country": "US",
+      "streamUrl": "https://30a-tv.com/darcizzle.m3u8",
+      "logoUrl": "https://i.imgur.com/Q4l2uao.png"
+    },
+    {
+      "id": "agricultura-tv",
+      "name": "Agricultura TV",
+      "category": "Desporto",
+      "subcategory": "Outdoor",
+      "country": "CL",
+      "streamUrl": "https://redirector.rudo.video/hls-video/ey6283je82983je9823je8jowowiekldk9838274/921tv/921tv.smil/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/sxrYc3Q.png"
+    },
+    {
+      "id": "agro-tv-peru",
+      "name": "Agro TV (Peru)",
+      "category": "Desporto",
+      "subcategory": "Outdoor",
+      "country": "PE",
+      "streamUrl": "https://live-evg8.tv360.bitel.com.pe/bitel/agroSRT/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/1uLGa3w.png"
+    },
+    {
+      "id": "agrocanal",
+      "name": "AgroCanal",
+      "category": "Desporto",
+      "subcategory": "Outdoor",
+      "country": "BR",
+      "streamUrl": "http://45.162.64.114/AGRO_CANAL/index.m3u8",
+      "logoUrl": "https://i.imgur.com/5XyopHf.png"
+    },
+    {
+      "id": "agrotendencia-tv",
+      "name": "Agrotendencia TV",
+      "category": "Desporto",
+      "subcategory": "Outdoor",
+      "country": "CR",
+      "streamUrl": "https://5fc584f3f19c9.streamlock.net/agrotendencia/videoagrotendencia_hls1/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/frd60hR.png"
+    },
+    {
+      "id": "akc-tv",
+      "name": "AKC TV",
+      "category": "Desporto",
+      "subcategory": "Outdoor",
+      "country": "US",
+      "streamUrl": "https://broadcast.blivenyc.com/speed/broadcast/22/desktop-playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/XRTfoSp.png"
+    },
+    {
+      "id": "italian-fishing-tv",
+      "name": "Italian Fishing TV",
+      "category": "Desporto",
+      "subcategory": "Outdoor",
+      "country": "IT",
+      "streamUrl": "https://fms.premio.link/fishingtv/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/qrn6tUO.png"
+    },
+    {
+      "id": "love-nature",
+      "name": "Love Nature",
+      "category": "Desporto",
+      "subcategory": "Outdoor",
+      "country": "CA",
+      "streamUrl": "https://aegis-cloudfront-1.tubi.video/6d6d0f24-8445-4b4c-bdf6-44f9e38beaa4/playlist.m3u8",
+      "logoUrl": "https://tv.lovenature.com/wp-content/uploads/2024/10/LoveNature2024_Logo_full_colour-copy.png"
+    },
+    {
+      "id": "red-bull-tv-outdoor",
+      "name": "Red Bull TV",
+      "category": "Desporto",
+      "subcategory": "Outdoor",
+      "country": "AT",
+      "streamUrl": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png"
+    },
+    {
+      "id": "red-bull-tv-br-outdoor",
+      "name": "Red Bull TV BR",
+      "category": "Desporto",
+      "subcategory": "Outdoor",
+      "country": "BR",
+      "streamUrl": "https://d03ae6b5c6724c24867e97a3dc04934a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1026-WORBBRPTFAST-WHALETVPLUS/1026/hls/master/playlist.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png"
+    },
+    {
+      "id": "waterbear",
+      "name": "WaterBear",
+      "category": "Desporto",
+      "subcategory": "Outdoor",
+      "country": "CH",
+      "streamUrl": "https://amg01415-waterbearnetwor-waterbear-samsunguk-1h0y8.amagi.tv/playlist/amg01415-waterbearnetwor-waterbear-samsunguk/playlist.m3u8",
+      "logoUrl": "https://framerusercontent.com/images/41VQQ7F0fYlp1MX1N4Ixog5QnPI.png"
+    },
+    {
+      "id": "discovery-kids-latin-america-brazil",
+      "name": "Discovery Kids Latin America Brazil",
+      "category": "Família",
+      "subcategory": "Animação",
+      "country": "US",
+      "streamUrl": "http://15.204.246.24:8080/DiscoveryKidsHD/index.m3u8",
+      "logoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Discovery_Kids_2021_2D_sin_wordmark.svg/960px-Discovery_Kids_2021_2D_sin_wordmark.svg.png"
+    },
+    {
+      "id": "pluto-tv-anime-br",
+      "name": "Pluto TV Anime BR",
+      "category": "Família",
+      "subcategory": "Animação",
+      "country": "BR",
+      "streamUrl": "https://jmp2.uk/plu-5f12136385bccc00070142ed.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/5f12136385bccc00070142ed/colorLogoPNG_1777595293242.png"
+    },
+    {
+      "id": "3abn-kids",
+      "name": "3ABN Kids",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "US",
+      "streamUrl": "https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/z3npqO1.png"
+    },
+    {
+      "id": "90-s-kids",
+      "name": "90's Kids",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "US",
+      "streamUrl": "https://jmp2.uk/plu-6452c814939a590008567a3b.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/6452c814939a590008567a3b/colorLogoPNG_1731836283044.png"
+    },
+    {
+      "id": "brat-tv",
+      "name": "Brat TV",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "US",
+      "streamUrl": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/04072b68-dc6a-4d5e-98af-f356ba8d5063/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/Kkcp9Bk.png"
+    },
+    {
+      "id": "cartoon-network-latin-america-brazil",
+      "name": "Cartoon Network Latin America Brazil",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "US",
+      "streamUrl": "http://15.204.246.24:8080/CartoonNetworkHD/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png"
+    },
+    {
+      "id": "cctv-14-hd",
+      "name": "CCTV-14 HD",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "CN",
+      "streamUrl": "http://74.91.26.218:82/live/cctv14hd.m3u8",
+      "logoUrl": "https://i.imgur.com/c5SXW7i.png"
+    },
+    {
+      "id": "christian-youth-channel-cyc",
+      "name": "Christian Youth Channel CYC",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "US",
+      "streamUrl": "http://media3.smc-host.com:1935/cycnow.com/smil:cyc.smil/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/61eV77C.png"
+    },
+    {
+      "id": "deparinti-ro",
+      "name": "DeParinti.ro",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "RO",
+      "streamUrl": "https://live77cdn2.antenaplay.ro/live2_fast/ch4/stream.m3u8",
+      "logoUrl": "https://assets.antenaplay.ro/2023/11/21/EO57SfnF8caVPEaQFs4Z.png"
+    },
+    {
+      "id": "dios-te-ve-kids",
+      "name": "Dios Te Ve Kids",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "HN",
+      "streamUrl": "https://s.emisoras.tv:8081/diostevekids/index.m3u8",
+      "logoUrl": "https://i.imgur.com/GnZicVH.png"
+    },
+    {
+      "id": "discovery-kids-latin-america",
+      "name": "Discovery Kids Latin America",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "US",
+      "streamUrl": "http://181.224.200.5:2277/play/a00o/index.m3u8",
+      "logoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Discovery_Kids_2021_2D_sin_wordmark.svg/960px-Discovery_Kids_2021_2D_sin_wordmark.svg.png"
+    },
+    {
+      "id": "ebs-kids",
+      "name": "EBS Kids",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "KR",
+      "streamUrl": "https://ebsonair.ebs.co.kr/ebsufamilypc/familypc1m/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/62oo8Bx.png"
+    },
+    {
+      "id": "god-stands-kids-club-tv",
+      "name": "God Stands Kids Club TV",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "PK",
+      "streamUrl": "https://online.godstands.tv:5443/WebRTCApp/streams/kidsenglish.m3u8",
+      "logoUrl": "https://i.imgur.com/FxDBbpz.jpeg"
+    },
+    {
+      "id": "gospel-cartoon",
+      "name": "Gospel Cartoon",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "BR",
+      "streamUrl": "https://stmv1.srvif.com/gospelcartoon/gospelcartoon/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/yxjPno5.png"
+    },
+    {
+      "id": "kuriakos-kids",
+      "name": "Kuriakos Kids",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "PT",
+      "streamUrl": "https://w2.manasat.com/kkids/smil:kkids.smil/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/SRX6EPY.png"
+    },
+    {
+      "id": "logos-tv-kids",
+      "name": "Logos TV Kids",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "ES",
+      "streamUrl": "https://streamer1.streamhost.org/salive/logoskidsH/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/Kr3U3Ub.png"
+    },
+    {
+      "id": "o-reino-infantil",
+      "name": "O Reino Infantil",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "US",
+      "streamUrl": "https://jmp2.uk/plu-5f5c216df68f920007888315.m3u8",
+      "logoUrl": "https://i.imgur.com/qoVxc13.png"
+    },
+    {
+      "id": "turma-da-monica",
+      "name": "Turma da Monica",
+      "category": "Família",
+      "subcategory": "Crianças",
+      "country": "US",
+      "streamUrl": "https://jmp2.uk/plu-5f997e44949bc70007a6941e.m3u8",
+      "logoUrl": "https://i.imgur.com/nrvPPrW.png"
+    },
+    {
+      "id": "america-s-test-kitchen",
+      "name": "America's Test Kitchen",
+      "category": "Família",
+      "subcategory": "Culinária",
+      "country": "US",
+      "streamUrl": "https://jmp2.uk/plu-5e84f54a82f05300080e6746.m3u8",
+      "logoUrl": "https://i.imgur.com/prMkTsZ.png"
+    },
+    {
+      "id": "asian-food-network-vietnam",
+      "name": "Asian Food Network Vietnam",
+      "category": "Família",
+      "subcategory": "Culinária",
+      "country": "SG",
+      "streamUrl": "https://freem3u.xyz/api/live/play.m3u8?vid=215",
+      "logoUrl": "https://i.imgur.com/pux6WN8.png"
+    },
+    {
+      "id": "bon-appetit",
+      "name": "bon appetit",
+      "category": "Família",
+      "subcategory": "Culinária",
+      "country": "US",
+      "streamUrl": "https://bonappetit-samsung.amagi.tv/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/YhFFxlE.png"
+    },
+    {
+      "id": "canal-kuchnia",
+      "name": "Canal+ Kuchnia",
+      "category": "Família",
+      "subcategory": "Culinária",
+      "country": "PL",
+      "streamUrl": "http://92.114.85.87:8019/play/a009/index.m3u8",
+      "logoUrl": "https://i.imgur.com/d1JTJBl.png"
+    },
+    {
+      "id": "chefi-ro",
+      "name": "Chefi.ro",
+      "category": "Família",
+      "subcategory": "Culinária",
+      "country": "RO",
+      "streamUrl": "https://live77cdn2.antenaplay.ro/live2_aws4_sdi13/live2_aws4_sdi13.m3u8",
+      "logoUrl": "https://static.wikia.nocookie.net/logopedia/images/1/1c/Chefi.ro_2026.png"
+    },
+    {
+      "id": "cooking-channel",
+      "name": "Cooking Channel",
+      "category": "Família",
+      "subcategory": "Culinária",
+      "country": "US",
+      "streamUrl": "http://23.237.104.106:8080/USA_COOKING/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Cooking_Channel.svg/960px-Cooking_Channel.svg.png"
+    },
+    {
+      "id": "el-gourmet",
+      "name": "El Gourmet",
+      "category": "Família",
+      "subcategory": "Culinária",
+      "country": "AR",
+      "streamUrl": "http://15.204.246.24:8080/ElGourmetHD/index.m3u8",
+      "logoUrl": "https://i.imgur.com/ByMyRI9.png"
+    },
+    {
+      "id": "food-network-italy",
+      "name": "Food Network (Italy)",
+      "category": "Família",
+      "subcategory": "Culinária",
+      "country": "IT",
+      "streamUrl": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/FOODNETWORK/CMAF/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Food_Network_New_Logo.png/960px-Food_Network_New_Logo.png"
+    },
+    {
+      "id": "in-the-kitchen",
+      "name": "In the Kitchen",
+      "category": "Família",
+      "subcategory": "Culinária",
+      "country": "US",
+      "streamUrl": "https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc4us/master.m3u8",
+      "logoUrl": "https://i.imgur.com/HrRUd6r.png"
+    },
+    {
+      "id": "tastemade-brasil",
+      "name": "Tastemade Brasil",
+      "category": "Família",
+      "subcategory": "Culinária",
+      "country": "US",
+      "streamUrl": "https://jmp2.uk/plu-5fd1419a3b4f4b000773ba85.m3u8",
+      "logoUrl": "https://i.imgur.com/FPy4zF4.png"
+    },
+    {
+      "id": "1kzn-tv",
+      "name": "1KZN TV",
+      "category": "Família",
+      "subcategory": "Família",
+      "country": "ZA",
+      "streamUrl": "https://cdn.freevisiontv.co.za/sttv/smil:1kzn.stream.smil/playlist.m3u8",
+      "logoUrl": "https://admango.cdn.mangomolo.com/analytics/uploads/188/6544bebaae.jpg"
+    },
+    {
+      "id": "active-family-hd",
+      "name": "Active Family HD",
+      "category": "Família",
+      "subcategory": "Família",
+      "country": "PL",
+      "streamUrl": "http://92.114.85.87:8010/play/a00p/index.m3u8",
+      "logoUrl": "https://i.imgur.com/I1wdWAo.png"
+    },
+    {
+      "id": "rakuten-tv-family-movies",
+      "name": "Rakuten TV Family Movies",
+      "category": "Família",
+      "subcategory": "Família",
+      "country": "ES",
+      "streamUrl": "https://b0d59c8c98974e708e5ccb9a27cdfdfc.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6205/master.m3u8",
+      "logoUrl": "https://i.imgur.com/Meew6eX.png"
+    },
+    {
+      "id": "sts-hd",
+      "name": "STS HD",
+      "category": "Família",
+      "subcategory": "Família",
+      "country": "RU",
+      "streamUrl": "http://stream.mcquack.net/138/index.m3u8",
+      "logoUrl": "https://i.imgur.com/ilUzAeb.png"
+    },
+    {
+      "id": "artflix-movie-classics",
+      "name": "ARTFLIX Movie Classics",
+      "category": "Filmes",
+      "subcategory": "Clássicos",
+      "country": "US",
+      "streamUrl": "https://amogonetworx-artflix-1-nl.samsung.wurl.tv/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/5pOZQB4.png"
+    },
+    {
+      "id": "awtv-classicos",
+      "name": "AWTV",
+      "category": "Filmes",
+      "subcategory": "Clássicos",
+      "country": "BR",
+      "streamUrl": "https://awtv.nuvemplay.live/hls/stream.m3u8",
+      "logoUrl": "https://i.imgur.com/2tdMyef.png"
+    },
+    {
+      "id": "becker-sweden",
+      "name": "Becker (Sweden)",
+      "category": "Filmes",
+      "subcategory": "Clássicos",
+      "country": "SE",
+      "streamUrl": "https://jmp2.uk/plu-672e16f5daad7f0008929a0d.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/672e157d7d5da5000812872d/colorLogoPNG-1731073515797.png"
+    },
+    {
+      "id": "cctv-nostalgia-theater",
+      "name": "CCTV-Nostalgia Theater",
+      "category": "Filmes",
+      "subcategory": "Clássicos",
+      "country": "CN",
+      "streamUrl": "http://38.75.136.137:98/gslb/dsdqpub/hjjc.m3u8?auth=testpub",
+      "logoUrl": "https://i.imgur.com/TVs9PBc.png"
+    },
+    {
+      "id": "cin-cin",
+      "name": "Cin Cin",
+      "category": "Filmes",
+      "subcategory": "Clássicos",
+      "country": "IT",
+      "streamUrl": "https://jmp2.uk/plu-65cb78b83a116800079e2e35.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/65cb78b83a116800079e2e35/colorLogoPNG.png"
+    },
+    {
+      "id": "cinevault-westerns",
+      "name": "Cinevault Westerns",
+      "category": "Filmes",
+      "subcategory": "Clássicos",
+      "country": "US",
+      "streamUrl": "https://gsn-cinevault-westerns-2-us.roku.wurl.tv/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/K1W137J.png"
+    },
+    {
+      "id": "classic-tv-families",
+      "name": "Classic TV: Families",
+      "category": "Filmes",
+      "subcategory": "Clássicos",
+      "country": "US",
+      "streamUrl": "https://jmp2.uk/plu-61325d18f5166c00081b84e0.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/62e91af00c43540007f2bb43/colorLogoPNG.png"
+    },
+    {
+      "id": "mission-impossible-sweden",
+      "name": "Mission Impossible (Sweden)",
+      "category": "Filmes",
+      "subcategory": "Clássicos",
+      "country": "SE",
+      "streamUrl": "https://jmp2.uk/plu-639b4f14be012600070fe1be.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/6478a9e4f77b61000817034b/colorLogoPNG.png"
+    },
+    {
+      "id": "comedy-central-brasil",
+      "name": "Comedy Central Brasil",
+      "category": "Filmes",
+      "subcategory": "Comédia",
+      "country": "BR",
+      "streamUrl": "https://stmv2.srvif.com/gafeab/gafeab/playlist.m3u8",
+      "logoUrl": "https://comcastadvertising.com/wp-content/uploads/2021/10/Comedy-Central-White.png"
+    },
+    {
+      "id": "comedy-central-pluto-tv-br",
+      "name": "Comedy Central Pluto TV BR",
+      "category": "Filmes",
+      "subcategory": "Comédia",
+      "country": "BR",
+      "streamUrl": "https://jmp2.uk/plu-5f357e91b18f0b00073583d2.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/5f357e91b18f0b00073583d2/colorLogoPNG.png"
+    },
+    {
+      "id": "failarmy-brazil",
+      "name": "FailArmy Brazil",
+      "category": "Filmes",
+      "subcategory": "Comédia",
+      "country": "US",
+      "streamUrl": "https://jmp2.uk/plu-5f5141c1605ddf000748eb1b.m3u8",
+      "logoUrl": "https://i.imgur.com/VIpQJxL.png"
+    },
+    {
+      "id": "fora-tedio-tv",
+      "name": "Fora Tedio TV",
+      "category": "Filmes",
+      "subcategory": "Comédia",
+      "country": "BR",
+      "streamUrl": "https://stmv2.srvif.com/foratedio/foratedio/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/R9ul4T1.png"
+    },
+    {
+      "id": "pluto-tv-series-comedia",
+      "name": "Pluto TV Series Comedia",
+      "category": "Filmes",
+      "subcategory": "Comédia",
+      "country": "BR",
+      "streamUrl": "https://jmp2.uk/plu-655e5bc94261ca000810cb17.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/655e5bc94261ca000810cb17/colorLogoPNG.png"
+    },
+    {
+      "id": "home-shopping",
+      "name": "Home & Shopping",
+      "category": "Filmes",
+      "subcategory": "Entretenimento",
+      "country": "KR",
+      "streamUrl": "https://s28.qtcdn.co.kr/media/liveM3U8/idx/518045142/enc/1860408350/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/IcexRXG.png"
+    },
+    {
+      "id": "hyundai-home-shopping-shop",
+      "name": "Hyundai Home Shopping + Shop",
+      "category": "Filmes",
+      "subcategory": "Entretenimento",
+      "country": "KR",
+      "streamUrl": "https://dtvstreaming.hyundaihmall.com/newcjp3/_definst_/newcjpstream.smil/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/DoNOuZE.png"
+    },
+    {
+      "id": "shopping-nt",
+      "name": "Shopping NT",
+      "category": "Filmes",
+      "subcategory": "Entretenimento",
+      "country": "KR",
+      "streamUrl": "https://live.shoppingntmall.com/live/10011.m3u8",
+      "logoUrl": "https://i.imgur.com/BgbJp5X.png"
+    },
+    {
+      "id": "axn-brazil",
+      "name": "AXN (Brazil)",
+      "category": "Filmes",
+      "subcategory": "Filmes",
+      "country": "BR",
+      "streamUrl": "http://170.83.16.50/AXN/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png"
+    },
+    {
+      "id": "axn-movies-portugal",
+      "name": "AXN Movies (Portugal)",
+      "category": "Filmes",
+      "subcategory": "Filmes",
+      "country": "PT",
+      "streamUrl": "http://50.7.120.34:8080/AXN_BLACK/index.m3u8",
+      "logoUrl": "https://i.imgur.com/tJQckal.png"
+    },
+    {
+      "id": "filmes-suspense",
+      "name": "Filmes Suspense",
+      "category": "Filmes",
+      "subcategory": "Filmes",
+      "country": "BR",
+      "streamUrl": "https://jmp2.uk/plu-5f171d3442a0500007362f22.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/5f171d3442a0500007362f22/colorLogoPNG.png"
+    },
+    {
+      "id": "gospel-movie-tv-filmes",
+      "name": "Gospel Movie TV",
+      "category": "Filmes",
+      "subcategory": "Filmes",
+      "country": "BR",
+      "streamUrl": "https://stmv1.srvif.com/gospelf/gospelf/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/cQN3nWt.png"
+    },
+    {
+      "id": "itage-tv",
+      "name": "Itage TV",
+      "category": "Filmes",
+      "subcategory": "Filmes",
+      "country": "NG",
+      "streamUrl": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_011/Stream/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/FP1aUPw.jpg"
+    },
+    {
+      "id": "kuriakos-cine",
+      "name": "Kuriakos Cine",
+      "category": "Filmes",
+      "subcategory": "Filmes",
+      "country": "PT",
+      "streamUrl": "https://w2.manasat.com/kcine/smil:kcine.smil/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/CZViCwB.jpg"
+    },
+    {
+      "id": "mytime-movie-network-brazil",
+      "name": "MyTime Movie Network (Brazil)",
+      "category": "Filmes",
+      "subcategory": "Filmes",
+      "country": "BR",
+      "streamUrl": "https://appletree-mytime-samsungbrazil.amagi.tv/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/aiGQtzI.png"
+    },
+    {
+      "id": "pluto-tv-ficcao-cientifica",
+      "name": "Pluto TV Ficcao Cientifica",
+      "category": "Filmes",
+      "subcategory": "Filmes",
+      "country": "BR",
+      "streamUrl": "https://jmp2.uk/plu-5fa15ad6367e170007cdd098.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/5fa15ad6367e170007cdd098/colorLogoPNG.png"
+    },
+    {
+      "id": "sony-movies",
+      "name": "Sony Movies",
+      "category": "Filmes",
+      "subcategory": "Filmes",
+      "country": "BR",
+      "streamUrl": "http://45.162.64.114/SONY_MOVIES/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Sony_Movies_Logo.svg/500px-Sony_Movies_Logo.svg.png"
+    },
+    {
+      "id": "telecine-action",
+      "name": "Telecine Action",
+      "category": "Filmes",
+      "subcategory": "Filmes",
+      "country": "BR",
+      "streamUrl": "http://46.151.196.223:14326/",
+      "logoUrl": "https://i.imgur.com/BHYWG0h.png"
+    },
+    {
+      "id": "awtv",
+      "name": "AWTV",
+      "category": "Filmes",
+      "subcategory": "Séries",
+      "country": "BR",
+      "streamUrl": "https://awtv.nuvemplay.live/hls/stream.m3u8",
+      "logoUrl": "https://i.imgur.com/2tdMyef.png"
+    },
+    {
+      "id": "macgyver-united-states",
+      "name": "MacGyver (United States)",
+      "category": "Filmes",
+      "subcategory": "Séries",
+      "country": "BR",
+      "streamUrl": "https://jmp2.uk/plu-63eb9dc84e83e70008abea92.m3u8",
+      "logoUrl": "https://images.pluto.tv/channels/63eb9dc84e83e70008abea92/colorLogoPNG.png"
+    },
+    {
+      "id": "3abn-praise-him-music-network",
+      "name": "3ABN Praise Him Music Network",
+      "category": "Música",
+      "subcategory": "Música",
+      "country": "US",
+      "streamUrl": "https://3abn.bozztv.com/3abn1/PraiseHim/smil:PraiseHim.smil/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/iBcqT8L.png"
+    },
+    {
+      "id": "adb-tv",
+      "name": "ADB TV",
+      "category": "Música",
+      "subcategory": "Música",
+      "country": "PT",
+      "streamUrl": "https://live-tv.waytv.pt/adbtv/adbtv/playlist.m3u8",
+      "logoUrl": "https://i.ibb.co/HGfTJwt/ADBTV.jpg"
+    },
+    {
+      "id": "cbn-gospel",
+      "name": "CBN Gospel",
+      "category": "Música",
+      "subcategory": "Música",
+      "country": "VG",
+      "streamUrl": "https://59d39900ebfb8.streamlock.net/ccbn/ccbn/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/SHBAblV.png"
+    },
+    {
+      "id": "harmony-gospel-music-tv",
+      "name": "Harmony Gospel Music TV",
+      "category": "Música",
+      "subcategory": "Música",
+      "country": "US",
+      "streamUrl": "https://tgn.bozztv.com/watc57/watc57-harmony/watc57-harmony/index.m3u8",
+      "logoUrl": "https://i.imgur.com/iDiGBE3.png"
+    },
+    {
+      "id": "muzangala-tv",
+      "name": "Muzangala TV",
+      "category": "Música",
+      "subcategory": "Música",
+      "country": "AO",
+      "streamUrl": "https://5cf4a2c2512a2.streamlock.net/tvmuzangala/tvmuzangala/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/fBeaJoS.png"
+    },
+    {
+      "id": "nueva-vida-fm",
+      "name": "Nueva Vida FM",
+      "category": "Música",
+      "subcategory": "Música",
+      "country": "PR",
+      "streamUrl": "https://stream.nuevavidafm.net:3937/live/nuevavidalive.m3u8",
+      "logoUrl": "https://i.ibb.co/3mbZWyN/nav-Bar-title-Image-iphone6plus.png"
+    },
+    {
+      "id": "peniel-musical",
+      "name": "Peniel Musical",
+      "category": "Música",
+      "subcategory": "Música",
+      "country": "GT",
+      "streamUrl": "https://s.emisoras.tv:8081/penielmusical/index.m3u8",
+      "logoUrl": "https://i.imgur.com/IFQbGEf.png"
+    },
+    {
+      "id": "spirit-tv",
+      "name": "Spirit TV",
+      "category": "Música",
+      "subcategory": "Música",
+      "country": "US",
+      "streamUrl": "https://cdnlive.myspirit.tv/LS-ATL-43240-2/index.m3u8",
+      "logoUrl": "https://i.imgur.com/yCp6vXz.png"
+    },
+    {
+      "id": "trace-gospel",
+      "name": "Trace Gospel",
+      "category": "Música",
+      "subcategory": "Música",
+      "country": "FR",
+      "streamUrl": "https://channels.trace.plus/Traceprod/GOSPEL_FR_hd/index.m3u8",
+      "logoUrl": "https://i.imgur.com/X0UmU3K.png"
+    },
+    {
+      "id": "trace-gospel-nigeria-and-east-africa",
+      "name": "Trace Gospel Nigeria and East Africa",
+      "category": "Música",
+      "subcategory": "Música",
+      "country": "FR",
+      "streamUrl": "https://channels.trace.plus/Traceprod/GOSPEL_ROA_hd/index.m3u8",
+      "logoUrl": "https://i.imgur.com/X0UmU3K.png"
+    },
+    {
+      "id": "trace-gospel-southern-africa",
+      "name": "Trace Gospel Southern Africa",
+      "category": "Música",
+      "subcategory": "Música",
+      "country": "FR",
+      "streamUrl": "https://channels.trace.plus/Traceprod/GOSPEL_SA_hd/index.m3u8",
+      "logoUrl": "https://i.imgur.com/X0UmU3K.png"
+    },
+    {
+      "id": "actv-united-states",
+      "name": "ACTV (United States)",
+      "category": "Notícias",
+      "subcategory": "Legislativo",
+      "country": "US",
+      "streamUrl": "https://castus-vod-dev.s3.amazonaws.com/vod_clients/athens/live/ch2/video.m3u8",
+      "logoUrl": "https://i.imgur.com/Z6lB0Ww.png"
+    },
+    {
+      "id": "atxn2",
+      "name": "ATXN2",
+      "category": "Notícias",
+      "subcategory": "Legislativo",
+      "country": "US",
+      "streamUrl": "https://cdn-atxn-01.vos360.video/Content/HLS/Live/channel(f97b5ddc-b7e4-dff8-9f10-8c16d0833639)/index.m3u8",
+      "logoUrl": "https://i.imgur.com/tSMtDlz.png"
+    },
+    {
+      "id": "batv-government-channel",
+      "name": "BATV Government Channel",
+      "category": "Notícias",
+      "subcategory": "Legislativo",
+      "country": "US",
+      "streamUrl": "https://livestream.telvue.com/billerica3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/4MdSstx.png"
+    },
+    {
+      "id": "canal-congreso",
+      "name": "Canal Congreso",
+      "category": "Notícias",
+      "subcategory": "Legislativo",
+      "country": "CO",
+      "streamUrl": "http://138.121.15.230:9002/CANAL-CONGRESO/index.m3u8",
+      "logoUrl": "https://i.imgur.com/3VnL8dp.png"
+    },
+    {
+      "id": "canal-gov",
+      "name": "Canal Gov",
+      "category": "Notícias",
+      "subcategory": "Legislativo",
+      "country": "BR",
+      "streamUrl": "http://45.177.114.115/TV_BRASIL_2/index.m3u8",
+      "logoUrl": "https://i.imgur.com/rHPY0Yv.png"
+    },
+    {
+      "id": "tv-camara-brazil",
+      "name": "TV Camara (Brazil)",
+      "category": "Notícias",
+      "subcategory": "Legislativo",
+      "country": "BR",
+      "streamUrl": "https://stream3.camara.gov.br/tv1/manifest.m3u8",
+      "logoUrl": "https://i.imgur.com/Sdou1Ab.png"
+    },
+    {
+      "id": "yuma-channel-72",
+      "name": "Yuma Channel 72",
+      "category": "Notícias",
+      "subcategory": "Legislativo",
+      "country": "US",
+      "streamUrl": "https://livestream.telvue.com/yumaaz1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/QsFBCWv.png"
+    },
+    {
+      "id": "accuweather-now",
+      "name": "AccuWeather NOW",
+      "category": "Notícias",
+      "subcategory": "Meteorologia",
+      "country": "US",
+      "streamUrl": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/M8wbVYK.png"
+    },
+    {
+      "id": "fox-weather",
+      "name": "Fox Weather",
+      "category": "Notícias",
+      "subcategory": "Meteorologia",
+      "country": "US",
+      "streamUrl": "https://247wlive.foxweather.com/stream/index.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Fox_Weather_logo.svg/960px-Fox_Weather_logo.svg.png"
+    },
+    {
+      "id": "sky-news-weather",
+      "name": "Sky News Weather",
+      "category": "Notícias",
+      "subcategory": "Meteorologia",
+      "country": "UK",
+      "streamUrl": "https://distro001-gb-hls1-prd.delivery.skycdp.com/easel_cdn/ngrp:weather_loop.stream_all/playlist.m3u8",
+      "logoUrl": "https://pbs.twimg.com/profile_images/1604994875459518464/lGt2wEqM_400x400.jpg"
+    },
+    {
+      "id": "weatherspy-australia",
+      "name": "WeatherSpy (Australia)",
+      "category": "Notícias",
+      "subcategory": "Meteorologia",
+      "country": "AU",
+      "streamUrl": "https://jukin-weatherspy-2-au.samsung.wurl.tv/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/GTxN2nH.png"
+    },
+    {
+      "id": "apart-tv",
+      "name": "apart TV",
+      "category": "Notícias",
+      "subcategory": "Negócios",
+      "country": "LU",
+      "streamUrl": "https://2-fss-2.streamhoster.com/pl_124/206820-4338160-1/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/IBcMIcZ.png"
+    },
+    {
+      "id": "bfm-business-negocios",
+      "name": "BFM Business",
+      "category": "Notícias",
+      "subcategory": "Negócios",
+      "country": "FR",
+      "streamUrl": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?end=END&start=LIVE",
+      "logoUrl": "https://i.imgur.com/psqIHn4.png"
+    },
+    {
+      "id": "bloomberg-originals",
+      "name": "Bloomberg Originals",
+      "category": "Notícias",
+      "subcategory": "Negócios",
+      "country": "US",
+      "streamUrl": "https://bloomberg.com/media-manifest/streams/qt.m3u8",
+      "logoUrl": "https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png"
+    },
+    {
+      "id": "bloomberg-tv-asia-live-event",
+      "name": "Bloomberg TV Asia Live Event",
+      "category": "Notícias",
+      "subcategory": "Negócios",
+      "country": "US",
+      "streamUrl": "https://bloomberg.com/media-manifest/streams/asia-event.m3u8",
+      "logoUrl": "https://i.imgur.com/OuogLHx.png"
+    },
+    {
+      "id": "cnbc-tv18-prime-hd",
+      "name": "CNBC TV18 Prime HD",
+      "category": "Notícias",
+      "subcategory": "Negócios",
+      "country": "IN",
+      "streamUrl": "https://n18syndication.akamaized.net/bpk-tv/CNBC_Tv18_Prime_HD_NW18_MOB/output01/index.m3u8",
+      "logoUrl": "https://jiotvimages.cdn.jio.com/dare_images/images/CNBCTV18Prime.png"
+    },
+    {
+      "id": "mntv",
+      "name": "MNTV",
+      "category": "Notícias",
+      "subcategory": "Negócios",
+      "country": "MZ",
+      "streamUrl": "https://www.khuwemultimedia.com/hls/mntv/mntv.m3u8",
+      "logoUrl": "https://mntv.co.mz/wp-content/uploads/2025/11/Prancheta-4_1-1.png"
+    },
+    {
+      "id": "negocios-tv",
+      "name": "Negocios TV",
+      "category": "Notícias",
+      "subcategory": "Negócios",
+      "country": "ES",
+      "streamUrl": "https://streaming013.gestec-video.com/hls/negociostv.m3u8",
+      "logoUrl": "https://m.media-amazon.com/images/I/21HEgSJn2gL.png"
+    },
+    {
+      "id": "100-news",
+      "name": "100% NEWS",
+      "category": "Notícias",
+      "subcategory": "Notícias",
+      "country": "UA",
+      "streamUrl": "http://85.238.112.40:8810/hls_sec/239.33.16.32-.m3u8",
+      "logoUrl": "https://i.imgur.com/bSXKdK5.png"
+    },
+    {
       "id": "24-tv",
       "name": "24 TV",
       "category": "Notícias",
@@ -179,13 +1628,13 @@
       "logoUrl": "https://i.imgur.com/psqIHn4.png"
     },
     {
-      "id": "bfm-business-negocios",
-      "name": "BFM Business",
+      "id": "canal-sur-noticias",
+      "name": "Canal Sur Noticias",
       "category": "Notícias",
-      "subcategory": "Negócios",
-      "country": "FR",
-      "streamUrl": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?end=END&start=LIVE",
-      "logoUrl": "https://i.imgur.com/psqIHn4.png"
+      "subcategory": "Notícias",
+      "country": "ES",
+      "streamUrl": "https://cdnlive.codev8.net/rtvalive/smil:channel42.smil/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/A3JscwS.png"
     },
     {
       "id": "cheddar-news",
@@ -233,15 +1682,6 @@
       "logoUrl": "https://i.imgur.com/8MRNFb9.png"
     },
     {
-      "id": "euronews-portuguese",
-      "name": "Euronews Portuguese",
-      "category": "Notícias",
-      "subcategory": "Notícias",
-      "country": "FR",
-      "streamUrl": "https://jmp2.uk/plu-619e6614c9d9650007a2b171.m3u8",
-      "logoUrl": "https://i.imgur.com/8t9mdg9.png"
-    },
-    {
       "id": "euronews-english-hd",
       "name": "Euronews English HD",
       "category": "Notícias",
@@ -251,6 +1691,15 @@
       "logoUrl": "https://jiotvimages.cdn.jio.com/dare_images/images/Euro_News.png"
     },
     {
+      "id": "euronews-portuguese",
+      "name": "Euronews Portuguese",
+      "category": "Notícias",
+      "subcategory": "Notícias",
+      "country": "FR",
+      "streamUrl": "https://jmp2.uk/plu-619e6614c9d9650007a2b171.m3u8",
+      "logoUrl": "https://i.imgur.com/8t9mdg9.png"
+    },
+    {
       "id": "france-24-english",
       "name": "France 24 English",
       "category": "Notícias",
@@ -258,6 +1707,15 @@
       "country": "FR",
       "streamUrl": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8",
       "logoUrl": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png"
+    },
+    {
+      "id": "medibiztv",
+      "name": "MediBizTV",
+      "category": "Notícias",
+      "subcategory": "Notícias",
+      "country": "IN",
+      "streamUrl": "https://43wrzjnpqoxe-hls-live.wmncdn.net/marinebiztvlive/marinebiztvlive/playlist.m3u8",
+      "logoUrl": "https://www.medibiztv.com/assets/logo-E76jcvP9.png"
     },
     {
       "id": "miracle-channel",
@@ -314,6 +1772,15 @@
       "logoUrl": "https://i.imgur.com/ThaRRCN.png"
     },
     {
+      "id": "reino-infantil",
+      "name": "Reino Infantil",
+      "category": "Notícias",
+      "subcategory": "Notícias",
+      "country": "MZ",
+      "streamUrl": "https://www.khuwemultimedia.com/hls/reinoinfantiltv/reinoinfantiltv.m3u8",
+      "logoUrl": "https://i.imgur.com/oAygpDw.png"
+    },
+    {
       "id": "rtp-noticias",
       "name": "RTP Noticias",
       "category": "Notícias",
@@ -323,22 +1790,13 @@
       "logoUrl": "https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpnoticias_2026.png"
     },
     {
-      "id": "mntv",
-      "name": "MNTV",
-      "category": "Notícias",
-      "subcategory": "Negócios",
-      "country": "MZ",
-      "streamUrl": "https://www.khuwemultimedia.com/hls/mntv/mntv.m3u8",
-      "logoUrl": "https://mntv.co.mz/wp-content/uploads/2025/11/Prancheta-4_1-1.png"
-    },
-    {
-      "id": "reino-infantil",
-      "name": "Reino Infantil",
+      "id": "suara-surabaya-visual-radio",
+      "name": "Suara Surabaya Visual Radio",
       "category": "Notícias",
       "subcategory": "Notícias",
-      "country": "MZ",
-      "streamUrl": "https://www.khuwemultimedia.com/hls/reinoinfantiltv/reinoinfantiltv.m3u8",
-      "logoUrl": "https://i.imgur.com/oAygpDw.png"
+      "country": "ID",
+      "streamUrl": "https://ssfm.siar.us/ssfm/live/playlist.m3u8",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/id/f/f8/Suara_Surabaya.svg"
     },
     {
       "id": "tv-mana-mocambique",
@@ -368,121 +1826,13 @@
       "logoUrl": "https://i.imgur.com/Vqv7R3Y.png"
     },
     {
-      "id": "actv-united-states",
-      "name": "ACTV (United States)",
+      "id": "24-horas-spain-publico",
+      "name": "24 Horas (Spain)",
       "category": "Notícias",
-      "subcategory": "Legislativo",
-      "country": "US",
-      "streamUrl": "https://castus-vod-dev.s3.amazonaws.com/vod_clients/athens/live/ch2/video.m3u8",
-      "logoUrl": "https://i.imgur.com/Z6lB0Ww.png"
-    },
-    {
-      "id": "atxn2",
-      "name": "ATXN2",
-      "category": "Notícias",
-      "subcategory": "Legislativo",
-      "country": "US",
-      "streamUrl": "https://cdn-atxn-01.vos360.video/Content/HLS/Live/channel(f97b5ddc-b7e4-dff8-9f10-8c16d0833639)/index.m3u8",
-      "logoUrl": "https://i.imgur.com/tSMtDlz.png"
-    },
-    {
-      "id": "batv-government-channel",
-      "name": "BATV Government Channel",
-      "category": "Notícias",
-      "subcategory": "Legislativo",
-      "country": "US",
-      "streamUrl": "https://livestream.telvue.com/billerica3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/4MdSstx.png"
-    },
-    {
-      "id": "canal-congreso",
-      "name": "Canal Congreso",
-      "category": "Notícias",
-      "subcategory": "Legislativo",
-      "country": "CO",
-      "streamUrl": "http://138.121.15.230:9002/CANAL-CONGRESO/index.m3u8",
-      "logoUrl": "https://i.imgur.com/3VnL8dp.png"
-    },
-    {
-      "id": "canal-gov",
-      "name": "Canal Gov",
-      "category": "Notícias",
-      "subcategory": "Legislativo",
-      "country": "BR",
-      "streamUrl": "http://45.177.114.115/TV_BRASIL_2/index.m3u8",
-      "logoUrl": "https://i.imgur.com/rHPY0Yv.png"
-    },
-    {
-      "id": "tv-camara-brazil",
-      "name": "TV Camara (Brazil)",
-      "category": "Notícias",
-      "subcategory": "Legislativo",
-      "country": "BR",
-      "streamUrl": "https://stream3.camara.gov.br/tv1/manifest.m3u8",
-      "logoUrl": "https://i.imgur.com/Sdou1Ab.png"
-    },
-    {
-      "id": "yuma-channel-72",
-      "name": "Yuma Channel 72",
-      "category": "Notícias",
-      "subcategory": "Legislativo",
-      "country": "US",
-      "streamUrl": "https://livestream.telvue.com/yumaaz1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/QsFBCWv.png"
-    },
-    {
-      "id": "apart-tv",
-      "name": "apart TV",
-      "category": "Notícias",
-      "subcategory": "Negócios",
-      "country": "LU",
-      "streamUrl": "https://2-fss-2.streamhoster.com/pl_124/206820-4338160-1/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/IBcMIcZ.png"
-    },
-    {
-      "id": "bloomberg-originals",
-      "name": "Bloomberg Originals",
-      "category": "Notícias",
-      "subcategory": "Negócios",
-      "country": "US",
-      "streamUrl": "https://bloomberg.com/media-manifest/streams/qt.m3u8",
-      "logoUrl": "https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png"
-    },
-    {
-      "id": "bloomberg-tv-asia-live-event",
-      "name": "Bloomberg TV Asia Live Event",
-      "category": "Notícias",
-      "subcategory": "Negócios",
-      "country": "US",
-      "streamUrl": "https://bloomberg.com/media-manifest/streams/asia-event.m3u8",
-      "logoUrl": "https://i.imgur.com/OuogLHx.png"
-    },
-    {
-      "id": "cnbc-tv18-prime-hd",
-      "name": "CNBC TV18 Prime HD",
-      "category": "Notícias",
-      "subcategory": "Negócios",
-      "country": "IN",
-      "streamUrl": "https://n18syndication.akamaized.net/bpk-tv/CNBC_Tv18_Prime_HD_NW18_MOB/output01/index.m3u8",
-      "logoUrl": "https://jiotvimages.cdn.jio.com/dare_images/images/CNBCTV18Prime.png"
-    },
-    {
-      "id": "negocios-tv",
-      "name": "Negocios TV",
-      "category": "Notícias",
-      "subcategory": "Negócios",
+      "subcategory": "Público",
       "country": "ES",
-      "streamUrl": "https://streaming013.gestec-video.com/hls/negociostv.m3u8",
-      "logoUrl": "https://m.media-amazon.com/images/I/21HEgSJn2gL.png"
-    },
-    {
-      "id": "canal-sur-noticias",
-      "name": "Canal Sur Noticias",
-      "category": "Notícias",
-      "subcategory": "Notícias",
-      "country": "ES",
-      "streamUrl": "https://cdnlive.codev8.net/rtvalive/smil:channel42.smil/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/A3JscwS.png"
+      "streamUrl": "https://ztnr.rtve.es/ztnr/1694255.m3u8",
+      "logoUrl": "https://i.ibb.co/21sXZ3GT/24h.png"
     },
     {
       "id": "canal-sur-noticias-publico",
@@ -512,528 +1862,6 @@
       "logoUrl": "https://i.imgur.com/brCSiGh.png"
     },
     {
-      "id": "accuweather-now",
-      "name": "AccuWeather NOW",
-      "category": "Notícias",
-      "subcategory": "Meteorologia",
-      "country": "US",
-      "streamUrl": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/M8wbVYK.png"
-    },
-    {
-      "id": "fox-weather",
-      "name": "Fox Weather",
-      "category": "Notícias",
-      "subcategory": "Meteorologia",
-      "country": "US",
-      "streamUrl": "https://247wlive.foxweather.com/stream/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Fox_Weather_logo.svg/960px-Fox_Weather_logo.svg.png"
-    },
-    {
-      "id": "sky-news-weather",
-      "name": "Sky News Weather",
-      "category": "Notícias",
-      "subcategory": "Meteorologia",
-      "country": "UK",
-      "streamUrl": "https://distro001-gb-hls1-prd.delivery.skycdp.com/easel_cdn/ngrp:weather_loop.stream_all/playlist.m3u8",
-      "logoUrl": "https://pbs.twimg.com/profile_images/1604994875459518464/lGt2wEqM_400x400.jpg"
-    },
-    {
-      "id": "weatherspy-australia",
-      "name": "WeatherSpy (Australia)",
-      "category": "Notícias",
-      "subcategory": "Meteorologia",
-      "country": "AU",
-      "streamUrl": "https://jukin-weatherspy-2-au.samsung.wurl.tv/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/GTxN2nH.png"
-    },
-    {
-      "id": "espn-4-brazil",
-      "name": "ESPN 4 (Brazil)",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "BR",
-      "streamUrl": "http://181.78.197.59:8000/play/a07n/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ESPN_4_logo.svg/960px-ESPN_4_logo.svg.png"
-    },
-    {
-      "id": "espn-brazil",
-      "name": "ESPN (Brazil)",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "BR",
-      "streamUrl": "http://181.78.197.59:8000/play/a07z/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png"
-    },
-    {
-      "id": "fifa-portuguese",
-      "name": "FIFA+ Portuguese",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "UK",
-      "streamUrl": "https://e3be9ac5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfRklGQVBsdXNQb3J0dWd1ZXNlX0hMUw/playlist.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png"
-    },
-    {
-      "id": "ge-fast",
-      "name": "ge Fast",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "BR",
-      "streamUrl": "https://amg00716-globo-amg00716c1-tcl-br-9495.playouts.now.amagi.tv/playlist.m3u8",
-      "logoUrl": "https://i.ibb.co/WGXHDnF/logo-ge-fast.png"
-    },
-    {
-      "id": "n-sports",
-      "name": "N Sports",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "BR",
-      "streamUrl": "https://ogc-nsprt-tcl-roku-syndication.otteravision.com/ogc/nsprt/nsprt.m3u8",
-      "logoUrl": "https://i.imgur.com/7QnJojr.png"
-    },
-    {
-      "id": "pluto-tv-esportes",
-      "name": "Pluto TV Esportes",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "BR",
-      "streamUrl": "https://jmp2.uk/plu-5f32d2db0af67400077f29c4.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/5f32d2db0af67400077f29c4/colorLogoSVG_1780355759776.svg"
-    },
-    {
-      "id": "red-bull-tv-br",
-      "name": "Red Bull TV BR",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "BR",
-      "streamUrl": "https://d03ae6b5c6724c24867e97a3dc04934a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1026-WORBBRPTFAST-WHALETVPLUS/1026/hls/master/playlist.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png"
-    },
-    {
-      "id": "red-bull-tv-br-outdoor",
-      "name": "Red Bull TV BR",
-      "category": "Desporto",
-      "subcategory": "Outdoor",
-      "country": "BR",
-      "streamUrl": "https://d03ae6b5c6724c24867e97a3dc04934a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1026-WORBBRPTFAST-WHALETVPLUS/1026/hls/master/playlist.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png"
-    },
-    {
-      "id": "30a-golf-kingdom",
-      "name": "30A Golf Kingdom",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "US",
-      "streamUrl": "https://30a-tv.com/feeds/vidaa/golf.m3u8",
-      "logoUrl": "https://i.imgur.com/Lv53nh4.png"
-    },
-    {
-      "id": "a-spor-sd",
-      "name": "A Spor SD",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "TR",
-      "streamUrl": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8",
-      "logoUrl": "https://i.imgur.com/ZhkZzLf.png"
-    },
-    {
-      "id": "aci-sport-tv-sd",
-      "name": "ACI Sport TV SD",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "IT",
-      "streamUrl": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8",
-      "logoUrl": "https://i.imgur.com/U8cHMOt.png"
-    },
-    {
-      "id": "africa-24-sport",
-      "name": "Africa 24 Sport",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "FR",
-      "streamUrl": "https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8",
-      "logoUrl": "https://i0.wp.com/africa24tv.com/wp-content/uploads/2023/12/LOGO-AFRICASPORT-4-HD-sans-fond.png?fit=512%2C107&ssl=1"
-    },
-    {
-      "id": "as3-sport-tv",
-      "name": "AS3 Sport TV",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "VE",
-      "streamUrl": "https://streamtv.as3sport.online:3394/hybrid/play.m3u8",
-      "logoUrl": "https://i.ibb.co/bRmGbsyV/A3-SPORTTV.jpg"
-    },
-    {
-      "id": "bein-sports-xtra",
-      "name": "beIN SPORTS XTRA",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "US",
-      "streamUrl": "https://bein-xtra-bein.amagi.tv/playlist.m3u8",
-      "logoUrl": "https://i.ibb.co/HT49GPmB/XTRA-2.png"
-    },
-    {
-      "id": "canal-sport-2-sk",
-      "name": "Canal+ Sport 2 SK",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "SK",
-      "streamUrl": "http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport2/live_fullhd?offsetSeconds=0",
-      "logoUrl": "https://static.wikia.nocookie.net/logopedia/images/a/ab/CANAL%2B_SPORT_2.svg/revision/latest?cb=20241028202739"
-    },
-    {
-      "id": "canal-sport-5-sk",
-      "name": "Canal+ Sport 5 SK",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "SK",
-      "streamUrl": "http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport5/live_fullhd?offsetSeconds=0",
-      "logoUrl": "https://static.wikia.nocookie.net/logopedia/images/3/39/CANAL%2B_SPORT_5.svg/revision/latest?cb=20241028202829"
-    },
-    {
-      "id": "cbs-sports-hq",
-      "name": "CBS Sports HQ",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "US",
-      "streamUrl": "https://jmp2.uk/plu-5e9f2c05172a0f0007db4786.m3u8",
-      "logoUrl": "https://i.imgur.com/q8BENJg.png"
-    },
-    {
-      "id": "eleven-sports-2",
-      "name": "Eleven Sports 2",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "PL",
-      "streamUrl": "http://92.114.85.87:8002/play/a00f/index.m3u8",
-      "logoUrl": "https://i.imgur.com/bTIRgqG.png"
-    },
-    {
-      "id": "eleven-sports-4",
-      "name": "Eleven Sports 4",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "PL",
-      "streamUrl": "http://92.114.85.87:8002/play/a00h/index.m3u8",
-      "logoUrl": "https://i.imgur.com/SEKXaAW.png"
-    },
-    {
-      "id": "espn-united-states-hd",
-      "name": "ESPN (United States) HD",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "US",
-      "streamUrl": "http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png"
-    },
-    {
-      "id": "eurosport",
-      "name": "Eurosport",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "IN",
-      "streamUrl": "https://drk6xq0vhn.gpcdn.net/live/euro_sports_hd_abr/index.m3u8",
-      "logoUrl": "https://dtil.tmsimg.com/assets/GNLZZGG002E9LQS.png?lock=720x540"
-    },
-    {
-      "id": "fifa-united-states",
-      "name": "FIFA+ United States",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "UK",
-      "streamUrl": "https://d2w9q46ikgrcwx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-of5cbk3sav3w5/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png"
-    },
-    {
-      "id": "fox-deportes",
-      "name": "Fox Deportes",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "US",
-      "streamUrl": "http://23.237.104.106:8080/USA_FOX_DEPORTES/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/FOX_Deportes_logo.png/960px-FOX_Deportes_logo.png"
-    },
-    {
-      "id": "fox-sports-1",
-      "name": "Fox Sports 1",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "US",
-      "streamUrl": "http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8",
-      "logoUrl": "https://i.imgur.com/O9BapV9.png"
-    },
-    {
-      "id": "fox-sports-news",
-      "name": "Fox Sports News",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "AU",
-      "streamUrl": "https://skynewsau-live-premium.akamaized.net/hls/live/2105307/foxsportsnews/live_1080p.m3u8",
-      "logoUrl": "https://i.imgur.com/FhMQrJk.png"
-    },
-    {
-      "id": "fuel-tv",
-      "name": "FUEL TV",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "PT",
-      "streamUrl": "https://amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8",
-      "logoUrl": "https://i.imgur.com/I8mviBy.png"
-    },
-    {
-      "id": "fuel-tv-au",
-      "name": "FUEL TV AU",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "AU",
-      "streamUrl": "https://amg01074-fueltv-fueltvau-samsungau-g09kq.amagi.tv/playlist/amg01074-fueltv-fueltvau-samsungau/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/I8mviBy.png"
-    },
-    {
-      "id": "pluto-tv-e-sports",
-      "name": "Pluto TV E-Sports",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "US",
-      "streamUrl": "https://jmp2.uk/plu-5ff3934600d4c7000733ff49.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/5ff3934600d4c7000733ff49/colorLogoPNG.png"
-    },
-    {
-      "id": "red-bull-tv",
-      "name": "Red Bull TV",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "AT",
-      "streamUrl": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png"
-    },
-    {
-      "id": "red-bull-tv-outdoor",
-      "name": "Red Bull TV",
-      "category": "Desporto",
-      "subcategory": "Outdoor",
-      "country": "AT",
-      "streamUrl": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png"
-    },
-    {
-      "id": "sony-sports-ten-1-hd",
-      "name": "Sony Sports Ten 1 HD",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "IN",
-      "streamUrl": "http://103.185.24.134:3001/SonyTenSports1/index.m3u8",
-      "logoUrl": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SONY_SPORTS_TEN_1/images/LOGO_HD/image.png"
-    },
-    {
-      "id": "viju-sport",
-      "name": "viju+ Sport",
-      "category": "Desporto",
-      "subcategory": "Desporto",
-      "country": "RU",
-      "streamUrl": "http://stream.mcquack.net/333/index.m3u8",
-      "logoUrl": "https://i.imgur.com/fXESG0l.png"
-    },
-    {
-      "id": "agrocanal",
-      "name": "AgroCanal",
-      "category": "Desporto",
-      "subcategory": "Outdoor",
-      "country": "BR",
-      "streamUrl": "http://45.162.64.114/AGRO_CANAL/index.m3u8",
-      "logoUrl": "https://i.imgur.com/5XyopHf.png"
-    },
-    {
-      "id": "30a-darcizzle-offshore",
-      "name": "30A Darcizzle Offshore",
-      "category": "Desporto",
-      "subcategory": "Outdoor",
-      "country": "US",
-      "streamUrl": "https://30a-tv.com/darcizzle.m3u8",
-      "logoUrl": "https://i.imgur.com/Q4l2uao.png"
-    },
-    {
-      "id": "agricultura-tv",
-      "name": "Agricultura TV",
-      "category": "Desporto",
-      "subcategory": "Outdoor",
-      "country": "CL",
-      "streamUrl": "https://redirector.rudo.video/hls-video/ey6283je82983je9823je8jowowiekldk9838274/921tv/921tv.smil/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/sxrYc3Q.png"
-    },
-    {
-      "id": "agro-tv-peru",
-      "name": "Agro TV (Peru)",
-      "category": "Desporto",
-      "subcategory": "Outdoor",
-      "country": "PE",
-      "streamUrl": "https://live-evg8.tv360.bitel.com.pe/bitel/agroSRT/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/1uLGa3w.png"
-    },
-    {
-      "id": "agrotendencia-tv",
-      "name": "Agrotendencia TV",
-      "category": "Desporto",
-      "subcategory": "Outdoor",
-      "country": "CR",
-      "streamUrl": "https://5fc584f3f19c9.streamlock.net/agrotendencia/videoagrotendencia_hls1/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/frd60hR.png"
-    },
-    {
-      "id": "akc-tv",
-      "name": "AKC TV",
-      "category": "Desporto",
-      "subcategory": "Outdoor",
-      "country": "US",
-      "streamUrl": "https://broadcast.blivenyc.com/speed/broadcast/22/desktop-playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/XRTfoSp.png"
-    },
-    {
-      "id": "love-nature",
-      "name": "Love Nature",
-      "category": "Desporto",
-      "subcategory": "Outdoor",
-      "country": "CA",
-      "streamUrl": "https://aegis-cloudfront-1.tubi.video/6d6d0f24-8445-4b4c-bdf6-44f9e38beaa4/playlist.m3u8",
-      "logoUrl": "https://tv.lovenature.com/wp-content/uploads/2024/10/LoveNature2024_Logo_full_colour-copy.png"
-    },
-    {
-      "id": "italian-fishing-tv",
-      "name": "Italian Fishing TV",
-      "category": "Desporto",
-      "subcategory": "Outdoor",
-      "country": "IT",
-      "streamUrl": "https://fms.premio.link/fishingtv/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/qrn6tUO.png"
-    },
-    {
-      "id": "waterbear",
-      "name": "WaterBear",
-      "category": "Desporto",
-      "subcategory": "Outdoor",
-      "country": "CH",
-      "streamUrl": "https://amg01415-waterbearnetwor-waterbear-samsunguk-1h0y8.amagi.tv/playlist/amg01415-waterbearnetwor-waterbear-samsunguk/playlist.m3u8",
-      "logoUrl": "https://framerusercontent.com/images/41VQQ7F0fYlp1MX1N4Ixog5QnPI.png"
-    },
-    {
-      "id": "angel-tv-portuguese",
-      "name": "Angel TV Portuguese",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "IN",
-      "streamUrl": "https://janya-digimix.akamaized.net/vglive-sk-382409/portuese/ngrp:angelportuguese_all/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/qKLEGU7.png"
-    },
-    {
-      "id": "fonte-tv",
-      "name": "Fonte TV",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "BR",
-      "streamUrl": "https://59fb88a1b1108.streamlock.net/fonte/_definst_/fontetv/chunklist_w1224511652.m3u8",
-      "logoUrl": "https://i.imgur.com/7q2BmNc.png"
-    },
-    {
-      "id": "despertar-tv",
-      "name": "Despertar TV",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "BR",
-      "streamUrl": "https://br.conectmy.com.br/DespertarTV/index.m3u8",
-      "logoUrl": ""
-    },
-    {
-      "id": "gospel-movie-tv",
-      "name": "Gospel Movie TV",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "BR",
-      "streamUrl": "https://stmv1.srvif.com/gospelf/gospelf/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/cQN3nWt.png"
-    },
-    {
-      "id": "impd-tv-worldwide",
-      "name": "IMPD TV Worldwide",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "BR",
-      "streamUrl": "https://igrejamundial.nuvemplay.live/hls/stream.m3u8",
-      "logoUrl": "https://i.imgur.com/9dW3AUQ.png"
-    },
-    {
-      "id": "kk-tv",
-      "name": "KK TV",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "AO",
-      "streamUrl": "https://w1.manasat.com/ktv-angola/smil:ktv-angola.smil/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/jWOB0oU.png"
-    },
-    {
-      "id": "kuriakos-tv",
-      "name": "Kuriakos TV",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "PT",
-      "streamUrl": "https://w1.manasat.com/ktv/smil:ktv.smil/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/xdAW0D5.png"
-    },
-    {
-      "id": "novo-tempo",
-      "name": "Novo Tempo",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "BR",
-      "streamUrl": "http://45.162.64.114/NOVO_TEMPO/index.m3u8",
-      "logoUrl": ""
-    },
-    {
-      "id": "plenitude-tv",
-      "name": "Plenitude TV",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "BR",
-      "streamUrl": "https://strv.painelvox.top/plenitude/plenitude/playlist.m3u8",
-      "logoUrl": ""
-    },
-    {
-      "id": "rede-gospel",
-      "name": "Rede Gospel",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "BR",
-      "streamUrl": "https://cdn.live.br1.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/mttSwgO.png"
-    },
-    {
-      "id": "rit-tv",
-      "name": "RIT TV",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "BR",
-      "streamUrl": "https://acesso.ecast.site:3648/live/ritlive.m3u8",
-      "logoUrl": "https://i.imgur.com/Unjs1wi.png"
-    },
-    {
-      "id": "sbn-tv-global",
-      "name": "SBN TV Global",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "US",
-      "streamUrl": "https://watch.sardius.media/channels/Ea867F3e1F56B06/site_8D363D13Eb/live.m3u8",
-      "logoUrl": "https://i.imgur.com/NJu6oYB.png"
-    },
-    {
-      "id": "tv-mana-1",
-      "name": "TV Mana 1",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "PT",
-      "streamUrl": "https://w1.manasat.com/tvmana-1/smil:tvmana-1.smil/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/6jNqpTP.png"
-    },
-    {
       "id": "3abn-proclaim-network",
       "name": "3ABN Proclaim! Network",
       "category": "Religião",
@@ -1041,6 +1869,15 @@
       "country": "US",
       "streamUrl": "https://3abn.bozztv.com/3abn2/Pro_live/smil:Pro_live.smil/playlist.m3u8",
       "logoUrl": "https://i.imgur.com/zUMUNhe.png"
+    },
+    {
+      "id": "acnn",
+      "name": "ACNN",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "NG",
+      "streamUrl": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_014/Stream/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/91JLpxr.png"
     },
     {
       "id": "alcance-tv-mexico",
@@ -1058,6 +1895,15 @@
       "subcategory": "Religião",
       "country": "IN",
       "streamUrl": "https://janya-digimix.akamaized.net/vglive-sk-904559/africa/ngrp:angelafrica_all/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/qKLEGU7.png"
+    },
+    {
+      "id": "angel-tv-portuguese",
+      "name": "Angel TV Portuguese",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "IN",
+      "streamUrl": "https://janya-digimix.akamaized.net/vglive-sk-382409/portuese/ngrp:angelportuguese_all/playlist.m3u8",
       "logoUrl": "https://i.imgur.com/qKLEGU7.png"
     },
     {
@@ -1079,15 +1925,6 @@
       "logoUrl": "https://i.imgur.com/7FXi05e.jpeg"
     },
     {
-      "id": "btn-tv-south-korea",
-      "name": "BTN TV (South Korea)",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "KR",
-      "streamUrl": "https://btn.nowcdn.co.kr/btn/btnlive2m/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/sOoS7RQ.png"
-    },
-    {
       "id": "bethel-tv",
       "name": "Bethel TV",
       "category": "Religião",
@@ -1095,6 +1932,24 @@
       "country": "PE",
       "streamUrl": "https://alfa.betheltv.tv/srt/3_abr/playlist.m3u8",
       "logoUrl": "https://i.imgur.com/zCVh765.png"
+    },
+    {
+      "id": "bride-tv",
+      "name": "Bride TV",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "NG",
+      "streamUrl": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_013/Stream/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/snZMucg.png"
+    },
+    {
+      "id": "btn-tv-south-korea",
+      "name": "BTN TV (South Korea)",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "KR",
+      "streamUrl": "https://btn.nowcdn.co.kr/btn/btnlive2m/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/sOoS7RQ.png"
     },
     {
       "id": "chosen-tv-english",
@@ -1122,6 +1977,15 @@
       "country": "US",
       "streamUrl": "https://live-mcl.cdn01.net/smarttv/48vy43564/playlist.m3u8",
       "logoUrl": "https://i.imgur.com/uVdKHMG.png"
+    },
+    {
+      "id": "despertar-tv",
+      "name": "Despertar TV",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "BR",
+      "streamUrl": "https://br.conectmy.com.br/DespertarTV/index.m3u8",
+      "logoUrl": ""
     },
     {
       "id": "ebenezer-tv",
@@ -1160,6 +2024,24 @@
       "logoUrl": "https://i.imgur.com/RLHRjQ3.png"
     },
     {
+      "id": "flame-tv",
+      "name": "Flame TV",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "",
+      "streamUrl": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_010/Stream/playlist.m3u8",
+      "logoUrl": ""
+    },
+    {
+      "id": "fonte-tv",
+      "name": "Fonte TV",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "BR",
+      "streamUrl": "https://59fb88a1b1108.streamlock.net/fonte/_definst_/fontetv/chunklist_w1224511652.m3u8",
+      "logoUrl": "https://i.imgur.com/7q2BmNc.png"
+    },
+    {
       "id": "fortaleza-tv",
       "name": "Fortaleza TV",
       "category": "Religião",
@@ -1194,6 +2076,15 @@
       "country": "IN",
       "streamUrl": "https://bpgdlwwar3ze-hls-live.wmncdn.net/goodnews/live.stream/playlist.m3u8",
       "logoUrl": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GOODNEWS_TV/images/LOGO_HD/image.png"
+    },
+    {
+      "id": "gospel-movie-tv",
+      "name": "Gospel Movie TV",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "BR",
+      "streamUrl": "https://stmv1.srvif.com/gospelf/gospelf/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/cQN3nWt.png"
     },
     {
       "id": "gospel-truth-tv",
@@ -1232,13 +2123,13 @@
       "logoUrl": "https://i.imgur.com/YRRID7W.png"
     },
     {
-      "id": "it-s-supernatural-network",
-      "name": "It's Supernatural! Network",
+      "id": "impd-tv-worldwide",
+      "name": "IMPD TV Worldwide",
       "category": "Religião",
       "subcategory": "Religião",
-      "country": "US",
-      "streamUrl": "https://content.uplynk.com/channel/b880a791bf95426d917a509e0c44796a.m3u8",
-      "logoUrl": "https://i.imgur.com/JWrdL9a.png"
+      "country": "BR",
+      "streamUrl": "https://igrejamundial.nuvemplay.live/hls/stream.m3u8",
+      "logoUrl": "https://i.imgur.com/9dW3AUQ.png"
     },
     {
       "id": "it-is-written-tv",
@@ -1250,6 +2141,15 @@
       "logoUrl": "https://i.imgur.com/0jgzoSF.png"
     },
     {
+      "id": "it-s-supernatural-network",
+      "name": "It's Supernatural! Network",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "US",
+      "streamUrl": "https://content.uplynk.com/channel/b880a791bf95426d917a509e0c44796a.m3u8",
+      "logoUrl": "https://i.imgur.com/JWrdL9a.png"
+    },
+    {
       "id": "jewish-life-television",
       "name": "Jewish Life Television",
       "category": "Religião",
@@ -1257,6 +2157,24 @@
       "country": "",
       "streamUrl": "https://jlt-jltv-strimm.otteravision.com/jlt/jltv/jltv.m3u8",
       "logoUrl": "https://yt3.googleusercontent.com/i6ETvgNzA8vvGCo-Ih6eo2XZUwz2VVMnstLyNZVXBlwa4uOeUIEl-3tzphB8phJaibe-FPQ5Fw=s512-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "id": "kk-tv",
+      "name": "KK TV",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "AO",
+      "streamUrl": "https://w1.manasat.com/ktv-angola/smil:ktv-angola.smil/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/jWOB0oU.png"
+    },
+    {
+      "id": "kuriakos-tv",
+      "name": "Kuriakos TV",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "PT",
+      "streamUrl": "https://w1.manasat.com/ktv/smil:ktv.smil/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/xdAW0D5.png"
     },
     {
       "id": "loveworldsat",
@@ -1286,6 +2204,15 @@
       "logoUrl": "https://i.imgur.com/pTn8Vc3.png"
     },
     {
+      "id": "novo-tempo",
+      "name": "Novo Tempo",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "BR",
+      "streamUrl": "http://45.162.64.114/NOVO_TEMPO/index.m3u8",
+      "logoUrl": ""
+    },
+    {
       "id": "peniel-tv-biblia-abierta",
       "name": "Peniel TV Biblia Abierta",
       "category": "Religião",
@@ -1293,6 +2220,33 @@
       "country": "GT",
       "streamUrl": "https://s.emisoras.tv:8081/penielbibliaabierta/index.m3u8",
       "logoUrl": "https://i.ibb.co/j3gGwYk/D64575438be2a3a54fdf64d4035ade48.png"
+    },
+    {
+      "id": "plenitude-tv",
+      "name": "Plenitude TV",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "BR",
+      "streamUrl": "https://strv.painelvox.top/plenitude/plenitude/playlist.m3u8",
+      "logoUrl": ""
+    },
+    {
+      "id": "rede-gospel",
+      "name": "Rede Gospel",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "BR",
+      "streamUrl": "https://cdn.live.br1.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/mttSwgO.png"
+    },
+    {
+      "id": "rit-tv",
+      "name": "RIT TV",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "BR",
+      "streamUrl": "https://acesso.ecast.site:3648/live/ritlive.m3u8",
+      "logoUrl": "https://i.imgur.com/Unjs1wi.png"
     },
     {
       "id": "salvation-tv-india",
@@ -1304,6 +2258,24 @@
       "logoUrl": "https://content.jdmagicbox.com/comp/bangalore/l5/080pxx80.xx80.150207120517.e4l5/catalogue/salvation-tv-network-pvt-m-g-road-bangalore-religious-organizations-1sabn2d.jpg"
     },
     {
+      "id": "salvation-tv-nigeria",
+      "name": "Salvation TV (Nigeria)",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "NG",
+      "streamUrl": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_017/Stream/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/Nb08dfK.png"
+    },
+    {
+      "id": "sbn-tv-global",
+      "name": "SBN TV Global",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "US",
+      "streamUrl": "https://watch.sardius.media/channels/Ea867F3e1F56B06/site_8D363D13Eb/live.m3u8",
+      "logoUrl": "https://i.imgur.com/NJu6oYB.png"
+    },
+    {
       "id": "sbn-tv-international",
       "name": "SBN TV International",
       "category": "Religião",
@@ -1313,6 +2285,15 @@
       "logoUrl": "https://i.imgur.com/NJu6oYB.png"
     },
     {
+      "id": "superscreen-tv",
+      "name": "Superscreen TV",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "NG",
+      "streamUrl": "https://video1.getstreamhosting.com:1936/8398/8398/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/uTNmSWE.png"
+    },
+    {
       "id": "thedove-tv",
       "name": "theDove TV",
       "category": "Religião",
@@ -1320,6 +2301,15 @@
       "country": "US",
       "streamUrl": "https://thedovetv.bozztv.com/thedovetv/thedovetv/index.m3u8",
       "logoUrl": "https://i.imgur.com/ULtuRsj.png"
+    },
+    {
+      "id": "tv-mana-1",
+      "name": "TV Mana 1",
+      "category": "Religião",
+      "subcategory": "Religião",
+      "country": "PT",
+      "streamUrl": "https://w1.manasat.com/tvmana-1/smil:tvmana-1.smil/playlist.m3u8",
+      "logoUrl": "https://i.imgur.com/6jNqpTP.png"
     },
     {
       "id": "tv-mana-brasil",
@@ -1340,33 +2330,6 @@
       "logoUrl": "https://i.imgur.com/R5YrV5s.png"
     },
     {
-      "id": "acnn",
-      "name": "ACNN",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "NG",
-      "streamUrl": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_014/Stream/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/91JLpxr.png"
-    },
-    {
-      "id": "flame-tv",
-      "name": "Flame TV",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "",
-      "streamUrl": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_010/Stream/playlist.m3u8",
-      "logoUrl": ""
-    },
-    {
-      "id": "salvation-tv-nigeria",
-      "name": "Salvation TV (Nigeria)",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "NG",
-      "streamUrl": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_017/Stream/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/Nb08dfK.png"
-    },
-    {
       "id": "yadah-tv",
       "name": "Yadah TV",
       "category": "Religião",
@@ -1374,951 +2337,6 @@
       "country": "ZW",
       "streamUrl": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_018/Stream/playlist.m3u8",
       "logoUrl": "https://i.imgur.com/4BNVhoC.png"
-    },
-    {
-      "id": "superscreen-tv",
-      "name": "Superscreen TV",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "NG",
-      "streamUrl": "https://video1.getstreamhosting.com:1936/8398/8398/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/uTNmSWE.png"
-    },
-    {
-      "id": "bride-tv",
-      "name": "Bride TV",
-      "category": "Religião",
-      "subcategory": "Religião",
-      "country": "NG",
-      "streamUrl": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_013/Stream/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/snZMucg.png"
-    },
-    {
-      "id": "hyundai-home-shopping-shop",
-      "name": "Hyundai Home Shopping + Shop",
-      "category": "Filmes",
-      "subcategory": "Entretenimento",
-      "country": "KR",
-      "streamUrl": "https://dtvstreaming.hyundaihmall.com/newcjp3/_definst_/newcjpstream.smil/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/DoNOuZE.png"
-    },
-    {
-      "id": "home-shopping",
-      "name": "Home & Shopping",
-      "category": "Filmes",
-      "subcategory": "Entretenimento",
-      "country": "KR",
-      "streamUrl": "https://s28.qtcdn.co.kr/media/liveM3U8/idx/518045142/enc/1860408350/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/IcexRXG.png"
-    },
-    {
-      "id": "shopping-nt",
-      "name": "Shopping NT",
-      "category": "Filmes",
-      "subcategory": "Entretenimento",
-      "country": "KR",
-      "streamUrl": "https://live.shoppingntmall.com/live/10011.m3u8",
-      "logoUrl": "https://i.imgur.com/BgbJp5X.png"
-    },
-    {
-      "id": "gospel-movie-tv-filmes",
-      "name": "Gospel Movie TV",
-      "category": "Filmes",
-      "subcategory": "Filmes",
-      "country": "BR",
-      "streamUrl": "https://stmv1.srvif.com/gospelf/gospelf/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/cQN3nWt.png"
-    },
-    {
-      "id": "itage-tv",
-      "name": "Itage TV",
-      "category": "Filmes",
-      "subcategory": "Filmes",
-      "country": "NG",
-      "streamUrl": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_011/Stream/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/FP1aUPw.jpg"
-    },
-    {
-      "id": "axn-movies-portugal",
-      "name": "AXN Movies (Portugal)",
-      "category": "Filmes",
-      "subcategory": "Filmes",
-      "country": "PT",
-      "streamUrl": "http://50.7.120.34:8080/AXN_BLACK/index.m3u8",
-      "logoUrl": "https://i.imgur.com/tJQckal.png"
-    },
-    {
-      "id": "axn-brazil",
-      "name": "AXN (Brazil)",
-      "category": "Filmes",
-      "subcategory": "Filmes",
-      "country": "BR",
-      "streamUrl": "http://170.83.16.50/AXN/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png"
-    },
-    {
-      "id": "filmes-suspense",
-      "name": "Filmes Suspense",
-      "category": "Filmes",
-      "subcategory": "Filmes",
-      "country": "BR",
-      "streamUrl": "https://jmp2.uk/plu-5f171d3442a0500007362f22.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/5f171d3442a0500007362f22/colorLogoPNG.png"
-    },
-    {
-      "id": "mytime-movie-network-brazil",
-      "name": "MyTime Movie Network (Brazil)",
-      "category": "Filmes",
-      "subcategory": "Filmes",
-      "country": "BR",
-      "streamUrl": "https://appletree-mytime-samsungbrazil.amagi.tv/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/aiGQtzI.png"
-    },
-    {
-      "id": "kuriakos-cine",
-      "name": "Kuriakos Cine",
-      "category": "Filmes",
-      "subcategory": "Filmes",
-      "country": "PT",
-      "streamUrl": "https://w2.manasat.com/kcine/smil:kcine.smil/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/CZViCwB.jpg"
-    },
-    {
-      "id": "sony-movies",
-      "name": "Sony Movies",
-      "category": "Filmes",
-      "subcategory": "Filmes",
-      "country": "BR",
-      "streamUrl": "http://45.162.64.114/SONY_MOVIES/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Sony_Movies_Logo.svg/500px-Sony_Movies_Logo.svg.png"
-    },
-    {
-      "id": "telecine-action",
-      "name": "Telecine Action",
-      "category": "Filmes",
-      "subcategory": "Filmes",
-      "country": "BR",
-      "streamUrl": "http://46.151.196.223:14326/",
-      "logoUrl": "https://i.imgur.com/BHYWG0h.png"
-    },
-    {
-      "id": "pluto-tv-ficcao-cientifica",
-      "name": "Pluto TV Ficcao Cientifica",
-      "category": "Filmes",
-      "subcategory": "Filmes",
-      "country": "BR",
-      "streamUrl": "https://jmp2.uk/plu-5fa15ad6367e170007cdd098.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/5fa15ad6367e170007cdd098/colorLogoPNG.png"
-    },
-    {
-      "id": "awtv",
-      "name": "AWTV",
-      "category": "Filmes",
-      "subcategory": "Séries",
-      "country": "BR",
-      "streamUrl": "https://awtv.nuvemplay.live/hls/stream.m3u8",
-      "logoUrl": "https://i.imgur.com/2tdMyef.png"
-    },
-    {
-      "id": "macgyver-united-states",
-      "name": "MacGyver (United States)",
-      "category": "Filmes",
-      "subcategory": "Séries",
-      "country": "BR",
-      "streamUrl": "https://jmp2.uk/plu-63eb9dc84e83e70008abea92.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/63eb9dc84e83e70008abea92/colorLogoPNG.png"
-    },
-    {
-      "id": "comedy-central-brasil",
-      "name": "Comedy Central Brasil",
-      "category": "Filmes",
-      "subcategory": "Comédia",
-      "country": "BR",
-      "streamUrl": "https://stmv2.srvif.com/gafeab/gafeab/playlist.m3u8",
-      "logoUrl": "https://comcastadvertising.com/wp-content/uploads/2021/10/Comedy-Central-White.png"
-    },
-    {
-      "id": "comedy-central-pluto-tv-br",
-      "name": "Comedy Central Pluto TV BR",
-      "category": "Filmes",
-      "subcategory": "Comédia",
-      "country": "BR",
-      "streamUrl": "https://jmp2.uk/plu-5f357e91b18f0b00073583d2.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/5f357e91b18f0b00073583d2/colorLogoPNG.png"
-    },
-    {
-      "id": "failarmy-brazil",
-      "name": "FailArmy Brazil",
-      "category": "Filmes",
-      "subcategory": "Comédia",
-      "country": "US",
-      "streamUrl": "https://jmp2.uk/plu-5f5141c1605ddf000748eb1b.m3u8",
-      "logoUrl": "https://i.imgur.com/VIpQJxL.png"
-    },
-    {
-      "id": "fora-tedio-tv",
-      "name": "Fora Tedio TV",
-      "category": "Filmes",
-      "subcategory": "Comédia",
-      "country": "BR",
-      "streamUrl": "https://stmv2.srvif.com/foratedio/foratedio/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/R9ul4T1.png"
-    },
-    {
-      "id": "pluto-tv-series-comedia",
-      "name": "Pluto TV Series Comedia",
-      "category": "Filmes",
-      "subcategory": "Comédia",
-      "country": "BR",
-      "streamUrl": "https://jmp2.uk/plu-655e5bc94261ca000810cb17.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/655e5bc94261ca000810cb17/colorLogoPNG.png"
-    },
-    {
-      "id": "artflix-movie-classics",
-      "name": "ARTFLIX Movie Classics",
-      "category": "Filmes",
-      "subcategory": "Clássicos",
-      "country": "US",
-      "streamUrl": "https://amogonetworx-artflix-1-nl.samsung.wurl.tv/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/5pOZQB4.png"
-    },
-    {
-      "id": "awtv-classicos",
-      "name": "AWTV",
-      "category": "Filmes",
-      "subcategory": "Clássicos",
-      "country": "BR",
-      "streamUrl": "https://awtv.nuvemplay.live/hls/stream.m3u8",
-      "logoUrl": "https://i.imgur.com/2tdMyef.png"
-    },
-    {
-      "id": "becker-sweden",
-      "name": "Becker (Sweden)",
-      "category": "Filmes",
-      "subcategory": "Clássicos",
-      "country": "SE",
-      "streamUrl": "https://jmp2.uk/plu-672e16f5daad7f0008929a0d.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/672e157d7d5da5000812872d/colorLogoPNG-1731073515797.png"
-    },
-    {
-      "id": "cctv-nostalgia-theater",
-      "name": "CCTV-Nostalgia Theater",
-      "category": "Filmes",
-      "subcategory": "Clássicos",
-      "country": "CN",
-      "streamUrl": "http://38.75.136.137:98/gslb/dsdqpub/hjjc.m3u8?auth=testpub",
-      "logoUrl": "https://i.imgur.com/TVs9PBc.png"
-    },
-    {
-      "id": "cin-cin",
-      "name": "Cin Cin",
-      "category": "Filmes",
-      "subcategory": "Clássicos",
-      "country": "IT",
-      "streamUrl": "https://jmp2.uk/plu-65cb78b83a116800079e2e35.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/65cb78b83a116800079e2e35/colorLogoPNG.png"
-    },
-    {
-      "id": "cinevault-westerns",
-      "name": "Cinevault Westerns",
-      "category": "Filmes",
-      "subcategory": "Clássicos",
-      "country": "US",
-      "streamUrl": "https://gsn-cinevault-westerns-2-us.roku.wurl.tv/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/K1W137J.png"
-    },
-    {
-      "id": "classic-tv-families",
-      "name": "Classic TV: Families",
-      "category": "Filmes",
-      "subcategory": "Clássicos",
-      "country": "US",
-      "streamUrl": "https://jmp2.uk/plu-61325d18f5166c00081b84e0.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/62e91af00c43540007f2bb43/colorLogoPNG.png"
-    },
-    {
-      "id": "mission-impossible-sweden",
-      "name": "Mission Impossible (Sweden)",
-      "category": "Filmes",
-      "subcategory": "Clássicos",
-      "country": "SE",
-      "streamUrl": "https://jmp2.uk/plu-639b4f14be012600070fe1be.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/6478a9e4f77b61000817034b/colorLogoPNG.png"
-    },
-    {
-      "id": "3abn-praise-him-music-network",
-      "name": "3ABN Praise Him Music Network",
-      "category": "Música",
-      "subcategory": "Música",
-      "country": "US",
-      "streamUrl": "https://3abn.bozztv.com/3abn1/PraiseHim/smil:PraiseHim.smil/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/iBcqT8L.png"
-    },
-    {
-      "id": "adb-tv",
-      "name": "ADB TV",
-      "category": "Música",
-      "subcategory": "Música",
-      "country": "PT",
-      "streamUrl": "https://live-tv.waytv.pt/adbtv/adbtv/playlist.m3u8",
-      "logoUrl": "https://i.ibb.co/HGfTJwt/ADBTV.jpg"
-    },
-    {
-      "id": "cbn-gospel",
-      "name": "CBN Gospel",
-      "category": "Música",
-      "subcategory": "Música",
-      "country": "VG",
-      "streamUrl": "https://59d39900ebfb8.streamlock.net/ccbn/ccbn/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/SHBAblV.png"
-    },
-    {
-      "id": "harmony-gospel-music-tv",
-      "name": "Harmony Gospel Music TV",
-      "category": "Música",
-      "subcategory": "Música",
-      "country": "US",
-      "streamUrl": "https://tgn.bozztv.com/watc57/watc57-harmony/watc57-harmony/index.m3u8",
-      "logoUrl": "https://i.imgur.com/iDiGBE3.png"
-    },
-    {
-      "id": "nueva-vida-fm",
-      "name": "Nueva Vida FM",
-      "category": "Música",
-      "subcategory": "Música",
-      "country": "PR",
-      "streamUrl": "https://stream.nuevavidafm.net:3937/live/nuevavidalive.m3u8",
-      "logoUrl": "https://i.ibb.co/3mbZWyN/nav-Bar-title-Image-iphone6plus.png"
-    },
-    {
-      "id": "peniel-musical",
-      "name": "Peniel Musical",
-      "category": "Música",
-      "subcategory": "Música",
-      "country": "GT",
-      "streamUrl": "https://s.emisoras.tv:8081/penielmusical/index.m3u8",
-      "logoUrl": "https://i.imgur.com/IFQbGEf.png"
-    },
-    {
-      "id": "spirit-tv",
-      "name": "Spirit TV",
-      "category": "Música",
-      "subcategory": "Música",
-      "country": "US",
-      "streamUrl": "https://cdnlive.myspirit.tv/LS-ATL-43240-2/index.m3u8",
-      "logoUrl": "https://i.imgur.com/yCp6vXz.png"
-    },
-    {
-      "id": "trace-gospel",
-      "name": "Trace Gospel",
-      "category": "Música",
-      "subcategory": "Música",
-      "country": "FR",
-      "streamUrl": "https://channels.trace.plus/Traceprod/GOSPEL_FR_hd/index.m3u8",
-      "logoUrl": "https://i.imgur.com/X0UmU3K.png"
-    },
-    {
-      "id": "trace-gospel-nigeria-and-east-africa",
-      "name": "Trace Gospel Nigeria and East Africa",
-      "category": "Música",
-      "subcategory": "Música",
-      "country": "FR",
-      "streamUrl": "https://channels.trace.plus/Traceprod/GOSPEL_ROA_hd/index.m3u8",
-      "logoUrl": "https://i.imgur.com/X0UmU3K.png"
-    },
-    {
-      "id": "trace-gospel-southern-africa",
-      "name": "Trace Gospel Southern Africa",
-      "category": "Música",
-      "subcategory": "Música",
-      "country": "FR",
-      "streamUrl": "https://channels.trace.plus/Traceprod/GOSPEL_SA_hd/index.m3u8",
-      "logoUrl": "https://i.imgur.com/X0UmU3K.png"
-    },
-    {
-      "id": "muzangala-tv",
-      "name": "Muzangala TV",
-      "category": "Música",
-      "subcategory": "Música",
-      "country": "AO",
-      "streamUrl": "https://5cf4a2c2512a2.streamlock.net/tvmuzangala/tvmuzangala/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/fBeaJoS.png"
-    },
-    {
-      "id": "univer-tv",
-      "name": "Univer TV",
-      "category": "Descobrir",
-      "subcategory": "Educação",
-      "country": "RU",
-      "streamUrl": "https://cdn.universmotri.ru/live/smil:univer.smil/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/r3u0mxr.png"
-    },
-    {
-      "id": "universitaria-tv",
-      "name": "Universitaria TV",
-      "category": "Descobrir",
-      "subcategory": "Educação",
-      "country": "PE",
-      "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/uraniotv/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/OcDimHX.png"
-    },
-    {
-      "id": "detetives-medicos",
-      "name": "Detetives Medicos",
-      "category": "Descobrir",
-      "subcategory": "Documentário",
-      "country": "BR",
-      "streamUrl": "https://jmp2.uk/plu-638df93ae2f2a3000737c168.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/638df93ae2f2a3000737c168/colorLogoPNG.png"
-    },
-    {
-      "id": "history-2-latin-america-brazil",
-      "name": "History 2 Latin America Brazil",
-      "category": "Descobrir",
-      "subcategory": "Documentário",
-      "country": "US",
-      "streamUrl": "http://45.177.114.114/HISTORY_2/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/History2_logo_%282022%29.svg/500px-History2_logo_%282022%29.svg.png"
-    },
-    {
-      "id": "history-brazil",
-      "name": "History (Brazil)",
-      "category": "Descobrir",
-      "subcategory": "Documentário",
-      "country": "BR",
-      "streamUrl": "http://45.177.114.114/HISTORY/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png"
-    },
-    {
-      "id": "pluto-tv-investigacao",
-      "name": "Pluto TV Investigacao",
-      "category": "Descobrir",
-      "subcategory": "Documentário",
-      "country": "BR",
-      "streamUrl": "https://jmp2.uk/plu-5f32cf37c9ff2b00082adbc8.m3u8",
-      "logoUrl": "https://i.imgur.com/JlQq0YJ.png"
-    },
-    {
-      "id": "animal-planet-czech-republic",
-      "name": "Animal Planet (Czech Republic)",
-      "category": "Descobrir",
-      "subcategory": "Documentário",
-      "country": "CZ",
-      "streamUrl": "http://88.212.15.17/live/test_animal_planet_hd_hevc/playlist.m3u8",
-      "logoUrl": "https://static.wikia.nocookie.net/logopedia/images/5/5c/Animal_Planet_2018_%28Vertical%29.svg/revision/latest?cb=20190715124953"
-    },
-    {
-      "id": "wild-tv",
-      "name": "Wild TV",
-      "category": "Descobrir",
-      "subcategory": "Documentário",
-      "country": "CA",
-      "streamUrl": "https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/a/a7/Wild_TV_logo_2020.png/960px-Wild_TV_logo_2020.png"
-    },
-    {
-      "id": "vietnam-today",
-      "name": "Vietnam Today",
-      "category": "Descobrir",
-      "subcategory": "Cultura",
-      "country": "VN",
-      "streamUrl": "https://amagi-live.ondemandkorea.com/amgplt0456.m3u8",
-      "logoUrl": "https://i.imgur.com/xW9rY7s.png"
-    },
-    {
-      "id": "cosmos-tv",
-      "name": "Cosmos TV",
-      "category": "Descobrir",
-      "subcategory": "Ciência",
-      "country": "PY",
-      "streamUrl": "https://video.hostingcaaguazu.com:19360/cosmostv/cosmostv.m3u8",
-      "logoUrl": "https://i.imgur.com/dAMyExY.jpg"
-    },
-    {
-      "id": "discovery-science-latin-america",
-      "name": "Discovery Science Latin America",
-      "category": "Descobrir",
-      "subcategory": "Ciência",
-      "country": "US",
-      "streamUrl": "http://45.171.64.30:6060/play/a007/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png"
-    },
-    {
-      "id": "inwonder",
-      "name": "InWonder",
-      "category": "Descobrir",
-      "subcategory": "Ciência",
-      "country": "NL",
-      "streamUrl": "https://amg00861-terninternation-inwonder-samsungau-1k63k.amagi.tv/playlist/amg00861-terninternation-inwonder-samsungau/playlist.m3u8",
-      "logoUrl": "https://cdn.uc.assets.prezly.com/f12e798d-6da4-46e1-8ec5-e391d6762659/InWonder_portrait-purple.png"
-    },
-    {
-      "id": "medibiztv",
-      "name": "MediBizTV",
-      "category": "Notícias",
-      "subcategory": "Notícias",
-      "country": "IN",
-      "streamUrl": "https://43wrzjnpqoxe-hls-live.wmncdn.net/marinebiztvlive/marinebiztvlive/playlist.m3u8",
-      "logoUrl": "https://www.medibiztv.com/assets/logo-E76jcvP9.png"
-    },
-    {
-      "id": "smithsonian-channel-selects-united-states",
-      "name": "Smithsonian Channel Selects (United States)",
-      "category": "Descobrir",
-      "subcategory": "Ciência",
-      "country": "US",
-      "streamUrl": "https://jmp2.uk/plu-5f21ea08007a49000762d349.m3u8",
-      "logoUrl": "https://i.imgur.com/Kt5j8Vr.png"
-    },
-    {
-      "id": "umsa-tvu-internacional",
-      "name": "UMSA TVU Internacional",
-      "category": "Descobrir",
-      "subcategory": "Ciência",
-      "country": "BO",
-      "streamUrl": "https://edge.enhdtv.com/8026/index.m3u8",
-      "logoUrl": "https://tvu.umsa.bo/documents/780216/12171558/Logo+TVU-Int.png/b67c9c61-7516-e38a-a425-72e61f3824c6?t=1751574228493"
-    },
-    {
-      "id": "wonder",
-      "name": "Wonder",
-      "category": "Descobrir",
-      "subcategory": "Ciência",
-      "country": "UK",
-      "streamUrl": "https://lds-wonder-rakuten.amagi.tv/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/LquGNbh.png"
-    },
-    {
-      "id": "tv-zimbo",
-      "name": "TV Zimbo",
-      "category": "Descobrir",
-      "subcategory": "Geral",
-      "country": "AO",
-      "streamUrl": "https://sgn-cdn-video.vods2africa.com/Tv-Zimbo/index.fmp4.m3u8",
-      "logoUrl": "https://i.imgur.com/SFD8CBh.png"
-    },
-    {
-      "id": "rmc-life",
-      "name": "RMC Life",
-      "category": "Descobrir",
-      "subcategory": "Interativo",
-      "country": "FR",
-      "streamUrl": "https://d3dcdjv6dx07iz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-eaaww2dyp3iih/RMC_Life_FR.m3u8",
-      "logoUrl": "https://img1.dc2.oqee.net/channel_pictures/3606/w512"
-    },
-    {
-      "id": "suara-surabaya-visual-radio",
-      "name": "Suara Surabaya Visual Radio",
-      "category": "Notícias",
-      "subcategory": "Notícias",
-      "country": "ID",
-      "streamUrl": "https://ssfm.siar.us/ssfm/live/playlist.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/id/f/f8/Suara_Surabaya.svg"
-    },
-    {
-      "id": "1kzn-tv",
-      "name": "1KZN TV",
-      "category": "Família",
-      "subcategory": "Família",
-      "country": "ZA",
-      "streamUrl": "https://cdn.freevisiontv.co.za/sttv/smil:1kzn.stream.smil/playlist.m3u8",
-      "logoUrl": "https://admango.cdn.mangomolo.com/analytics/uploads/188/6544bebaae.jpg"
-    },
-    {
-      "id": "active-family-hd",
-      "name": "Active Family HD",
-      "category": "Família",
-      "subcategory": "Família",
-      "country": "PL",
-      "streamUrl": "http://92.114.85.87:8010/play/a00p/index.m3u8",
-      "logoUrl": "https://i.imgur.com/I1wdWAo.png"
-    },
-    {
-      "id": "rakuten-tv-family-movies",
-      "name": "Rakuten TV Family Movies",
-      "category": "Família",
-      "subcategory": "Família",
-      "country": "ES",
-      "streamUrl": "https://b0d59c8c98974e708e5ccb9a27cdfdfc.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6205/master.m3u8",
-      "logoUrl": "https://i.imgur.com/Meew6eX.png"
-    },
-    {
-      "id": "sts-hd",
-      "name": "STS HD",
-      "category": "Família",
-      "subcategory": "Família",
-      "country": "RU",
-      "streamUrl": "http://stream.mcquack.net/138/index.m3u8",
-      "logoUrl": "https://i.imgur.com/ilUzAeb.png"
-    },
-    {
-      "id": "gospel-cartoon",
-      "name": "Gospel Cartoon",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "BR",
-      "streamUrl": "https://stmv1.srvif.com/gospelcartoon/gospelcartoon/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/yxjPno5.png"
-    },
-    {
-      "id": "3abn-kids",
-      "name": "3ABN Kids",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "US",
-      "streamUrl": "https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/z3npqO1.png"
-    },
-    {
-      "id": "god-stands-kids-club-tv",
-      "name": "God Stands Kids Club TV",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "PK",
-      "streamUrl": "https://online.godstands.tv:5443/WebRTCApp/streams/kidsenglish.m3u8",
-      "logoUrl": "https://i.imgur.com/FxDBbpz.jpeg"
-    },
-    {
-      "id": "kuriakos-kids",
-      "name": "Kuriakos Kids",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "PT",
-      "streamUrl": "https://w2.manasat.com/kkids/smil:kkids.smil/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/SRX6EPY.png"
-    },
-    {
-      "id": "logos-tv-kids",
-      "name": "Logos TV Kids",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "ES",
-      "streamUrl": "https://streamer1.streamhost.org/salive/logoskidsH/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/Kr3U3Ub.png"
-    },
-    {
-      "id": "ebs-kids",
-      "name": "EBS Kids",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "KR",
-      "streamUrl": "https://ebsonair.ebs.co.kr/ebsufamilypc/familypc1m/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/62oo8Bx.png"
-    },
-    {
-      "id": "90-s-kids",
-      "name": "90's Kids",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "US",
-      "streamUrl": "https://jmp2.uk/plu-6452c814939a590008567a3b.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/6452c814939a590008567a3b/colorLogoPNG_1731836283044.png"
-    },
-    {
-      "id": "brat-tv",
-      "name": "Brat TV",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "US",
-      "streamUrl": "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/04072b68-dc6a-4d5e-98af-f356ba8d5063/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/Kkcp9Bk.png"
-    },
-    {
-      "id": "cartoon-network-latin-america-brazil",
-      "name": "Cartoon Network Latin America Brazil",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "US",
-      "streamUrl": "http://15.204.246.24:8080/CartoonNetworkHD/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png"
-    },
-    {
-      "id": "cctv-14-hd",
-      "name": "CCTV-14 HD",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "CN",
-      "streamUrl": "http://74.91.26.218:82/live/cctv14hd.m3u8",
-      "logoUrl": "https://i.imgur.com/c5SXW7i.png"
-    },
-    {
-      "id": "christian-youth-channel-cyc",
-      "name": "Christian Youth Channel CYC",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "US",
-      "streamUrl": "http://media3.smc-host.com:1935/cycnow.com/smil:cyc.smil/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/61eV77C.png"
-    },
-    {
-      "id": "deparinti-ro",
-      "name": "DeParinti.ro",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "RO",
-      "streamUrl": "https://live77cdn2.antenaplay.ro/live2_fast/ch4/stream.m3u8",
-      "logoUrl": "https://assets.antenaplay.ro/2023/11/21/EO57SfnF8caVPEaQFs4Z.png"
-    },
-    {
-      "id": "dios-te-ve-kids",
-      "name": "Dios Te Ve Kids",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "HN",
-      "streamUrl": "https://s.emisoras.tv:8081/diostevekids/index.m3u8",
-      "logoUrl": "https://i.imgur.com/GnZicVH.png"
-    },
-    {
-      "id": "discovery-kids-latin-america",
-      "name": "Discovery Kids Latin America",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "US",
-      "streamUrl": "http://181.224.200.5:2277/play/a00o/index.m3u8",
-      "logoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Discovery_Kids_2021_2D_sin_wordmark.svg/960px-Discovery_Kids_2021_2D_sin_wordmark.svg.png"
-    },
-    {
-      "id": "o-reino-infantil",
-      "name": "O Reino Infantil",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "US",
-      "streamUrl": "https://jmp2.uk/plu-5f5c216df68f920007888315.m3u8",
-      "logoUrl": "https://i.imgur.com/qoVxc13.png"
-    },
-    {
-      "id": "turma-da-monica",
-      "name": "Turma da Monica",
-      "category": "Família",
-      "subcategory": "Crianças",
-      "country": "US",
-      "streamUrl": "https://jmp2.uk/plu-5f997e44949bc70007a6941e.m3u8",
-      "logoUrl": "https://i.imgur.com/nrvPPrW.png"
-    },
-    {
-      "id": "pluto-tv-anime-br",
-      "name": "Pluto TV Anime BR",
-      "category": "Família",
-      "subcategory": "Animação",
-      "country": "BR",
-      "streamUrl": "https://jmp2.uk/plu-5f12136385bccc00070142ed.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/5f12136385bccc00070142ed/colorLogoPNG_1777595293242.png"
-    },
-    {
-      "id": "discovery-kids-latin-america-brazil",
-      "name": "Discovery Kids Latin America Brazil",
-      "category": "Família",
-      "subcategory": "Animação",
-      "country": "US",
-      "streamUrl": "http://15.204.246.24:8080/DiscoveryKidsHD/index.m3u8",
-      "logoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Discovery_Kids_2021_2D_sin_wordmark.svg/960px-Discovery_Kids_2021_2D_sin_wordmark.svg.png"
-    },
-    {
-      "id": "america-s-test-kitchen",
-      "name": "America's Test Kitchen",
-      "category": "Família",
-      "subcategory": "Culinária",
-      "country": "US",
-      "streamUrl": "https://jmp2.uk/plu-5e84f54a82f05300080e6746.m3u8",
-      "logoUrl": "https://i.imgur.com/prMkTsZ.png"
-    },
-    {
-      "id": "asian-food-network-vietnam",
-      "name": "Asian Food Network Vietnam",
-      "category": "Família",
-      "subcategory": "Culinária",
-      "country": "SG",
-      "streamUrl": "https://freem3u.xyz/api/live/play.m3u8?vid=215",
-      "logoUrl": "https://i.imgur.com/pux6WN8.png"
-    },
-    {
-      "id": "bon-appetit",
-      "name": "bon appetit",
-      "category": "Família",
-      "subcategory": "Culinária",
-      "country": "US",
-      "streamUrl": "https://bonappetit-samsung.amagi.tv/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/YhFFxlE.png"
-    },
-    {
-      "id": "canal-kuchnia",
-      "name": "Canal+ Kuchnia",
-      "category": "Família",
-      "subcategory": "Culinária",
-      "country": "PL",
-      "streamUrl": "http://92.114.85.87:8019/play/a009/index.m3u8",
-      "logoUrl": "https://i.imgur.com/d1JTJBl.png"
-    },
-    {
-      "id": "chefi-ro",
-      "name": "Chefi.ro",
-      "category": "Família",
-      "subcategory": "Culinária",
-      "country": "RO",
-      "streamUrl": "https://live77cdn2.antenaplay.ro/live2_aws4_sdi13/live2_aws4_sdi13.m3u8",
-      "logoUrl": "https://static.wikia.nocookie.net/logopedia/images/1/1c/Chefi.ro_2026.png"
-    },
-    {
-      "id": "cooking-channel",
-      "name": "Cooking Channel",
-      "category": "Família",
-      "subcategory": "Culinária",
-      "country": "US",
-      "streamUrl": "http://23.237.104.106:8080/USA_COOKING/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Cooking_Channel.svg/960px-Cooking_Channel.svg.png"
-    },
-    {
-      "id": "el-gourmet",
-      "name": "El Gourmet",
-      "category": "Família",
-      "subcategory": "Culinária",
-      "country": "AR",
-      "streamUrl": "http://15.204.246.24:8080/ElGourmetHD/index.m3u8",
-      "logoUrl": "https://i.imgur.com/ByMyRI9.png"
-    },
-    {
-      "id": "food-network-italy",
-      "name": "Food Network (Italy)",
-      "category": "Família",
-      "subcategory": "Culinária",
-      "country": "IT",
-      "streamUrl": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/FOODNETWORK/CMAF/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Food_Network_New_Logo.png/960px-Food_Network_New_Logo.png"
-    },
-    {
-      "id": "in-the-kitchen",
-      "name": "In the Kitchen",
-      "category": "Família",
-      "subcategory": "Culinária",
-      "country": "US",
-      "streamUrl": "https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc4us/master.m3u8",
-      "logoUrl": "https://i.imgur.com/HrRUd6r.png"
-    },
-    {
-      "id": "tastemade-brasil",
-      "name": "Tastemade Brasil",
-      "category": "Família",
-      "subcategory": "Culinária",
-      "country": "US",
-      "streamUrl": "https://jmp2.uk/plu-5fd1419a3b4f4b000773ba85.m3u8",
-      "logoUrl": "https://i.imgur.com/FPy4zF4.png"
-    },
-    {
-      "id": "30a-we-love-cars",
-      "name": "30A We Love Cars",
-      "category": "Desporto",
-      "subcategory": "Auto",
-      "country": "US",
-      "streamUrl": "https://30a-tv.com/feeds/vidaa/cars.m3u8",
-      "logoUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxroqfE_hvEApKMQx03sSYXPeEh4ClaF5QSa8XfRwJW_So3vfSN0CjqzxN30H-qEBswqU&usqp=CAU"
-    },
-    {
-      "id": "canal-motor",
-      "name": "Canal Motor",
-      "category": "Desporto",
-      "subcategory": "Auto",
-      "country": "NO",
-      "streamUrl": "https://digicom.hls.iptvdc.com/canalmotor/index.m3u8",
-      "logoUrl": "https://i.imgur.com/nCAt3QN.png"
-    },
-    {
-      "id": "choppertown",
-      "name": "Choppertown",
-      "category": "Desporto",
-      "subcategory": "Auto",
-      "country": "US",
-      "streamUrl": "https://linear-11.frequency.stream/dist/glewedtv/11/hls/master/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/U6cu5Ms.png"
-    },
-    {
-      "id": "discovery-turbo-italy",
-      "name": "Discovery Turbo (Italy)",
-      "category": "Desporto",
-      "subcategory": "Auto",
-      "country": "IT",
-      "streamUrl": "https://streaming.aurora.enhanced.live/live/mpc/enl0eG1mLmVncmVzcy5mZDJ2eHI=/out/v1/IT_SIMULCAST/TURBO/CMAF/index.m3u8",
-      "logoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Discovery_Turbo_Italy.svg/1920px-Discovery_Turbo_Italy.svg.png"
-    },
-    {
-      "id": "discovery-turbo-united-states",
-      "name": "Discovery Turbo (United States)",
-      "category": "Desporto",
-      "subcategory": "Auto",
-      "country": "US",
-      "streamUrl": "http://41.205.93.154/ESPNNEWS/index.m3u8",
-      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Discovery_Turbo_2025.svg/1920px-Discovery_Turbo_2025.svg.png"
-    },
-    {
-      "id": "discovery-turbo-latin-america",
-      "name": "Discovery Turbo Latin America",
-      "category": "Desporto",
-      "subcategory": "Auto",
-      "country": "US",
-      "streamUrl": "http://38.134.250.110:8000/play/a01y/index.m3u8",
-      "logoUrl": "https://i.imgur.com/1pQPxu3.png"
-    },
-    {
-      "id": "drive",
-      "name": "Drive",
-      "category": "Desporto",
-      "subcategory": "Auto",
-      "country": "RU",
-      "streamUrl": "https://stream8.cinerama.uz/1421/tracks-v1a1/mono.m3u8",
-      "logoUrl": "https://i.imgur.com/FnuwfSC.png"
-    },
-    {
-      "id": "fierro-a-fondo-tv",
-      "name": "Fierro a Fondo TV",
-      "category": "Desporto",
-      "subcategory": "Auto",
-      "country": "US",
-      "streamUrl": "http://45.70.201.81:8000/play/a00x/index.m3u8",
-      "logoUrl": "https://pbs.twimg.com/profile_images/1903618079696773120/maQJpd9__400x400.jpg"
-    },
-    {
-      "id": "garage-tv-latin-america",
-      "name": "Garage TV Latin America",
-      "category": "Desporto",
-      "subcategory": "Auto",
-      "country": "AR",
-      "streamUrl": "https://stream1.sersat.com/hls/garagetv.m3u8",
-      "logoUrl": "https://i.imgur.com/FqFxog1.png"
-    },
-    {
-      "id": "introuble",
-      "name": "InTrouble",
-      "category": "Desporto",
-      "subcategory": "Auto",
-      "country": "NL",
-      "streamUrl": "https://amg00861-amg00861c6-stirr-us-8229.playouts.now.amagi.tv/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/a40chFI.png"
-    },
-    {
-      "id": "motorvision",
-      "name": "Motorvision",
-      "category": "Desporto",
-      "subcategory": "Auto",
-      "country": "DE",
-      "streamUrl": "https://mvg-mv-xumo.otteravision.com/mvg/mv/mv.m3u8",
-      "logoUrl": "https://i.imgur.com/v4kj8pI.png"
-    },
-    {
-      "id": "pluto-tv-turbo",
-      "name": "Pluto TV Turbo",
-      "category": "Desporto",
-      "subcategory": "Auto",
-      "country": "BR",
-      "streamUrl": "https://jmp2.uk/plu-6014761dfb91870008ea6463.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/6014761dfb91870008ea6463/colorLogoPNG.png"
-    },
-    {
-      "id": "powernation-tv",
-      "name": "PowerNation TV",
-      "category": "Desporto",
-      "subcategory": "Auto",
-      "country": "US",
-      "streamUrl": "https://amg01258-raycomsports-powernationau-samsungau-18bwc.amagi.tv/playlist.m3u8",
-      "logoUrl": "https://i.imgur.com/jguTO8E.png"
     }
   ]
 }
