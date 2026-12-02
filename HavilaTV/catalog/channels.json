@@ -1430,6 +1430,15 @@
       "logoUrl": "https://i.imgur.com/GTxN2nH.png"
     },
     {
+      "id": "100-news-negocios",
+      "name": "100% NEWS",
+      "category": "Notícias",
+      "subcategory": "Negócios",
+      "country": "UA",
+      "streamUrl": "http://85.238.112.40:8810/hls_sec/239.33.16.32-.m3u8",
+      "logoUrl": "https://i.imgur.com/bSXKdK5.png"
+    },
+    {
       "id": "apart-tv",
       "name": "apart TV",
       "category": "Notícias",
@@ -1491,15 +1500,6 @@
       "country": "ES",
       "streamUrl": "https://streaming013.gestec-video.com/hls/negociostv.m3u8",
       "logoUrl": "https://m.media-amazon.com/images/I/21HEgSJn2gL.png"
-    },
-    {
-      "id": "100-news",
-      "name": "100% NEWS",
-      "category": "Notícias",
-      "subcategory": "Notícias",
-      "country": "UA",
-      "streamUrl": "http://85.238.112.40:8810/hls_sec/239.33.16.32-.m3u8",
-      "logoUrl": "https://i.imgur.com/bSXKdK5.png"
     },
     {
       "id": "24-tv",
