@@ -25,10 +25,12 @@ import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.ui.PlayerView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlin.coroutines.coroutineContext
 
 /** Full-screen TV player. Stream errors are contained and never close the application. */
 class PlayerActivity : ComponentActivity() {
@@ -43,6 +45,8 @@ class PlayerActivity : ComponentActivity() {
     private var changingChannel = false
     private var currentChannelName = "Canal"
     private var currentStreamUrl: String? = null
+    private var hasStartedOnce = false
+    private var activityStarted = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -96,17 +100,24 @@ class PlayerActivity : ComponentActivity() {
         resolveJob = playerScope.launch {
             try {
                 val direct = PlaylistResolver.resolve(channel)
-                if (isFinishing || isDestroyed) return@launch
+                if (!activityStarted || isFinishing || isDestroyed) return@launch
                 if (direct != null && PlaylistResolver.isDirectMediaUrl(direct)) {
                     currentStreamUrl = direct
                     buildPlayer(direct, channel.name)
                 } else {
                     showUnavailable(channel.name, "Não foi encontrada uma transmissão disponível para este canal.")
                 }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (_: Throwable) {
-                if (!isFinishing && !isDestroyed) showUnavailable(channel.name, "Não foi possível preparar este canal.")
+                if (activityStarted && !isFinishing && !isDestroyed) {
+                    showUnavailable(channel.name, "Não foi possível preparar este canal.")
+                }
             } finally {
-                changingChannel = false
+                if (resolveJob === coroutineContext[Job]) {
+                    changingChannel = false
+                    resolveJob = null
+                }
             }
         }
     }
@@ -283,16 +294,36 @@ class PlayerActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        if (!changingChannel && !playbackFailed) {
-            player?.playWhenReady = true
+        activityStarted = true
+
+        // The first onStart follows the initial channel load started in onCreate.
+        // Only subsequent starts need a fresh resolution/player for live playback.
+        if (!hasStartedOnce) {
+            hasStartedOnce = true
+            return
+        }
+        if (playbackFailed) return
+
+        val index = channelIndex
+        if (index in liveChannels.indices) {
+            resolveAndPlay(liveChannels[index])
+        } else {
+            val directUrl = currentStreamUrl
+            if (!directUrl.isNullOrBlank() && PlaylistResolver.isDirectMediaUrl(directUrl)) {
+                buildPlayer(directUrl, currentChannelName)
+            }
         }
     }
 
     override fun onStop() {
         super.onStop()
-        if (!isChangingConfigurations) {
-            player?.playWhenReady = false
-        }
+        activityStarted = false
+
+        // A live stream should be resolved and opened again when the activity returns.
+        resolveJob?.cancel()
+        resolveJob = null
+        changingChannel = false
+        releasePlayerOnly()
     }
 
     override fun onDestroy() {
