@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "categories": [
-    "Notícias",
-    "Desporto",
-    "Gospel",
-    "Filmes e Séries",
-    "Havila Kids",
-    "Música e Entretenimento",
-    "Família e Cultura"
-  ],
+ "categories": [
+  "Notícias",
+  "Desporto",
+  "Religião",
+  "Filmes",
+  "Música",
+  "Descobrir",
+  "Família"
+],
   "channels": [
     {"id":"24-horas-spain","name":"24 Horas (Spain)","category":"Notícias","subcategory":"News","country":"ES","streamUrl":"https://ztnr.rtve.es/ztnr/1694255.m3u8","logoUrl":"https://i.ibb.co/21sXZ3GT/24h.png"},
     {"id":"24-tv","name":"24 TV","category":"Notícias","subcategory":"News","country":"TR","streamUrl":"https://turkmedya-live.ercdn.net/tv24/tv24.m3u8","logoUrl":"https://i.imgur.com/8FO41es.png"},
