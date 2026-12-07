@@ -233,29 +233,85 @@ private fun CategoryContent(context: Context, menuRequester: FocusRequester, ini
     val firstChannelRequester = remember(category.name, selectedSubcategory) { FocusRequester() }
     LaunchedEffect(category.name, selectedSubcategory, channels) { awaitFrame(); awaitFrame(); runCatching { if (channels.isNotEmpty()) firstChannelRequester.requestFocus() } }
 
-    var backgroundIndex by remember(category.name) { mutableStateOf(0) }
-    val backgrounds = category.backgroundRes
-    LaunchedEffect(category.name) { while (true) { kotlinx.coroutines.delay(5_000); backgroundIndex = (backgroundIndex + 1) % backgrounds.size } }
-
-    Box(Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp))) {
-        Crossfade(targetState = backgrounds[backgroundIndex], animationSpec = tween(1100), label = "category-background") { res -> Image(painter = painterResource(id = res), contentDescription = "${category.name} background", contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Bg.copy(alpha = .70f), Bg.copy(alpha = .55f), Bg.copy(alpha = .82f)))))
-        Column(Modifier.fillMaxSize().padding(start = 20.dp, top = 8.dp, bottom = 10.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                SectionTitle(category.name.uppercase()); Spacer(Modifier.width(10.dp)); Text("Escolha uma área", color = White.copy(alpha = .78f), fontSize = 12.sp); Spacer(Modifier.weight(1f))
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { backgrounds.forEachIndexed { index, _ -> Box(Modifier.width(if (index == backgroundIndex) 16.dp else 5.dp).height(5.dp).clip(RoundedCornerShape(50)).background(if (index == backgroundIndex) FocusGold else White.copy(alpha = .45f))) } }
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(NavyTop, NavyBottom)))
+            .padding(start = 20.dp, top = 8.dp, bottom = 10.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SectionTitle(category.name.uppercase())
+            Spacer(Modifier.width(12.dp))
+            Text("Escolha uma área", color = Muted, fontSize = 13.sp)
+            Spacer(Modifier.weight(1f))
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                categoryDefinitions.forEachIndexed { index, _ ->
+                    Box(
+                        Modifier.width(if (index == selectedCategoryIndex) 16.dp else 5.dp).height(5.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(if (index == selectedCategoryIndex) FocusGold else White.copy(alpha = .45f))
+                    )
+                }
             }
-            LazyRow(Modifier.fillMaxWidth().focusGroup(), horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(end = 20.dp)) { itemsIndexed(categoryDefinitions, key = { _, item -> item.name }) { index, item -> CategoryCard(item, index == selectedCategoryIndex, { selectedCategoryIndex = index; selectedSubcategory = item.subcategories.first() }, menuRequester) } }
-            Spacer(Modifier.height(8.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) { SectionTitle("SUB-CATEGORIAS"); Spacer(Modifier.width(10.dp)); Text(category.name, color = FocusGold, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
-            LazyRow(Modifier.fillMaxWidth().focusGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(end = 20.dp)) { items(category.subcategories, key = { it }) { sub -> SubcategoryChip(displaySubcategory(sub), sub == selectedSubcategory) { selectedSubcategory = sub } } }
-            Spacer(Modifier.height(6.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) { SectionTitle("CANAIS"); Spacer(Modifier.width(10.dp)); Text("${category.name} • ${displaySubcategory(selectedSubcategory)}", color = White.copy(alpha = .80f), fontSize = 12.sp, maxLines = 1); Spacer(Modifier.weight(1f)); Text("${channels.size} disponíveis", color = White.copy(alpha = .72f), fontSize = 11.sp) }
-            Spacer(Modifier.height(2.dp))
-            if (channels.isEmpty()) {
-                Box(Modifier.fillMaxWidth().height(70.dp).padding(end = 20.dp).clip(RoundedCornerShape(12.dp)).background(Surface.copy(alpha = .88f)), contentAlignment = Alignment.CenterStart) { Text("Nenhum canal com fonte disponível nesta subcategoria.", color = White.copy(alpha = .78f), fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp), maxLines = 2) }
-            } else {
-                LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 190.dp), modifier = Modifier.fillMaxWidth().weight(1f).focusGroup(), contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { items(channels, key = { it.id }) { channel -> ChannelGridCard(channel, context, firstChannelRequester, channel.id == channels.firstOrNull()?.id) } }
+        }
+        Spacer(Modifier.height(8.dp))
+        LazyRow(
+            Modifier.fillMaxWidth().focusGroup(),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            contentPadding = PaddingValues(end = 20.dp)
+        ) {
+            itemsIndexed(categoryDefinitions, key = { _, item -> item.name }) { index, item ->
+                CategoryCard(
+                    category = item,
+                    selected = index == selectedCategoryIndex,
+                    onSelect = { selectedCategoryIndex = index; selectedSubcategory = item.subcategories.first() },
+                    menuRequester = menuRequester
+                )
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SectionTitle("SUB-CATEGORIAS")
+            Spacer(Modifier.width(10.dp))
+            Text(category.name, color = FocusGold, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        }
+        LazyRow(
+            Modifier.fillMaxWidth().focusGroup(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(end = 20.dp)
+        ) {
+            items(category.subcategories, key = { it }) { sub ->
+                SubcategoryChip(displaySubcategory(sub), sub == selectedSubcategory) { selectedSubcategory = sub }
+            }
+        }
+        Spacer(Modifier.height(14.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SectionTitle("CANAIS")
+            Spacer(Modifier.width(10.dp))
+            Text("${category.name} • ${displaySubcategory(selectedSubcategory)}", color = Muted, fontSize = 13.sp, maxLines = 1)
+            Spacer(Modifier.weight(1f))
+            Text("${channels.size} disponíveis", color = Muted, fontSize = 13.sp)
+        }
+        Spacer(Modifier.height(10.dp))
+        if (channels.isEmpty()) {
+            Box(
+                Modifier.fillMaxWidth().height(70.dp).padding(end = 20.dp)
+                    .clip(RoundedCornerShape(12.dp)).background(CardColor),
+                contentAlignment = Alignment.CenterStart
+            ) {
+                Text("Nenhum canal com fonte disponível nesta subcategoria.", color = Muted, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 16.dp), maxLines = 2)
+            }
+        } else {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(3),
+                modifier = Modifier.fillMaxWidth().weight(1f).focusGroup(),
+                contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                items(channels, key = { it.id }) { channel ->
+                    ChannelGridCard(channel, context, firstChannelRequester, channel.id == channels.firstOrNull()?.id)
+                }
             }
         }
     }
@@ -266,38 +322,50 @@ private fun CategoryContent(context: Context, menuRequester: FocusRequester, ini
 @Composable
 private fun CategoryCard(category: CategoryDefinition, selected: Boolean, onSelect: () -> Unit, menuRequester: FocusRequester) {
     var focused by remember { mutableStateOf(false) }
-    Box(
-        Modifier.width(190.dp).height(72.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .border(if (focused) 3.dp else 1.dp, if (focused) FocusGold else CardBorder, RoundedCornerShape(12.dp))
+    val sections = category.subcategories.size
+    Column(
+        Modifier
+            .width(250.dp)
+            .height(84.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (selected) Brush.horizontalGradient(listOf(GoldStart, GoldEnd)) else Brush.linearGradient(listOf(CardColor, CardColor)))
+            .border(
+                width = if (focused) 3.dp else 1.dp,
+                color = if (focused) White else if (selected) GoldStart else CardBorder,
+                shape = RoundedCornerShape(10.dp)
+            )
             .onFocusChanged { focused = it.isFocused }
             .tvAction(onSelect)
             .focusProperties { left = menuRequester }
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.Center
     ) {
-        Image(
-            painter = painterResource(id = category.backgroundRes.first()),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            alpha = 0.36f,
-            modifier = Modifier.fillMaxSize()
+        Text(category.name, color = if (selected) Ink else White, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(
+            if (sections == 1) "1 secção" else "$sections secções",
+            color = if (selected) Ink.copy(alpha = .75f) else Muted,
+            fontSize = 12.sp,
+            modifier = Modifier.padding(top = 3.dp)
         )
-        Box(
-            Modifier.fillMaxSize().background(
-                if (selected) Brush.horizontalGradient(listOf(GoldStart.copy(alpha = .92f), GoldEnd.copy(alpha = .84f)))
-                else Brush.horizontalGradient(listOf(Color(0xF0070B12), Color(0xB8070B12), Color(0xD8070B12)))
-            )
-        )
-        Column(Modifier.align(Alignment.CenterStart).padding(horizontal = 13.dp, vertical = 8.dp)) {
-            Text(category.name, color = if (selected) Color(0xFF10151C) else White, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-            val sectionLabel = if (category.subcategories.size == 1) "1 secção" else "${category.subcategories.size} secções"
-            Text(sectionLabel, color = if (selected) Color(0xFF10151C).copy(alpha = .78f) else White.copy(alpha = .82f), fontSize = 9.sp, modifier = Modifier.padding(top = 3.dp))
-        }
     }
 }
 
-@Composable private fun SubcategoryChip(name: String, selected: Boolean, onSelect: () -> Unit) {
+@Composable
+private fun SubcategoryChip(name: String, selected: Boolean, onSelect: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    Row(Modifier.height(38.dp).clip(RoundedCornerShape(19.dp)).then(if (selected) Modifier.background(Brush.horizontalGradient(listOf(GoldStart, GoldEnd))) else Modifier.background(Surface.copy(alpha = .88f))).border(if (focused) 3.dp else 1.dp, if (focused) FocusGold else CardBorder, RoundedCornerShape(19.dp)).onFocusChanged { focused = it.isFocused }.tvAction(onSelect).padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically) { Text(name, color = if (selected) Color(0xFF10151C) else White, fontSize = 11.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium) }
+    Row(
+        Modifier
+            .height(42.dp)
+            .clip(RoundedCornerShape(21.dp))
+            .background(if (selected) Brush.horizontalGradient(listOf(GoldStart, GoldEnd)) else Brush.linearGradient(listOf(CardColor, CardColor)))
+            .border(if (focused) 3.dp else 1.dp, if (focused) White else CardBorder, RoundedCornerShape(21.dp))
+            .onFocusChanged { focused = it.isFocused }
+            .tvAction(onSelect)
+            .padding(horizontal = 20.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(name, color = if (selected) Ink else White, fontSize = 14.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+    }
 }
 
 @Composable
@@ -315,14 +383,43 @@ private fun FeaturedChannelCard(channel: Channel, context: Context, menuRequeste
 private fun ChannelGridCard(channel: Channel, context: Context, firstRequester: FocusRequester? = null, isFirst: Boolean = false) {
     var focused by remember { mutableStateOf(false) }
     val isFavorite = rememberFavoriteState(channel.id)
-    Column(Modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(14.dp)).background(if (focused) Color(0xFF172333).copy(alpha = .96f) else Surface.copy(alpha = .92f)).border(if (focused) 3.dp else 1.dp, if (focused) FocusGold else CardBorder, RoundedCornerShape(14.dp)).onFocusChanged { focused = it.isFocused }.then(if (isFirst && firstRequester != null) Modifier.focusRequester(firstRequester) else Modifier).tvAction { if (hasPlayableSource(channel)) openChannel(context, channel) }.padding(7.dp)) {
-        Row(Modifier.fillMaxWidth().height(88.dp), verticalAlignment = Alignment.CenterVertically) {
-            ChannelLogo(channel, Modifier.weight(1f).fillMaxHeight())
-            IconButton(onClick = { FavoritesStore.toggle(context, channel.id) }, modifier = Modifier.size(40.dp)) { Icon(if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder, "Favorito", tint = if (isFavorite) LiveRed else White.copy(alpha = .72f)) }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .height(170.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (focused) CardFocus else CardColor)
+            .border(if (focused) 3.dp else 1.dp, if (focused) FocusGold else CardBorder, RoundedCornerShape(12.dp))
+            .onFocusChanged { focused = it.isFocused }
+            .then(if (isFirst && firstRequester != null) Modifier.focusRequester(firstRequester) else Modifier)
+            .tvAction { if (hasPlayableSource(channel)) openChannel(context, channel) }
+            .padding(10.dp)
+    ) {
+        Box(Modifier.fillMaxWidth().weight(1f)) {
+            ChannelLogo(channel, Modifier.fillMaxSize())
+            IconButton(
+                onClick = { FavoritesStore.toggle(context, channel.id) },
+                modifier = Modifier.align(Alignment.TopEnd).size(36.dp)
+            ) {
+                Icon(
+                    if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                    "Favorito",
+                    tint = if (isFavorite) LiveRed else White.copy(alpha = .8f)
+                )
+            }
         }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) { Text(channel.name, color = White, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1); Text(channel.description.ifBlank { displaySubcategory(channel.subcategory) }, color = Muted, fontSize = 9.sp, maxLines = 1, modifier = Modifier.padding(top = 2.dp)) }
-            Text("LIVE", color = LiveRed, fontSize = 8.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(start = 5.dp))
+        Row(
+            Modifier.fillMaxWidth().padding(top = 10.dp, start = 2.dp, end = 2.dp),
+            verticalAlignment = Alignment.Bottom
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(channel.name, color = White, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                Text(
+                    channel.description.ifBlank { displaySubcategory(channel.subcategory) },
+                    color = Muted, fontSize = 11.sp, maxLines = 1, modifier = Modifier.padding(top = 2.dp)
+                )
+            }
+            Text("LIVE", color = LiveRed, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(start = 6.dp))
         }
     }
 }
