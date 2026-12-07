@@ -21,6 +21,8 @@ import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.exoplayer.dash.DashMediaSource
 import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.datasource.HttpDataSource
+import android.util.Log
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.ui.PlayerView
 import kotlinx.coroutines.CoroutineScope
@@ -163,7 +165,9 @@ class PlayerActivity : ComponentActivity() {
                 }
                 override fun onPlayerError(error: PlaybackException) {
                     if (player === newPlayer && !playbackFailed && !isFinishing && !isDestroyed) {
-                        showPlaybackError(name)
+                        val diagnostic = describePlaybackError(error)
+                        Log.e("HavilaTVPlayer", "Playback failed | channel=$name | $diagnostic", error)
+                        showPlaybackError(name, diagnostic)
                     }
                 }
             }
@@ -221,11 +225,32 @@ class PlayerActivity : ComponentActivity() {
         showMessage("HAVILA TV\n\n$name\n\n$reason\n\nOK  Tentar novamente\nBACK  Voltar", true)
     }
 
-    private fun showPlaybackError(name: String) {
+    private fun describePlaybackError(error: PlaybackException): String {
+        var current: Throwable? = error
+        var httpCode: Int? = null
+        val causes = mutableListOf<String>()
+        var depth = 0
+        while (current != null && depth < 6) {
+            if (current is HttpDataSource.InvalidResponseCodeException) {
+                httpCode = current.responseCode
+            }
+            val detail = current.message?.takeIf { it.isNotBlank() }
+            causes += current.javaClass.simpleName + (detail?.let { ": $it" } ?: "")
+            current = current.cause
+            depth++
+        }
+        val http = httpCode?.let { " | HTTP $it" } ?: ""
+        val causeText = causes.take(3).joinToString(" <- ").take(240)
+        return "ExoPlayer: ${error.errorCodeName}$http" +
+            if (causeText.isNotBlank()) "\nDetalhe: $causeText" else ""
+    }
+
+    private fun showPlaybackError(name: String, diagnostic: String? = null) {
         releasePlayerOnly()
         changingChannel = false
         playbackFailed = true
-        showMessage("HAVILA TV\n\n$name\n\nNão foi possível reproduzir este canal.\n\nOK  Tentar novamente\nBACK  Voltar", true)
+        val detail = diagnostic?.let { "\n\nDiagnóstico: $it" } ?: ""
+        showMessage("HAVILA TV\n\n$name\n\nNão foi possível reproduzir este canal.$detail\n\nOK  Tentar novamente\nBACK  Voltar", true)
     }
 
     private fun showMessage(text: String, focusable: Boolean) {
