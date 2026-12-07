@@ -259,14 +259,34 @@ private fun CategoryContent(context: Context, menuRequester: FocusRequester, ini
     val category = categoryDefinitions[selectedCategoryIndex]
     val channels = remember(category.name, selectedSubcategory) { channelsFor(category.name, selectedSubcategory) }
     val firstChannelRequester = remember(category.name, selectedSubcategory) { FocusRequester() }
+    val backgrounds = remember(category.name) { categoryBackgrounds(category) }
+    var backgroundIndex by remember(category.name) { mutableIntStateOf(0) }
+
+    LaunchedEffect(category.name, backgrounds) {
+        while (backgrounds.isNotEmpty()) {
+            kotlinx.coroutines.delay(6_000)
+            backgroundIndex = (backgroundIndex + 1) % backgrounds.size
+        }
+    }
     LaunchedEffect(category.name, selectedSubcategory, channels) { awaitFrame(); awaitFrame(); runCatching { if (channels.isNotEmpty()) firstChannelRequester.requestFocus() } }
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(NavyTop, NavyBottom)))
-            .padding(start = 20.dp, top = 8.dp, bottom = 10.dp)
-    ) {
+    Box(Modifier.fillMaxSize()) {
+        if (backgrounds.isNotEmpty()) {
+            Crossfade(targetState = backgrounds[backgroundIndex], animationSpec = tween(900), label = "category-background") { backgroundRes ->
+                Image(
+                    painter = painterResource(id = backgroundRes),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+        }
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(NavyTop.copy(alpha = .88f), NavyBottom.copy(alpha = .96f)))))
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(start = 20.dp, top = 8.dp, bottom = 10.dp)
+        ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SectionTitle(category.name.uppercase())
             Spacer(Modifier.width(12.dp))
@@ -341,6 +361,7 @@ private fun CategoryContent(context: Context, menuRequester: FocusRequester, ini
                     ChannelGridCard(channel, context, firstChannelRequester, channel.id == channels.firstOrNull()?.id)
                 }
             }
+        }
         }
     }
 }
