@@ -28,7 +28,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.clip
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -70,6 +70,8 @@ private val LiveRed = Color(0xFFFF5C5C)
 
 private const val PREFS = "havila_tv_prefs"
 private const val FAVORITES_KEY = "favorite_channel_ids"
+
+private val featuredMozambiqueIds = listOf("tvm-mozambique", "tv-mana-mocambique", "o-reino-infantil")
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -204,7 +206,11 @@ private fun DashboardContent(context: Context, menuRequester: FocusRequester, se
 
 @Composable
 private fun HomeContent(context: Context, menuRequester: FocusRequester, onCategorySelected: (Int) -> Unit) {
-    val featuredChannels = remember { ChannelRepository.channels.filter { isFeaturedMozambiqueChannel(it) && hasPlayableSource(it) }.sortedBy { featuredChannelPriority(it.name) } }
+    val featuredChannels = remember {
+        featuredMozambiqueIds
+            .mapNotNull { id -> ChannelRepository.channels.firstOrNull { it.id == id } }
+            .filter(::hasPlayableSource)
+    }
     Column(Modifier.fillMaxSize().padding(start = 20.dp, top = 8.dp)) {
         SectionTitle("PRINCIPAIS CANAIS DE MOÇAMBIQUE")
         LazyRow(Modifier.fillMaxWidth().focusGroup(), horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(end = 20.dp)) { items(featuredChannels, key = { it.id }) { channel -> FeaturedChannelCard(channel, context, menuRequester) } }
@@ -220,7 +226,7 @@ private fun ChannelContent(context: Context, menuRequester: FocusRequester) {
     LaunchedEffect(channels) { awaitFrame(); awaitFrame(); runCatching { if (channels.isNotEmpty()) firstChannelRequester.requestFocus() } }
     Column(Modifier.fillMaxSize().padding(start = 20.dp, top = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) { SectionTitle("TODOS OS CANAIS"); Spacer(Modifier.width(10.dp)); Text("${channels.size} canais", color = Muted, fontSize = 12.sp) }
-        LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 190.dp), modifier = Modifier.fillMaxSize().focusGroup(), contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { items(channels, key = { it.id }) { channel -> ChannelGridCard(channel, context, firstChannelRequester, channel.id == channels.firstOrNull()?.id) } }
+        LazyVerticalGrid(columns = GridCells.Fixed(3), modifier = Modifier.fillMaxSize().focusGroup(), contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { items(channels, key = { it.id }) { channel -> ChannelGridCard(channel, context, firstChannelRequester, channel.id == channels.firstOrNull()?.id) } }
     }
 }
 
@@ -523,23 +529,6 @@ private fun channelInitials(name: String): String = name.split(Regex("\\s+")).fi
 
 private fun displaySubcategory(value: String): String = when (value) {
     "News" -> "Notícias"; "Weather" -> "Meteorologia"; "Business" -> "Negócios"; "Legislative" -> "Legislativo"; "Public" -> "Serviço Público"; "General" -> "Geral"; "Sports" -> "Desporto"; "Auto" -> "Automobilismo"; "Outdoor" -> "Ar Livre"; "Religious" -> "Religioso"; "Movies" -> "Filmes"; "Series" -> "Séries"; "Classic" -> "Clássicos"; "Kids" -> "Infantil"; "Animation" -> "Animação"; "Music" -> "Música"; "Entertainment" -> "Entretenimento"; "Comedy" -> "Comédia"; "Interactive" -> "Interativo"; "Relax" -> "Relaxamento"; "Family" -> "Família"; "Culture" -> "Cultura"; "Documentary" -> "Documentários"; "Education" -> "Educação"; "Science" -> "Ciência"; "Lifestyle" -> "Estilo de vida"; "Cooking" -> "Culinária"; "Travel" -> "Viagens"; "Shop" -> "Compras"; else -> value
-}
-
-private fun isFeaturedMozambiqueChannel(channel: Channel): Boolean {
-    val name = channel.name.lowercase()
-    return name.contains("tvm") ||
-        Regex("""\bstv\b""").containsMatchIn(name) ||
-        name.contains("miramar")
-}
-
-private fun featuredChannelPriority(name: String): Int {
-    val value = name.lowercase()
-    return when {
-        value.contains("tvm") -> 0
-        Regex("""\bstv\b""").containsMatchIn(value) -> 1
-        value.contains("miramar") -> 2
-        else -> 3
-    }
 }
 
 private fun channelsFor(category: String, subcategory: String): List<Channel> = ChannelRepository.channels.filter { it.category == category && it.subcategory == subcategory && hasPlayableSource(it) }
