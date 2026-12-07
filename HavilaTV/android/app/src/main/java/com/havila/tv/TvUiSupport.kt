@@ -1,28 +1,15 @@
 package com.havila.tv
 
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent as activitySetContent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester as composeFocusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.draw.clip as composeClip
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
-fun ComponentActivity.setContent(content: @Composable () -> Unit) {
-    activitySetContent { content() }
-}
-
-fun Modifier.focusRequester(requester: FocusRequester): Modifier = composeFocusRequester(requester)
-fun Modifier.clip(shape: Shape): Modifier = composeClip(shape)
 
 typealias CategoryDefinition = CategoryDef
 
