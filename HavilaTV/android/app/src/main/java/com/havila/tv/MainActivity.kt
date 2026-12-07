@@ -71,7 +71,7 @@ private val LiveRed = Color(0xFFFF5C5C)
 private const val PREFS = "havila_tv_prefs"
 private const val FAVORITES_KEY = "favorite_channel_ids"
 
-private val featuredMozambiqueIds = listOf("tvm-mozambique", "tv-mana-mocambique", "o-reino-infantil")
+private val featuredMozambiqueIds = listOf("tvm-mozambique", "tv-mana-mocambique", "reino-infantil")
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -210,8 +210,6 @@ private fun HomeContent(context: Context, menuRequester: FocusRequester, onCateg
             .mapNotNull { id -> ChannelRepository.channels.firstOrNull { it.id == id } }
             .filter(::hasPlayableSource)
     }
-    val newsCategoryIndex = categoryDefinitions.indexOfFirst { it.name == "Notícias" }.coerceAtLeast(0)
-
     Column(Modifier.fillMaxSize().padding(start = 20.dp, top = 8.dp)) {
         SectionTitle("PRINCIPAIS CANAIS DE MOÇAMBIQUE")
         LazyRow(
@@ -225,11 +223,7 @@ private fun HomeContent(context: Context, menuRequester: FocusRequester, onCateg
         }
 
         Spacer(Modifier.height(16.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionTitle("NOTÍCIAS")
-            Spacer(Modifier.width(10.dp))
-            Text("Escolha uma área", color = Muted, fontSize = 13.sp)
-        }
+        SectionTitle("CATEGORIAS")
         LazyRow(
             Modifier.fillMaxWidth().focusGroup(),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -238,7 +232,7 @@ private fun HomeContent(context: Context, menuRequester: FocusRequester, onCateg
             itemsIndexed(categoryDefinitions, key = { _, c -> c.name }) { index, category ->
                 CategoryCard(
                     category = category,
-                    selected = index == newsCategoryIndex,
+                    selected = false,
                     onSelect = { onCategorySelected(index) },
                     menuRequester = menuRequester
                 )
@@ -357,12 +351,13 @@ private fun CategoryContent(context: Context, menuRequester: FocusRequester, ini
 private fun CategoryCard(category: CategoryDefinition, selected: Boolean, onSelect: () -> Unit, menuRequester: FocusRequester) {
     var focused by remember { mutableStateOf(false) }
     val sections = category.subcategories.size
+    val highlighted = selected || focused
     Column(
         Modifier
             .width(250.dp)
             .height(84.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(if (selected) Brush.horizontalGradient(listOf(GoldStart, GoldEnd)) else Brush.linearGradient(listOf(CardColor, CardColor)))
+            .background(if (highlighted) Brush.horizontalGradient(listOf(GoldStart, GoldEnd)) else Brush.linearGradient(listOf(CardColor, CardColor)))
             .border(
                 width = if (focused) 3.dp else 1.dp,
                 color = if (focused) White else if (selected) GoldStart else CardBorder,
@@ -374,10 +369,10 @@ private fun CategoryCard(category: CategoryDefinition, selected: Boolean, onSele
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.Center
     ) {
-        Text(category.name, color = if (selected) Ink else White, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(category.name, color = if (highlighted) Ink else White, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1)
         Text(
             if (sections == 1) "1 secção" else "$sections secções",
-            color = if (selected) Ink.copy(alpha = .75f) else Muted,
+            color = if (highlighted) Ink.copy(alpha = .75f) else Muted,
             fontSize = 12.sp,
             modifier = Modifier.padding(top = 3.dp)
         )
