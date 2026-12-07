@@ -111,7 +111,7 @@ private fun HavilaTvHome() {
         val sidebarWidth = if (compact) 190.dp else (maxWidth * 0.15f).coerceIn(210.dp, 250.dp)
         val contentPadding = if (compact) 16.dp else (maxWidth * 0.018f).coerceIn(20.dp, 32.dp)
         val topBarHeight = (maxHeight * 0.07f).coerceIn(46.dp, 60.dp)
-        val heroHeight = (maxHeight * 0.24f).coerceIn(145.dp, 220.dp)
+        val heroHeight = (maxHeight * 0.30f).coerceIn(170.dp, 260.dp)
 
         Row(Modifier.fillMaxSize()) {
             SideBar(selectedMenu, menuRequester, { selectedMenu = it }, sidebarWidth)
@@ -193,7 +193,6 @@ private fun Hero(modifier: Modifier = Modifier, horizontalPadding: Dp) {
         Crossfade(targetState = slide, animationSpec = tween(900), label = "hero-background") { activeSlide -> Image(painter = painterResource(id = activeSlide.imageRes), contentDescription = activeSlide.title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
         Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Bg.copy(alpha = .98f), Bg.copy(alpha = .78f), Bg.copy(alpha = .30f), Color.Transparent))))
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent, Bg.copy(alpha = .48f)))))
-        Column(Modifier.padding(start = horizontalPadding, top = 20.dp, end = horizontalPadding)) { Text("Bem-vindo à Havila TV", color = White, fontSize = 32.sp, maxLines = 1, fontWeight = FontWeight.ExtraBold); Text("Televisão digital para toda a família", color = Muted, fontSize = 18.sp, maxLines = 1, modifier = Modifier.padding(top = 2.dp)); Text("NOTÍCIAS • EDUCAÇÃO • FÉ • CULTURA • DESPORTO • ENTRETENIMENTO", color = White.copy(alpha = .88f), fontSize = 9.sp, maxLines = 1, modifier = Modifier.padding(top = 9.dp)) }
         Text(slide.title, color = White.copy(alpha = .82f), fontSize = 9.sp, maxLines = 1, fontWeight = FontWeight.SemiBold, modifier = Modifier.align(Alignment.BottomStart).padding(start = horizontalPadding, bottom = 8.dp))
         Row(Modifier.align(Alignment.BottomEnd).padding(end = horizontalPadding, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) { heroSlides.forEachIndexed { index, _ -> Box(Modifier.width(if (index == currentIndex) 16.dp else 5.dp).height(5.dp).clip(RoundedCornerShape(50)).background(if (index == currentIndex) FocusGold else White.copy(alpha = .45f))) } }
     }
@@ -211,11 +210,40 @@ private fun HomeContent(context: Context, menuRequester: FocusRequester, onCateg
             .mapNotNull { id -> ChannelRepository.channels.firstOrNull { it.id == id } }
             .filter(::hasPlayableSource)
     }
+    val newsCategoryIndex = categoryDefinitions.indexOfFirst { it.name == "Notícias" }.coerceAtLeast(0)
+
     Column(Modifier.fillMaxSize().padding(start = 20.dp, top = 8.dp)) {
         SectionTitle("PRINCIPAIS CANAIS DE MOÇAMBIQUE")
-        LazyRow(Modifier.fillMaxWidth().focusGroup(), horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(end = 20.dp)) { items(featuredChannels, key = { it.id }) { channel -> FeaturedChannelCard(channel, context, menuRequester) } }
-        Spacer(Modifier.height(12.dp)); SectionTitle("CATEGORIAS")
-        LazyRow(Modifier.fillMaxWidth().focusGroup(), horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(end = 20.dp)) { itemsIndexed(categoryDefinitions, key = { _, category -> category.name }) { index, category -> CategoryCard(category, false, { onCategorySelected(index) }, menuRequester) } }
+        LazyRow(
+            Modifier.fillMaxWidth().focusGroup(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(end = 20.dp)
+        ) {
+            items(featuredChannels, key = { it.id }) { channel ->
+                FeaturedChannelCard(channel, context, menuRequester)
+            }
+        }
+
+        Spacer(Modifier.height(16.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SectionTitle("NOTÍCIAS")
+            Spacer(Modifier.width(10.dp))
+            Text("Escolha uma área", color = Muted, fontSize = 13.sp)
+        }
+        LazyRow(
+            Modifier.fillMaxWidth().focusGroup(),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            contentPadding = PaddingValues(end = 20.dp)
+        ) {
+            itemsIndexed(categoryDefinitions, key = { _, c -> c.name }) { index, category ->
+                CategoryCard(
+                    category = category,
+                    selected = index == newsCategoryIndex,
+                    onSelect = { onCategorySelected(index) },
+                    menuRequester = menuRequester
+                )
+            }
+        }
     }
 }
 
