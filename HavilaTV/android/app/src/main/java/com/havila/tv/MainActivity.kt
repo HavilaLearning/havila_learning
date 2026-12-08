@@ -41,6 +41,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -173,7 +174,50 @@ private fun MenuItem(index: Int, icon: ImageVector, label: String, active: Boole
     }
 }
 
-@Composable private fun Logo() { Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) { Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) { Box(Modifier.width(28.dp).height(23.dp).border(2.dp, GoldStart, RoundedCornerShape(6.dp))); Text("HAVILA", color = White, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(start = 4.dp)); Text("TV", color = GoldStart, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(start = 3.dp)) }; Text("Boa Informação. Bons Valores. Para Toda a Família.", color = Muted, fontSize = 6.sp, maxLines = 1, modifier = Modifier.padding(top = 3.dp)) } }
+
+@Composable
+private fun Logo() {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier
+                    .width(30.dp)
+                    .height(24.dp)
+                    .border(2.dp, GoldStart, RoundedCornerShape(6.dp))
+            )
+
+            Text(
+                "HAVILA",
+                color = White,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier.padding(start = 6.dp)
+            )
+
+            Text(
+                "TV",
+                color = GoldStart,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier.padding(start = 4.dp)
+            )
+        }
+
+        Text(
+            "Boa Informação. Bons Valores. Para Toda a Família.",
+            color = Muted,
+            fontSize = 9.sp,
+            maxLines = 2,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 4.dp)
+        )
+    }
+}
 
 @Composable
 private fun TopActions(time: String, height: Dp, horizontalPadding: Dp, onSearch: () -> Unit, onSettings: () -> Unit) {
@@ -251,7 +295,35 @@ private fun ChannelContent(context: Context, menuRequester: FocusRequester) {
         LazyVerticalGrid(columns = GridCells.Fixed(3), modifier = Modifier.fillMaxSize().focusGroup(), contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { items(channels, key = { it.id }) { channel -> ChannelGridCard(channel, context, firstChannelRequester, channel.id == channels.firstOrNull()?.id) } }
     }
 }
-
+@Composable
+private fun ScreenBackground(
+    imageRes: Int,
+    modifier: Modifier = Modifier,
+    content: @Composable BoxScope.() -> Unit
+) {
+    Box(modifier.fillMaxSize()) {
+        Crossfade(targetState = imageRes, animationSpec = tween(900), label = "screen-background") { res ->
+            Image(
+                painter = painterResource(id = res),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+        Box(
+            Modifier.fillMaxSize().background(
+                Brush.verticalGradient(
+                    listOf(
+                        Bg.copy(alpha = .35f),
+                        Bg.copy(alpha = .72f),
+                        Bg.copy(alpha = .92f)
+                    )
+                )
+            )
+        )
+        content()
+    }
+}
 @Composable
 private fun CategoryContent(context: Context, menuRequester: FocusRequester, initialCategoryIndex: Int) {
     var selectedCategoryIndex by remember(initialCategoryIndex) { mutableStateOf(initialCategoryIndex.coerceIn(0, categoryDefinitions.lastIndex)) }
