@@ -45,19 +45,19 @@ val heroSlides = listOf(
  */
 
 val categoryDefinitions = listOf(
-    CategoryDef("Notícias", listOf("Notícias", "Negócios", "Legislativo", "Público", "Meteorologia"), "📰", R.drawable.noticias, listOf(R.drawable.noticias_01, R.drawable.noticias_02, R.drawable.noticias_03, R.drawable.noticias_04, R.drawable.noticias_05)),
+    CategoryDef("Notícias", listOf("Notícias", "Público", "Negócios", "Legislativo", "Meteorologia"), "📰", R.drawable.noticias, listOf(R.drawable.noticias_01, R.drawable.noticias_02, R.drawable.noticias_03, R.drawable.noticias_04, R.drawable.noticias_05)),
 
-    CategoryDef("Desporto", listOf("Desporto", "Outdoor", "Auto"), "⚽", R.drawable.desporto, listOf(R.drawable.desporto_01, R.drawable.desporto_02, R.drawable.desporto_03, R.drawable.desporto_04, R.drawable.desporto_05)),
+    CategoryDef("Desporto", listOf("Desporto", "Auto", "Outdoor"), "⚽", R.drawable.desporto, listOf(R.drawable.desporto_01, R.drawable.desporto_02, R.drawable.desporto_03, R.drawable.desporto_04, R.drawable.desporto_05)),
 
     CategoryDef("Religião", listOf("Religião"), "✝", R.drawable.religiao, listOf(R.drawable.religiao_01, R.drawable.religiao_02, R.drawable.religiao_03, R.drawable.religiao_04, R.drawable.religiao_05)),
 
-    CategoryDef("Filmes", listOf("Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"), "🎬", R.drawable.filmes, listOf(R.drawable.filmes_01, R.drawable.filmes_02, R.drawable.filmes_03, R.drawable.filmes_04, R.drawable.filmes_05)),
+    CategoryDef("Filmes", listOf("Séries", "Comédia", "Entretenimento", "Clássicos", "Filmes"), "🎬", R.drawable.filmes, listOf(R.drawable.filmes_01, R.drawable.filmes_02, R.drawable.filmes_03, R.drawable.filmes_04, R.drawable.filmes_05)),
 
     CategoryDef("Música", listOf("Música"), "🎵", R.drawable.musica, listOf(R.drawable.musica_01, R.drawable.musica_02, R.drawable.musica_03, R.drawable.musica_04, R.drawable.musica_05)),
 
-    CategoryDef("Descobrir", listOf("Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"), "🔎", R.drawable.descobrir, listOf(R.drawable.descobrir_01, R.drawable.descobrir_02, R.drawable.descobrir_03, R.drawable.descobrir_04, R.drawable.descobrir_05)),
+    CategoryDef("Descobrir", listOf("Cultura", "Ciência", "Documentário", "Geral", "Educação", "Interativo"), "🔎", R.drawable.descobrir, listOf(R.drawable.descobrir_01, R.drawable.descobrir_02, R.drawable.descobrir_03, R.drawable.descobrir_04, R.drawable.descobrir_05)),
 
-    CategoryDef("Família", listOf("Família", "Crianças", "Animação", "Culinária"), "👨‍👩‍👧", R.drawable.familia, listOf(R.drawable.familia_01, R.drawable.familia_02, R.drawable.familia_03, R.drawable.familia_04, R.drawable.familia_05)),
+    CategoryDef("Família", listOf("Animação", "Crianças", "Culinária", "Família"), "👨‍👩‍👧", R.drawable.familia, listOf(R.drawable.familia_01, R.drawable.familia_02, R.drawable.familia_03, R.drawable.familia_04, R.drawable.familia_05)),
 
 CategoryDef("Rádio",
     listOf("Gospel", "Notícias"),
