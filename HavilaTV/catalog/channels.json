@@ -1829,8 +1829,8 @@
     {
       "id": "tvm-mozambique",
       "name": "TVM (Mozambique)",
-      "category": "Principais Canais de Mocambique",
-      "subcategory": "Principais Canais de Mocambique",
+      "category": "Notícias",
+      "subcategory": "Notícias",
       "country": "MZ",
       "streamUrl": "http://196.28.226.121:1935/live/smil:Channel1.smil/playlist.m3u8",
       "logoUrl": "https://i.imgur.com/Vqv7R3Y.png"
