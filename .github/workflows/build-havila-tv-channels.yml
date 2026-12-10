@@ -43,7 +43,7 @@ jobs:
           data = json.loads(src.read_text(encoding="utf-8"))
           channels = data.get("channels", [])
 
-                   OFFICIAL = {
+          OFFICIAL = {
               "Notícias", "Desporto", "Religião", "Filmes",
               "Música", "Descobrir", "Família", "Rádio"
           }
