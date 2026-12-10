@@ -49,15 +49,14 @@ jobs:
           }
 
           VALID_SUBS = {
-              "Notícias": {"Notícias", "Negócios", "Legislativo", "Público", "Meteorologia"},
-              "Desporto": {"Desporto", "Outdoor", "Auto"},
-              "Religião": {"Religião"},
-              "Filmes": {"Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"},
-              "Música": {"Música"},
-              "Descobrir": {"Educação", "Documentário", "Cultura", "Ciência", "Interativo"},
-              "Família": {"Família", "Crianças", "Culinária"},
-              "Rádio": {"Gospel", "Notícias"}
-          }
+              "Notícias": ["Notícias", "Negócios", "Legislativo", "Público", "Meteorologia"],
+              "Desporto": ["Desporto", "Outdoor", "Auto"],
+              "Religião": ["Religião"],
+              "Filmes": ["Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"],
+              "Música": ["Música"],
+              "Descobrir": ["Educação", "Documentário", "Cultura", "Ciência", "Interativo"],
+              "Família": ["Família", "Crianças", "Culinária"],
+              "Rádio": ["Gospel", "Notícias"]}
 
           problems = []
 
@@ -377,16 +376,15 @@ jobs:
 
           # Official category subcategories.
           valid_subs = {
-              "Notícias": {"Notícias", "Negócios", "Legislativo", "Público", "Meteorologia"},
-              "Desporto": {"Desporto", "Outdoor", "Auto"},
-              "Religião": {"Religião"},
-              "Filmes": {"Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"},
-              "Música": {"Música"},
-              "Descobrir": {"Educação", "Documentário", "Cultura", "Ciência", "Interativo"},
-              "Família": {"Família", "Crianças", "Culinária"},
-              "Rádio": {"Gospel", "Notícias"}
-          }
-
+              "Notícias": ["Notícias", "Negócios", "Legislativo", "Público", "Meteorologia"],
+              "Desporto": ["Desporto", "Outdoor", "Auto"],
+              "Religião": ["Religião"],
+              "Filmes": ["Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"],
+              "Música": ["Música"],
+              "Descobrir": ["Educação", "Documentário", "Cultura", "Ciência", "Interativo"],
+              "Família": ["Família", "Crianças", "Culinária"],
+              "Rádio": ["Gospel", "Notícias"]}
+              
           text = support.read_text(encoding="utf-8")
 
           def matching_paren(source, opening):
