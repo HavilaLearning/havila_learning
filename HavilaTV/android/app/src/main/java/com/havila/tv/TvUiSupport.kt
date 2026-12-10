@@ -55,9 +55,9 @@ val categoryDefinitions = listOf(
 
     CategoryDef("Música", listOf("Música"), "🎵", R.drawable.musica, listOf(R.drawable.musica_01, R.drawable.musica_02, R.drawable.musica_03, R.drawable.musica_04, R.drawable.musica_05)),
 
-    CategoryDef("Descobrir", listOf("Cultura", "Ciência", "Documentário", "Geral", "Educação", "Interativo"), "🔎", R.drawable.descobrir, listOf(R.drawable.descobrir_01, R.drawable.descobrir_02, R.drawable.descobrir_03, R.drawable.descobrir_04, R.drawable.descobrir_05)),
+    CategoryDef("Descobrir", listOf("Cultura", "Ciência", "Documentário", "Educação", "Interativo"), "🔎", R.drawable.descobrir, listOf(R.drawable.descobrir_01, R.drawable.descobrir_02, R.drawable.descobrir_03, R.drawable.descobrir_04, R.drawable.descobrir_05)),
 
-    CategoryDef("Família", listOf("Animação", "Crianças", "Culinária", "Família"), "👨‍👩‍👧", R.drawable.familia, listOf(R.drawable.familia_01, R.drawable.familia_02, R.drawable.familia_03, R.drawable.familia_04, R.drawable.familia_05)),
+    CategoryDef("Família", listOf("Crianças", "Culinária", "Família"), "👨‍👩‍👧", R.drawable.familia, listOf(R.drawable.familia_01, R.drawable.familia_02, R.drawable.familia_03, R.drawable.familia_04, R.drawable.familia_05)),
 
 CategoryDef("Rádio",
     listOf("Gospel", "Notícias"),
