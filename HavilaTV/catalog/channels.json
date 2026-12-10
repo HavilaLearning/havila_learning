@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "source": "canais_havila_tv_v2.json + Folha_de_cálculo_sem_nome__2_.xlsx (Desporto, Auto, Outdoor) + acréscimo de canais Auto",
+  "version": 7,
+  "source": "Catálogo Havila TV — versão 7",
   "categories": [
     "Notícias",
     "Desporto",
@@ -8,7 +8,8 @@
     "Filmes",
     "Música",
     "Descobrir",
-    "Família"
+    "Família",
+    "Rádio"
   ],
   "subcategories": {
     "Notícias": [
@@ -49,8 +50,13 @@
       "Crianças",
       "Animação",
       "Culinária"
+    ],
+    "Rádio": [
+      "Gospel",
+      "Notícias"
     ]
   },
+  "channels": [,
   "channels": [
     {
       "id": "cosmos-tv",
