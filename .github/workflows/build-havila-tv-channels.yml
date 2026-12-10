@@ -54,21 +54,21 @@ jobs:
               "Religião": {"Religião"},
               "Filmes": {"Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"},
               "Música": {"Música"},
-              "Descobrir": {"Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"},
-              "Família": {"Família", "Crianças", "Animação", "Culinária"},
+              "Descobrir": {"Educação", "Documentário", "Cultura", "Ciência", "Interativo"},
+              "Família": {"Família", "Crianças", "Culinária"},
               "Rádio": {"Gospel", "Notícias"}
           }
 
           problems = []
 
-          if data.get("version") != 7:
+          if data.get("version") != 8:
               problems.append(
-                  f"Expected catalog version 7; found {data.get('version')}"
+                  f"Expected catalog version 8; found {data.get('version')}"
               )
 
-          if len(channels) != 287:
+          if len(channels) != 285:
               problems.append(
-                  f"Expected 287 channels; found {len(channels)}"
+                  f"Expected 285 channels; found {len(channels)}"
               )
 
           ids = []
@@ -382,8 +382,8 @@ jobs:
               "Religião": {"Religião"},
               "Filmes": {"Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"},
               "Música": {"Música"},
-              "Descobrir": {"Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"},
-              "Família": {"Família", "Crianças", "Animação", "Culinária"},
+              "Descobrir": {"Educação", "Documentário", "Cultura", "Ciência", "Interativo"},
+              "Família": {"Família", "Crianças", "Culinária"},
               "Rádio": {"Gospel", "Notícias"}
           }
 
@@ -543,20 +543,20 @@ jobs:
               "Religião": ["Religião"],
               "Filmes": ["Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"],
               "Música": ["Música"],
-              "Descobrir": ["Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"],
-              "Família": ["Família", "Crianças", "Animação", "Culinária"],
+              "Descobrir": ["Educação", "Documentário", "Cultura", "Ciência", "Interativo"],
+              "Família": ["Família", "Crianças", "Culinária"],
               "Rádio": ["Gospel", "Notícias"]
           }
 
           # Validate canonical JSON.
           channels = catalog.get("channels", [])
 
-          if catalog.get("version") != 7:
+          if catalog.get("version") != 8:
               raise SystemExit("Canonical JSON version must be 7")
 
-          if len(channels) != 287:
+          if len(channels) != 285:
               raise SystemExit(
-                  f"Expected 287 JSON channels; found {len(channels)}"
+                  f"Expected 285 JSON channels; found {len(channels)}"
               )
 
           ids = []
@@ -590,9 +590,9 @@ jobs:
           # Validate generated Kotlin catalog entry count.
           entries = re.findall(r"(?m)^\s{8}c\(\"", s)
 
-          if len(entries) != 287:
+          if len(entries) != 285:
               raise SystemExit(
-                  f"Expected 287 Kotlin channel entries; found {len(entries)}"
+                  f"Expected 285 Kotlin channel entries; found {len(entries)}"
               )
 
           # Parse CategoryDef blocks, including multiline definitions.
@@ -795,8 +795,8 @@ jobs:
               f"{len(set(individual_logos))}"
           )
 
-          print("JSON catalog: 287 channels validated")
-          print("Kotlin catalog: 287 entries validated")
+          print("JSON catalog: 285 channels validated")
+          print("Kotlin catalog: 285 entries validated")
           print("Official categories: 8")
           print("Category logos: 8")
           print("Category backgrounds: 35")
