@@ -1,6 +1,8 @@
 package com.havila.tv
 
 import android.app.Activity
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -149,7 +151,64 @@ private fun Modifier.tvAction(onSelect: () -> Unit): Modifier = this.focusable()
         onSelect(); true
     } else false
 }
+@Composable
+private fun ChannelTile(
+    channel: Channel,
+    context: Context,
+    modifier: Modifier = Modifier,
+    firstRequester: FocusRequester? = null,
+    isFirst: Boolean = false,
+    focusLeftTo: FocusRequester? = null
+) {
+    var focused by remember { mutableStateOf(false) }
+    val isFavorite = rememberFavoriteState(channel.id)
+    val shape = RoundedCornerShape(6.dp)
 
+    Box(
+        modifier
+            .aspectRatio(16f / 9f)
+            .graphicsLayer {
+                scaleX = if (focused) 1.06f else 1f
+                scaleY = if (focused) 1.06f else 1f
+            }
+            .shadow(if (focused) 16.dp else 0.dp, shape, clip = false)
+            .clip(shape)
+            .background(Color.White)
+            .border(if (focused) 3.dp else 0.dp, if (focused) FocusGold else Color.Transparent, shape)
+            .onFocusChanged { focused = it.isFocused }
+            .then(if (focusLeftTo != null) Modifier.focusProperties { left = focusLeftTo } else Modifier)
+            .then(if (isFirst && firstRequester != null) Modifier.focusRequester(firstRequester) else Modifier)
+            .tvAction { if (hasPlayableSource(channel)) openChannel(context, channel) }
+            .padding(8.dp)
+    ) {
+        ChannelLogo(channel, Modifier.fillMaxSize())
+
+        if (focused) {
+            Text(
+                channel.name,
+                color = Ink,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .background(Color.White.copy(alpha = .92f))
+                    .padding(horizontal = 8.dp, vertical = 4.dp)
+            )
+            IconButton(
+                onClick = { FavoritesStore.toggle(context, channel.id) },
+                modifier = Modifier.align(Alignment.TopEnd).size(34.dp)
+            ) {
+                Icon(
+                    if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                    "Favorito",
+                    tint = if (isFavorite) LiveRed else Ink
+                )
+            }
+        }
+    }
+}
 @Composable
 private fun SideBar(selected: Int, requester: FocusRequester, onSelected: (Int) -> Unit, width: Dp) {
     val items = listOf(
@@ -221,13 +280,54 @@ private fun Logo() {
 
 @Composable
 private fun TopActions(time: String, height: Dp, horizontalPadding: Dp, onSearch: () -> Unit, onSettings: () -> Unit) {
-    Row(Modifier.fillMaxWidth().height(height).padding(horizontal = horizontalPadding), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-        Row(Modifier.tvAction(onSearch), verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Default.Search, "Pesquisar", tint = White, modifier = Modifier.width(22.dp)); Text("Pesquisar", color = White, fontSize = 14.sp, modifier = Modifier.padding(start = 6.dp, end = 18.dp)) }
-        Row(Modifier.tvAction(onSettings), verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Default.Settings, "Configurações", tint = White, modifier = Modifier.width(23.dp)); Text("Configurações", color = White, fontSize = 14.sp, modifier = Modifier.padding(start = 6.dp, end = 20.dp)) }
+    Row(
+        Modifier.fillMaxWidth().height(height).padding(horizontal = horizontalPadding),
+        horizontalArrangement = Arrangement.End,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        SearchPill(onSearch)
+        Spacer(Modifier.width(18.dp))
+        Row(Modifier.tvAction(onSettings), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Default.Settings, "Configurações", tint = White, modifier = Modifier.width(23.dp))
+            Text("Configurações", color = White, fontSize = 14.sp, modifier = Modifier.padding(start = 6.dp, end = 20.dp))
+        }
         Text(time, color = White, fontSize = 16.sp)
     }
 }
 
+@Composable
+private fun SearchPill(onSearch: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    Row(
+        Modifier
+            .width(260.dp)
+            .height(42.dp)
+            .clip(RoundedCornerShape(50))
+            .background(Surface)
+            .border(if (focused) 2.dp else 1.dp, if (focused) FocusGold else CardBorder, RoundedCornerShape(50))
+            .onFocusChanged { focused = it.isFocused }
+            .tvAction(onSearch)
+            .padding(horizontal = 18.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(Icons.Default.Search, null, tint = Muted, modifier = Modifier.size(18.dp))
+        Text("Pesquisar canais", color = Muted, fontSize = 14.sp, modifier = Modifier.padding(start = 10.dp))
+    }
+}
+@Composable
+private fun HeroCaption(title: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier
+            .clip(RoundedCornerShape(50))
+            .background(Color(0xB3070B12))
+            .padding(horizontal = 14.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(Modifier.size(8.dp).clip(RoundedCornerShape(50)).background(GoldStart))
+        Text("MOÇAMBIQUE", color = GoldStart, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(start = 8.dp))
+        Text(title, color = White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 10.dp))
+    }
+}
 @Composable
 private fun Hero(modifier: Modifier = Modifier, horizontalPadding: Dp) {
     var currentIndex by remember { mutableStateOf(0) }
@@ -237,7 +337,7 @@ private fun Hero(modifier: Modifier = Modifier, horizontalPadding: Dp) {
         Crossfade(targetState = slide, animationSpec = tween(900), label = "hero-background") { activeSlide -> Image(painter = painterResource(id = activeSlide.imageRes), contentDescription = activeSlide.title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
         Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Bg.copy(alpha = .98f), Bg.copy(alpha = .78f), Bg.copy(alpha = .30f), Color.Transparent))))
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent, Bg.copy(alpha = .48f)))))
-        Text(slide.title, color = White.copy(alpha = .82f), fontSize = 9.sp, maxLines = 1, fontWeight = FontWeight.SemiBold, modifier = Modifier.align(Alignment.BottomStart).padding(start = horizontalPadding, bottom = 8.dp))
+        HeroCaption(slide.title, Modifier.align(Alignment.BottomStart).padding(start = horizontalPadding, bottom = 14.dp))
         Row(Modifier.align(Alignment.BottomEnd).padding(end = horizontalPadding, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) { heroSlides.forEachIndexed { index, _ -> Box(Modifier.width(if (index == currentIndex) 16.dp else 5.dp).height(5.dp).clip(RoundedCornerShape(50)).background(if (index == currentIndex) FocusGold else White.copy(alpha = .45f))) } }
     }
 }
@@ -292,7 +392,7 @@ private fun ChannelContent(context: Context, menuRequester: FocusRequester) {
     LaunchedEffect(channels) { awaitFrame(); awaitFrame(); runCatching { if (channels.isNotEmpty()) firstChannelRequester.requestFocus() } }
     Column(Modifier.fillMaxSize().padding(start = 20.dp, top = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) { SectionTitle("TODOS OS CANAIS"); Spacer(Modifier.width(10.dp)); Text("${channels.size} canais", color = Muted, fontSize = 12.sp) }
-        LazyVerticalGrid(columns = GridCells.Fixed(3), modifier = Modifier.fillMaxSize().focusGroup(), contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { items(channels, key = { it.id }) { channel -> ChannelGridCard(channel, context, firstChannelRequester, channel.id == channels.firstOrNull()?.id) } }
+        LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 170.dp), modifier = Modifier.fillMaxSize().focusGroup(), contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { items(channels, key = { it.id }) { channel -> ChannelGridCard(channel, context, firstChannelRequester, channel.id == channels.firstOrNull()?.id) } }
     }
 }
 @Composable
@@ -423,11 +523,11 @@ private fun CategoryContent(context: Context, menuRequester: FocusRequester, ini
             }
         } else {
             LazyVerticalGrid(
-                columns = GridCells.Fixed(3),
+                columns = GridCells.Adaptive(minSize = 170.dp),
                 modifier = Modifier.fillMaxWidth().weight(1f).focusGroup(),
                 contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(channels, key = { it.id }) { channel ->
                     ChannelGridCard(channel, context, firstChannelRequester, channel.id == channels.firstOrNull()?.id)
@@ -492,77 +592,57 @@ private fun SubcategoryChip(name: String, selected: Boolean, onSelect: () -> Uni
 
 @Composable
 private fun FeaturedChannelCard(channel: Channel, context: Context, menuRequester: FocusRequester) {
-    var focused by remember { mutableStateOf(false) }
-    val isFavorite = rememberFavoriteState(channel.id)
-    Row(Modifier.width(215.dp).height(82.dp).clip(RoundedCornerShape(12.dp)).background(Surface.copy(alpha = .92f)).border(if (focused) 3.dp else 1.dp, if (focused) FocusGold else CardBorder, RoundedCornerShape(12.dp)).onFocusChanged { focused = it.isFocused }.tvAction { if (hasPlayableSource(channel)) openChannel(context, channel) }.focusProperties { left = menuRequester }, verticalAlignment = Alignment.CenterVertically) {
-        ChannelLogo(channel, Modifier.width(86.dp).fillMaxHeight().padding(6.dp))
-        Column(Modifier.padding(start = 8.dp, end = 2.dp).weight(1f)) { Text(channel.name, color = White, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 2); Text("AO VIVO", color = LiveRed, fontSize = 8.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 3.dp)) }
-        IconButton(onClick = { FavoritesStore.toggle(context, channel.id) }, modifier = Modifier.size(38.dp)) { Icon(if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder, "Favorito", tint = if (isFavorite) LiveRed else White.copy(alpha = .72f)) }
-    }
+    ChannelTile(
+        channel = channel,
+        context = context,
+        modifier = Modifier.width(240.dp),
+        focusLeftTo = menuRequester
+    )
 }
-
 @Composable
-private fun ChannelGridCard(channel: Channel, context: Context, firstRequester: FocusRequester? = null, isFirst: Boolean = false) {
-    var focused by remember { mutableStateOf(false) }
-    val isFavorite = rememberFavoriteState(channel.id)
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .height(170.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (focused) CardFocus else CardColor)
-            .border(if (focused) 3.dp else 1.dp, if (focused) FocusGold else CardBorder, RoundedCornerShape(12.dp))
-            .onFocusChanged { focused = it.isFocused }
-            .then(if (isFirst && firstRequester != null) Modifier.focusRequester(firstRequester) else Modifier)
-            .tvAction { if (hasPlayableSource(channel)) openChannel(context, channel) }
-            .padding(10.dp)
-    ) {
-        Box(Modifier.fillMaxWidth().weight(1f)) {
-            ChannelLogo(channel, Modifier.fillMaxSize())
-            IconButton(
-                onClick = { FavoritesStore.toggle(context, channel.id) },
-                modifier = Modifier.align(Alignment.TopEnd).size(36.dp)
-            ) {
-                Icon(
-                    if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                    "Favorito",
-                    tint = if (isFavorite) LiveRed else White.copy(alpha = .8f)
-                )
-            }
-        }
-        Row(
-            Modifier.fillMaxWidth().padding(top = 10.dp, start = 2.dp, end = 2.dp),
-            verticalAlignment = Alignment.Bottom
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(channel.name, color = White, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                Text(
-                    channel.description.ifBlank { displaySubcategory(channel.subcategory) },
-                    color = Muted, fontSize = 11.sp, maxLines = 1, modifier = Modifier.padding(top = 2.dp)
-                )
-            }
-            Text("LIVE", color = LiveRed, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(start = 6.dp))
-        }
-    }
+private fun ChannelGridCard(
+    channel: Channel,
+    context: Context,
+    firstRequester: FocusRequester? = null,
+    isFirst: Boolean = false
+) {
+    ChannelTile(
+        channel = channel,
+        context = context,
+        modifier = Modifier.fillMaxWidth(),
+        firstRequester = firstRequester,
+        isFirst = isFirst
+    )
 }
-
-@Composable private fun ChannelLogo(channel: Channel, modifier: Modifier = Modifier) {
-    var failed by remember(channel.id, channel.logoUrl) { mutableStateOf(false) }
+@Composable
+private fun ChannelLogo(channel: Channel, modifier: Modifier = Modifier) {
     val local = localLogoResource(channel.id)
-    Box(modifier.clip(RoundedCornerShape(9.dp)).background(Color(0xFF151E2C)), contentAlignment = Alignment.Center) {
+    Box(modifier, contentAlignment = Alignment.Center) {
         when {
-            local != null -> Image(painter = painterResource(id = local), contentDescription = channel.name, modifier = Modifier.fillMaxSize().padding(8.dp), contentScale = ContentScale.Fit)
-            !channel.logoUrl.isNullOrBlank() && !failed -> AsyncImage(model = channel.logoUrl, contentDescription = channel.name, modifier = Modifier.fillMaxSize().padding(8.dp), contentScale = ContentScale.Fit, onError = { failed = true })
+            local != null -> Image(
+                painter = painterResource(id = local),
+                contentDescription = channel.name,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Fit
+            )
+            !channel.logoUrl.isNullOrBlank() -> AsyncImage(
+                model = channel.logoUrl,
+                contentDescription = channel.name,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Fit
+            )
             else -> Text(
-                channelInitials(channel.name),
-                color = White,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.ExtraBold
+                channel.name,
+                color = Ink,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                modifier = Modifier.padding(6.dp)
             )
         }
     }
 }
-
 @Composable
 private fun SearchDialog(context: Context, onDismiss: () -> Unit) {
     var query by remember { mutableStateOf("") }
@@ -596,7 +676,7 @@ private fun FavoritesContent(context: Context) {
         if (channels.isEmpty()) {
             Text("Ainda não adicionou canais aos favoritos.", color = Muted, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp))
         } else {
-            LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 190.dp), modifier = Modifier.fillMaxSize().focusGroup(), contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { items(channels, key = { it.id }) { channel -> ChannelGridCard(channel, context) } }
+            LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 170.dp), modifier = Modifier.fillMaxSize().focusGroup(), contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { items(channels, key = { it.id }) { channel -> ChannelGridCard(channel, context) } }
         }
     }
 }
