@@ -74,7 +74,13 @@ private val LiveRed = Color(0xFFFF5C5C)
 private const val PREFS = "havila_tv_prefs"
 private const val FAVORITES_KEY = "favorite_channel_ids"
 
-private val featuredMozambiqueIds = listOf("tvm-mozambique", "tv-mana-mocambique", "reino-infantil")
+private val featuredMozambiqueIds = listOf(
+    "tvm-mozambique",
+    "tv-mana-mocambique",
+    "reino-infantil",
+    "tv-vitoria",
+    "tva-mocambique"
+)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
