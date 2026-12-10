@@ -43,9 +43,9 @@ jobs:
           data = json.loads(src.read_text(encoding="utf-8"))
           channels = data.get("channels", [])
 
-          OFFICIAL = {
+                   OFFICIAL = {
               "Notícias", "Desporto", "Religião", "Filmes",
-              "Música", "Descobrir", "Família"
+              "Música", "Descobrir", "Família", "Rádio"
           }
 
           VALID_SUBS = {
@@ -55,19 +55,20 @@ jobs:
               "Filmes": {"Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"},
               "Música": {"Música"},
               "Descobrir": {"Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"},
-              "Família": {"Família", "Crianças", "Animação", "Culinária"}
+              "Família": {"Família", "Crianças", "Animação", "Culinária"},
+              "Rádio": {"Gospel", "Notícias"}
           }
 
           problems = []
 
-          if data.get("version") != 6:
+          if data.get("version") != 7:
               problems.append(
-                  f"Expected catalog version 6; found {data.get('version')}"
+                  f"Expected catalog version 7; found {data.get('version')}"
               )
 
-          if len(channels) != 254:
+          if len(channels) != 287:
               problems.append(
-                  f"Expected 254 channels; found {len(channels)}"
+                  f"Expected 287 channels; found {len(channels)}"
               )
 
           ids = []
@@ -327,7 +328,7 @@ jobs:
                   if p.exists():
                       p.unlink()
 
-          print("Generated 7 category logos and 35 backgrounds.")
+          print("Generated 8 category logos and 35 backgrounds.")
 
       # --------------------------------------------------
       # 4. Update Kotlin resources and subcategories
@@ -376,13 +377,14 @@ jobs:
 
           # Official category subcategories.
           valid_subs = {
-              "Notícias": ["Notícias", "Negócios", "Legislativo", "Público", "Meteorologia"],
-              "Desporto": ["Desporto", "Outdoor", "Auto"],
-              "Religião": ["Religião"],
-              "Filmes": ["Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"],
-              "Música": ["Música"],
-              "Descobrir": ["Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"],
-              "Família": ["Família", "Crianças", "Animação", "Culinária"]
+              "Notícias": {"Notícias", "Negócios", "Legislativo", "Público", "Meteorologia"},
+              "Desporto": {"Desporto", "Outdoor", "Auto"},
+              "Religião": {"Religião"},
+              "Filmes": {"Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"},
+              "Música": {"Música"},
+              "Descobrir": {"Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"},
+              "Família": {"Família", "Crianças", "Animação", "Culinária"},
+              "Rádio": {"Gospel", "Notícias"}
           }
 
           text = support.read_text(encoding="utf-8")
@@ -531,7 +533,8 @@ jobs:
               "Filmes": "filmes",
               "Música": "musica",
               "Descobrir": "descobrir",
-              "Família": "familia"
+              "Família": "familia",
+              "Rádio": "musica"
           }
 
           valid_subs = {
@@ -541,18 +544,19 @@ jobs:
               "Filmes": ["Entretenimento", "Filmes", "Séries", "Comédia", "Clássicos"],
               "Música": ["Música"],
               "Descobrir": ["Educação", "Documentário", "Cultura", "Ciência", "Geral", "Interativo"],
-              "Família": ["Família", "Crianças", "Animação", "Culinária"]
+              "Família": ["Família", "Crianças", "Animação", "Culinária"],
+              "Rádio": ["Gospel", "Notícias"]
           }
 
           # Validate canonical JSON.
           channels = catalog.get("channels", [])
 
-          if catalog.get("version") != 6:
-              raise SystemExit("Canonical JSON version must be 6")
+          if catalog.get("version") != 7:
+              raise SystemExit("Canonical JSON version must be 7")
 
-          if len(channels) != 254:
+          if len(channels) != 287:
               raise SystemExit(
-                  f"Expected 254 JSON channels; found {len(channels)}"
+                  f"Expected 287 JSON channels; found {len(channels)}"
               )
 
           ids = []
@@ -586,9 +590,9 @@ jobs:
           # Validate generated Kotlin catalog entry count.
           entries = re.findall(r"(?m)^\s{8}c\(\"", s)
 
-          if len(entries) != 254:
+          if len(entries) != 287:
               raise SystemExit(
-                  f"Expected 254 Kotlin channel entries; found {len(entries)}"
+                  f"Expected 287 Kotlin channel entries; found {len(entries)}"
               )
 
           # Parse CategoryDef blocks, including multiline definitions.
@@ -688,7 +692,7 @@ jobs:
                       f"Incorrect category logo resource: {category}"
                   )
 
-              for i in range(1, 6):
+              for i in range(1, 7):
                   if f"R.drawable.{resource}_{i:02d}" not in block:
                       raise SystemExit(
                           f"Missing carousel resource in CategoryDef: "
@@ -707,7 +711,7 @@ jobs:
           # Do not look for a duplicate categoryBackgrounds function in MainActivity.
           for category, resource in required.items():
               expected = [
-                  f"{resource}_{i:02d}" for i in range(1, 6)
+                  f"{resource}_{i:02d}" for i in range(1, 7)
               ]
 
               for name in [resource] + expected:
@@ -749,7 +753,7 @@ jobs:
           for path, content in ((main, m), (support, t)):
               for old in ("gospel", "havila_kids"):
                   old_names = [old] + [
-                      f"{old}_{i:02d}" for i in range(1, 6)
+                      f"{old}_{i:02d}" for i in range(1, 7)
                   ]
 
                   for name in old_names:
@@ -791,10 +795,10 @@ jobs:
               f"{len(set(individual_logos))}"
           )
 
-          print("JSON catalog: 254 channels validated")
-          print("Kotlin catalog: 254 entries validated")
-          print("Official categories: 7")
-          print("Category logos: 7")
+          print("JSON catalog: 287 channels validated")
+          print("Kotlin catalog: 287 entries validated")
+          print("Official categories: 8")
+          print("Category logos: 8")
           print("Category backgrounds: 35")
           print("Subcategories: validated against canonical JSON")
           print("Multiline CategoryDef: supported")
