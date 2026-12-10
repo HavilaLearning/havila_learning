@@ -38,19 +38,15 @@
       "Música"
     ],
     "Descobrir": [
-      "Educação",
-      "Documentário",
-      "Cultura",
-      "Ciência",
-      "Geral",
-      "Interativo"
-    ],
-    "Família": [
-      "Família",
-      "Crianças",
-      "Animação",
-      "Culinária"
-    ],
+    "Educação",
+    "Documentário",
+    "Cultura",
+    "Ciência",
+    "Interativo"],
+   "Família": [
+    "Família",
+    "Crianças",
+    "Culinária"],
     "Rádio": [
       "Gospel",
       "Notícias"
@@ -886,8 +882,8 @@
       "logoUrl": "https://framerusercontent.com/images/41VQQ7F0fYlp1MX1N4Ixog5QnPI.png"
     },
     {
-      "id": "sem-nome-verificar",
-      "name": "(sem nome) — verificar",
+      "id": "ACNN",
+      "name": "ACNN",
       "category": "Religião",
       "subcategory": "Religião",
       "country": "",
@@ -1824,8 +1820,8 @@
     {
       "id": "tv-zimbo",
       "name": "TV Zimbo",
-      "category": "Descobrir",
-      "subcategory": "Geral",
+      "category": "Notícias",
+      "subcategory": "Notícias",
       "country": "AO",
       "streamUrl": "https://sgn-cdn-video.vods2africa.com/Tv-Zimbo/index.fmp4.m3u8",
       "logoUrl": "https://i.imgur.com/SFD8CBh.png"
@@ -2063,24 +2059,6 @@
       "country": "US",
       "streamUrl": "https://jmp2.uk/plu-5f997e44949bc70007a6941e.m3u8",
       "logoUrl": "https://i.imgur.com/nrvPPrW.png"
-    },
-    {
-      "id": "naruto-brazil",
-      "name": "Naruto Brazil",
-      "category": "Família",
-      "subcategory": "Animação",
-      "country": "US",
-      "streamUrl": "https://jmp2.uk/plu-5f6df5a173d7340007c559f7.m3u8",
-      "logoUrl": "https://i.imgur.com/M8X3Kvc.png"
-    },
-    {
-      "id": "pluto-tv-anime-br",
-      "name": "Pluto TV Anime BR",
-      "category": "Família",
-      "subcategory": "Animação",
-      "country": "US",
-      "streamUrl": "https://jmp2.uk/plu-5f12136385bccc00070142ed.m3u8",
-      "logoUrl": "https://images.pluto.tv/channels/5f12136385bccc00070142ed/colorLogoPNG_1777595293242.png"
     },
     {
       "id": "america-s-test-kitchen",
