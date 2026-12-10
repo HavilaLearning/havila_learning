@@ -549,14 +549,23 @@ private fun CategoryContent(context: Context, menuRequester: FocusRequester, ini
 @Composable
 private fun CategoryCard(category: CategoryDefinition, selected: Boolean, onSelect: () -> Unit, menuRequester: FocusRequester) {
     var focused by remember { mutableStateOf(false) }
-    val sections = category.subcategories.size
     val highlighted = selected || focused
-    Column(
+    val backgrounds = remember(category.name) { categoryBackgrounds(category) }
+    var backgroundIndex by remember(category.name) { mutableIntStateOf(0) }
+
+    LaunchedEffect(category.name, backgrounds) {
+        while (backgrounds.size > 1) {
+            kotlinx.coroutines.delay(4_000)
+            backgroundIndex = (backgroundIndex + 1) % backgrounds.size
+        }
+    }
+
+    Box(
         Modifier
-            .width(250.dp)
-            .height(84.dp)
+            .width(280.dp)
+            .height(96.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(if (highlighted) Brush.horizontalGradient(listOf(GoldStart, GoldEnd)) else Brush.linearGradient(listOf(CardColor, CardColor)))
+            .background(CardColor)
             .border(
                 width = if (focused) 3.dp else 1.dp,
                 color = if (focused) White else if (selected) GoldStart else CardBorder,
@@ -565,19 +574,49 @@ private fun CategoryCard(category: CategoryDefinition, selected: Boolean, onSele
             .onFocusChanged { focused = it.isFocused }
             .tvAction(onSelect)
             .focusProperties { left = menuRequester }
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.Center
     ) {
-        Text(category.name, color = if (highlighted) Ink else White, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-        Text(
-            if (sections == 1) "1 secção" else "$sections secções",
-            color = if (highlighted) Ink.copy(alpha = .75f) else Muted,
-            fontSize = 12.sp,
-            modifier = Modifier.padding(top = 3.dp)
+        if (backgrounds.isNotEmpty()) {
+            Crossfade(targetState = backgrounds[backgroundIndex], animationSpec = tween(900), label = "category-card-carousel") { res ->
+                Image(
+                    painter = painterResource(id = res),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+        }
+
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.horizontalGradient(
+                        if (highlighted) listOf(GoldStart.copy(alpha = .9f), GoldEnd.copy(alpha = .7f))
+                        else listOf(Color.Black.copy(alpha = .8f), Color.Black.copy(alpha = .35f))
+                    )
+                )
         )
+
+        Row(
+            Modifier.fillMaxSize().padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Image(
+                painter = painterResource(id = category.logoRes),
+                contentDescription = null,
+                modifier = Modifier.size(width = 64.dp, height = 40.dp)
+            )
+            Spacer(Modifier.width(12.dp))
+            Text(
+                category.name,
+                color = if (highlighted) Ink else White,
+                fontSize = 19.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1
+            )
+        }
     }
 }
-
 @Composable
 private fun SubcategoryChip(name: String, selected: Boolean, onSelect: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
