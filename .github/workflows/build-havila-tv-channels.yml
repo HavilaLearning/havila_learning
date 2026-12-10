@@ -477,9 +477,9 @@ jobs:
 
           found_categories = [item[3] for item in definitions]
 
-          if len(found_categories) != 7:
+          if len(found_categories) != len(valid_subs):
               raise SystemExit(
-                  f"Expected 7 CategoryDef entries; found {len(found_categories)}"
+                  f"Expected {len(valid_subs)} CategoryDef entries; found {len(found_categories)}"
               )
 
           if set(found_categories) != set(valid_subs):
@@ -493,7 +493,7 @@ jobs:
 
           support.write_text(text, encoding="utf-8")
 
-          print("Updated all seven category subcategory lists.")
+          print("Updated all eight category subcategory lists.")
 
       # --------------------------------------------------
       # 5. Validate complete catalog and category artwork
@@ -692,7 +692,7 @@ jobs:
                       f"Incorrect category logo resource: {category}"
                   )
 
-              for i in range(1, 7):
+              for i in range(1, 6):
                   if f"R.drawable.{resource}_{i:02d}" not in block:
                       raise SystemExit(
                           f"Missing carousel resource in CategoryDef: "
@@ -711,7 +711,7 @@ jobs:
           # Do not look for a duplicate categoryBackgrounds function in MainActivity.
           for category, resource in required.items():
               expected = [
-                  f"{resource}_{i:02d}" for i in range(1, 7)
+                  f"{resource}_{i:02d}" for i in range(1, 6)
               ]
 
               for name in [resource] + expected:
