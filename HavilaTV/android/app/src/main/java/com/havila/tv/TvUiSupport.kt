@@ -59,8 +59,7 @@ val categoryDefinitions = listOf(
 
     CategoryDef("Família", listOf("Família", "Crianças", "Animação", "Culinária"), "👨‍👩‍👧", R.drawable.familia, listOf(R.drawable.familia_01, R.drawable.familia_02, R.drawable.familia_03, R.drawable.familia_04, R.drawable.familia_05)),
 
-CategoryDef(
-    "Rádio",
+CategoryDef("Rádio",
     listOf("Gospel", "Notícias"),
     "📻",
     R.drawable.musica,
