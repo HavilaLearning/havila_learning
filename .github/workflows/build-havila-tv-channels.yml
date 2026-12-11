@@ -222,7 +222,11 @@ jobs:
               "familia": (
                   "#6B5630",
                   "M80,18c-7,0-12,5-12,12s5,12 12,12 12,-5 12,-12-5,-12-12,-12z M54,31c-6,0-10,4-10,10s4,10 10,10 10,-4 10,-10-4,-10-10,-10z M106,31c-6,0-10,4-10,10s4,10 10,10 10,-4 10,-10-4,-10-10,-10z M58,82V66c0,-12 9,-20 22,-20s22,8 22,20v16z M34,82V70c0,-9 7,-16 16,-16 6,0 11,3 14,8v20z M96,62c3,-5 8,-8 14,-8 9,0 16,7 16,16v12z"
-              )
+              ),
+              "radio": (
+                  "#1A1A24",
+                  "M30,40h100v30H30z M50,30h60v8H50z M60,70a10,10 0 1,0 20,0a10,10 0 1,0 -20,0z"
+              ),
           }
 
           palettes = {
@@ -232,7 +236,8 @@ jobs:
               "filmes": ["#241014","#4A2027","#8A3E49","#34191F","#6E303A"],
               "musica": ["#0A2830","#1A4B56","#2E7180","#123C47","#3A7F8B"],
               "descobrir": ["#102A3A","#1D4B63","#3A6C8A","#24465B","#5689A3"],
-              "familia": ["#251D11","#49391F","#6B5630","#3A2E19","#806A3D"]
+              "familia": ["#251D11","#49391F","#6B5630","#3A2E19","#806A3D"],
+              "radio": ["#1A1A24","#2A2A38","#3A3A4E","#262633","#33334A"]
           }
 
           # Generate the new category logos first.
@@ -314,7 +319,22 @@ jobs:
                   (d / f"{cat}_{i:02d}.xml").write_text(
                       content, encoding="utf-8"
                   )
-
+          # Uma fotografia por categoria: os 5 slots apontam para a mesma foto.
+          for cat in palettes:
+              photo = next(
+                  (d / f"foto_{cat}_01{ext}" for ext in (".jpg", ".jpeg", ".png", ".webp")
+                   if (d / f"foto_{cat}_01{ext}").is_file()),
+                  None
+              )
+              if photo:
+                  for i in range(1, 6):
+                      (d / f"{cat}_{i:02d}.xml").write_text(
+                          '<?xml version="1.0" encoding="utf-8"?>\n'
+                          '<bitmap xmlns:android="http://schemas.android.com/apk/res/android"\n'
+                          f'    android:src="@drawable/{photo.stem}"\n'
+                          '    android:gravity="fill" />\n',
+                          encoding="utf-8"
+                      )
           # Remove only the exact obsolete category resources.
           # Individual channel logos are preserved.
           for old in ("gospel", "havila_kids"):
@@ -532,7 +552,7 @@ jobs:
               "Música": "musica",
               "Descobrir": "descobrir",
               "Família": "familia",
-              "Rádio": "musica"
+              "Rádio": "radio"
           }
 
           valid_subs = {
@@ -550,7 +570,7 @@ jobs:
           channels = catalog.get("channels", [])
 
           if catalog.get("version") != 8:
-              raise SystemExit("Canonical JSON version must be 7")
+              raise SystemExit("Canonical JSON version must be 8")
 
           if len(channels) != 285:
               raise SystemExit(
