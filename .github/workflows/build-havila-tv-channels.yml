@@ -754,12 +754,9 @@ jobs:
 
           category_content = m[cs:ss]
 
-          if (
-              "Crossfade(targetState = backgrounds[backgroundIndex]" 
-              not in category_content
-          ):
+          if "backgrounds.firstOrNull()" not in category_content:
               raise SystemExit(
-                  "Category background carousel not found in CategoryContent"
+                  "Category background not found in CategoryContent"
               )
 
           if "Hero(" in category_content:
