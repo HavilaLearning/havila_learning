@@ -62,8 +62,8 @@ val categoryDefinitions = listOf(
 CategoryDef("Rádio",
     listOf("Gospel", "Notícias"),
     "📻",
-    R.drawable.musica,
-    listOf(R.drawable.musica_01, R.drawable.musica_02, R.drawable.musica_03, R.drawable.musica_04, R.drawable.musica_05)
+    R.drawable.radio,
+    listOf(R.drawable.radio_01, R.drawable.radio_02, R.drawable.radio_03, R.drawable.radio_04, R.drawable.radio_05)
 ))
 
 
