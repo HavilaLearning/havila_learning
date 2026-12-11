@@ -4,10 +4,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
-
 /** Resolves direct HTTP/HTTPS streams or public M3U playlist entries. */
-object PlaylistResolver {
-    suspend fun resolve(channel: Channel): String? = withContext(Dispatchers.IO) {
+object PlaylistResolver {    
+        private val resolvedCache = java.util.concurrent.ConcurrentHashMap<String, String>()
+        suspend fun resolve(channel: Channel): String? = withContext(Dispatchers.IO) {
+        resolvedCache[channel.id]?.let { return@withContext it }
         channel.streamUrl?.trim()?.takeIf(::isDirectMediaUrl)?.let { return@withContext it }
         val names = (listOf(channel.name) + channel.aliases)
             .flatMap { listOf(it, it.substringBefore(" - "), it.substringBefore(" | ")) }
@@ -15,7 +16,11 @@ object PlaylistResolver {
         for (playlistUrl in channel.playlistUrls) {
             val text = download(playlistUrl) ?: continue
             val resolved = parseM3u(text, names)
-            if (resolved != null && isDirectMediaUrl(resolved)) return@withContext resolved.trim()
+            if (resolved != null && isDirectMediaUrl(resolved)) {
+                val url = resolved.trim()
+                resolvedCache[channel.id] = url
+                return@withContext url
+            }
         }
         null
     }
