@@ -1,0 +1,101 @@
+name: Havila TV - Android TV Launch Diagnostic
+
+on:
+  push:
+    branches:
+      - diagnostic/havila-tv-launch-test
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  launch-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout diagnostic branch
+        uses: actions/checkout@v4
+        with:
+          ref: diagnostic/havila-tv-launch-test
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Gradle 8.13
+        run: |
+          curl -fsSL https://services.gradle.org/distributions/gradle-8.13-bin.zip -o /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          echo "/tmp/gradle-8.13/bin" >> "$GITHUB_PATH"
+
+      - name: Build debug APK
+        working-directory: HavilaTV/android
+        run: gradle --no-daemon assembleDebug --stacktrace
+
+      - name: Install Android TV emulator image
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platform-tools" \
+            "platforms;android-35" \
+            "system-images;android-35;google_atv;x86_64"
+
+      - name: Create and boot Android TV emulator
+        run: |
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
+            --force --name HavilaTV_Test --package "system-images;android-35;google_atv;x86_64" \
+            --device "tv_1080p"
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          nohup "$ANDROID_HOME/emulator/emulator" -avd HavilaTV_Test \
+            -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect \
+            -camera-back none -camera-front none > /tmp/havila-tv-emulator.log 2>&1 &
+          adb wait-for-device
+          for i in $(seq 1 90); do
+            state=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            if [ "$state" = "1" ]; then break; fi
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+
+      - name: Install and launch Havila TV
+        working-directory: HavilaTV/android
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          adb install -r "$APK"
+          adb shell pm list packages | grep -F "com.havila.tv"
+          adb logcat -c
+          adb shell am start -W -n com.havila.tv/.MainActivity
+          sleep 20
+          adb shell dumpsys activity activities > /tmp/havila-tv-activities.txt
+          adb shell pidof com.havila.tv
+          adb shell dumpsys window windows | grep -E "mCurrentFocus|mFocusedApp" || true
+          if ! adb shell pidof com.havila.tv >/dev/null; then
+            adb logcat -d -v threadtime > /tmp/havila-tv-logcat.txt
+            echo "Havila TV process is not running after launch."
+            exit 1
+          fi
+          adb logcat -d -v threadtime | grep -E "FATAL EXCEPTION|AndroidRuntime|HavilaTV|Process com.havila.tv" > /tmp/havila-tv-crash-summary.txt || true
+          if grep -q "FATAL EXCEPTION" /tmp/havila-tv-crash-summary.txt; then
+            cat /tmp/havila-tv-crash-summary.txt
+            exit 1
+          fi
+
+      - name: Upload launch diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: havila-tv-launch-diagnostics
+          path: |
+            /tmp/havila-tv-emulator.log
+            /tmp/havila-tv-activities.txt
+            /tmp/havila-tv-logcat.txt
+            /tmp/havila-tv-crash-summary.txt
+          if-no-files-found: ignore
+          retention-days: 14
