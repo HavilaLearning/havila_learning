@@ -37,16 +37,16 @@ jobs:
 
       - name: Install Android TV emulator image
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             "platform-tools" \
             "platforms;android-35" \
-            "system-images;android-35;google_atv;x86_64"
+            "system-images;android-35;google_apis;x86_64"
 
       - name: Create and boot Android TV emulator
         run: |
           echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
-            --force --name HavilaTV_Test --package "system-images;android-35;google_atv;x86_64" \
+            --force --name HavilaTV_Test --package "system-images;android-35;google_apis;x86_64" \
             --device "tv_1080p"
           "$ANDROID_HOME/emulator/emulator" -list-avds
           nohup "$ANDROID_HOME/emulator/emulator" -avd HavilaTV_Test \
