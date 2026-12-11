@@ -550,15 +550,7 @@ private fun CategoryContent(context: Context, menuRequester: FocusRequester, ini
 private fun CategoryCard(category: CategoryDefinition, selected: Boolean, onSelect: () -> Unit, menuRequester: FocusRequester) {
     var focused by remember { mutableStateOf(false) }
     val highlighted = selected || focused
-    val backgrounds = remember(category.name) { categoryBackgrounds(category) }
-    var backgroundIndex by remember(category.name) { mutableIntStateOf(0) }
-
-    LaunchedEffect(category.name, backgrounds) {
-        while (backgrounds.size > 1) {
-            kotlinx.coroutines.delay(4_000)
-            backgroundIndex = (backgroundIndex + 1) % backgrounds.size
-        }
-    }
+    val photo = remember(category.name) { categoryBackgrounds(category).firstOrNull() }
 
     Box(
         Modifier
@@ -575,46 +567,29 @@ private fun CategoryCard(category: CategoryDefinition, selected: Boolean, onSele
             .tvAction(onSelect)
             .focusProperties { left = menuRequester }
     ) {
-        if (backgrounds.isNotEmpty()) {
-            Crossfade(targetState = backgrounds[backgroundIndex], animationSpec = tween(900), label = "category-card-carousel") { res ->
-                Image(
-                    painter = painterResource(id = res),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
+        photo?.let {
+            Image(
+                painter = painterResource(id = it),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
         }
-
         Box(
             Modifier
                 .fillMaxSize()
-                .background(
-                    Brush.horizontalGradient(
-                        if (highlighted) listOf(GoldStart.copy(alpha = .9f), GoldEnd.copy(alpha = .7f))
-                        else listOf(Color.Black.copy(alpha = .8f), Color.Black.copy(alpha = .35f))
-                    )
-                )
+                .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = .75f))))
         )
-
-        Row(
-            Modifier.fillMaxSize().padding(horizontal = 14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Image(
-                painter = painterResource(id = category.logoRes),
-                contentDescription = null,
-                modifier = Modifier.size(width = 64.dp, height = 40.dp)
-            )
-            Spacer(Modifier.width(12.dp))
-            Text(
-                category.name,
-                color = if (highlighted) Ink else White,
-                fontSize = 19.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1
-            )
-        }
+        Text(
+            category.name,
+            color = if (highlighted) FocusGold else White,
+            fontSize = 19.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(horizontal = 14.dp, vertical = 10.dp)
+        )
     }
 }
 @Composable
