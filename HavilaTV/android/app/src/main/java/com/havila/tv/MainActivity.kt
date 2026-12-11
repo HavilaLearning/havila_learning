@@ -179,13 +179,12 @@ private fun ChannelTile(
             }
             .shadow(if (focused) 16.dp else 0.dp, shape, clip = false)
             .clip(shape)
-            .background(Color.White)
+            .background(Color(0xFF0B1220))
             .border(if (focused) 3.dp else 0.dp, if (focused) FocusGold else Color.Transparent, shape)
             .onFocusChanged { focused = it.isFocused }
             .then(if (focusLeftTo != null) Modifier.focusProperties { left = focusLeftTo } else Modifier)
             .then(if (isFirst && firstRequester != null) Modifier.focusRequester(firstRequester) else Modifier)
             .tvAction { if (hasPlayableSource(channel)) openChannel(context, channel) }
-            .padding(8.dp)
     ) {
         ChannelLogo(channel, Modifier.fillMaxSize())
 
@@ -398,7 +397,7 @@ private fun ChannelContent(context: Context, menuRequester: FocusRequester) {
     LaunchedEffect(channels) { awaitFrame(); awaitFrame(); runCatching { if (channels.isNotEmpty()) firstChannelRequester.requestFocus() } }
     Column(Modifier.fillMaxSize().padding(start = 20.dp, top = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) { SectionTitle("TODOS OS CANAIS"); Spacer(Modifier.width(10.dp)); Text("${channels.size} canais", color = Muted, fontSize = 12.sp) }
-        LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 170.dp), modifier = Modifier.fillMaxSize().focusGroup(), contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { items(channels, key = { it.id }) { channel -> ChannelGridCard(channel, context, firstChannelRequester, channel.id == channels.firstOrNull()?.id) } }
+        LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 140.dp), modifier = Modifier.fillMaxSize().focusGroup(), contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { items(channels, key = { it.id }) { channel -> ChannelGridCard(channel, context, firstChannelRequester, channel.id == channels.firstOrNull()?.id) } }
     }
 }
 @Composable
@@ -529,7 +528,7 @@ private fun CategoryContent(context: Context, menuRequester: FocusRequester, ini
             }
         } else {
             LazyVerticalGrid(
-                columns = GridCells.Adaptive(minSize = 170.dp),
+                columns = GridCells.Adaptive(minSize = 140.dp),
                 modifier = Modifier.fillMaxWidth().weight(1f).focusGroup(),
                 contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -635,26 +634,40 @@ private fun ChannelGridCard(
     )
 }
 @Composable
-private fun ChannelLogo(
-    channel: Channel,
-    modifier: Modifier = Modifier,
-    scale: ContentScale = ContentScale.Crop
-) {
+private fun ChannelLogo(channel: Channel, modifier: Modifier = Modifier) {
     val local = localLogoResource(channel.id)
     Box(modifier, contentAlignment = Alignment.Center) {
         when {
-            local != null -> Image(
-                painter = painterResource(id = local),
-                contentDescription = channel.name,
-                modifier = Modifier.fillMaxSize(),
-                contentScale = scale
-            )
-            !channel.logoUrl.isNullOrBlank() -> AsyncImage(
-                model = channel.logoUrl,
-                contentDescription = channel.name,
-                modifier = Modifier.fillMaxSize(),
-                contentScale = scale
-            )
+            local != null -> {
+                Image(
+                    painter = painterResource(id = local),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
+                    alpha = .35f
+                )
+                Image(
+                    painter = painterResource(id = local),
+                    contentDescription = channel.name,
+                    modifier = Modifier.fillMaxSize().padding(6.dp),
+                    contentScale = ContentScale.Fit
+                )
+            }
+            !channel.logoUrl.isNullOrBlank() -> {
+                AsyncImage(
+                    model = channel.logoUrl,
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop,
+                    alpha = .35f
+                )
+                AsyncImage(
+                    model = channel.logoUrl,
+                    contentDescription = channel.name,
+                    modifier = Modifier.fillMaxSize().padding(6.dp),
+                    contentScale = ContentScale.Fit
+                )
+            }
             else -> Text(
                 channel.name,
                 color = Ink,
@@ -678,7 +691,7 @@ private fun SearchDialog(context: Context, onDismiss: () -> Unit) {
         Column(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {
             OutlinedTextField(value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Nome do canal") }, leadingIcon = { Icon(Icons.Default.Search, null) })
             Spacer(Modifier.height(10.dp)); Text("${results.size} resultados", color = Muted, fontSize = 11.sp); Spacer(Modifier.height(6.dp))
-            LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 180.dp), modifier = Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { items(results, key = { it.id }) { channel -> SearchResultCard(channel) { openChannel(context, channel); onDismiss() } } }
+            LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 150.dp), modifier = Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { items(results, key = { it.id }) { channel -> SearchResultCard(channel) { openChannel(context, channel); onDismiss() } } }
         }
     }, confirmButton = { TextButton(onClick = onDismiss) { Text("Fechar") } })
 }
@@ -700,7 +713,7 @@ private fun FavoritesContent(context: Context) {
         if (channels.isEmpty()) {
             Text("Ainda não adicionou canais aos favoritos.", color = Muted, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp))
         } else {
-            LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 170.dp), modifier = Modifier.fillMaxSize().focusGroup(), contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { items(channels, key = { it.id }) { channel -> ChannelGridCard(channel, context) } }
+            LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 140.dp), modifier = Modifier.fillMaxSize().focusGroup(), contentPadding = PaddingValues(top = 2.dp, bottom = 20.dp, end = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { items(channels, key = { it.id }) { channel -> ChannelGridCard(channel, context) } }
         }
     }
 }
