@@ -660,7 +660,11 @@ private fun ChannelGridCard(
     )
 }
 @Composable
-private fun ChannelLogo(channel: Channel, modifier: Modifier = Modifier) {
+private fun ChannelLogo(
+    channel: Channel,
+    modifier: Modifier = Modifier,
+    scale: ContentScale = ContentScale.Crop
+) {
     val local = localLogoResource(channel.id)
     Box(modifier, contentAlignment = Alignment.Center) {
         when {
@@ -668,13 +672,13 @@ private fun ChannelLogo(channel: Channel, modifier: Modifier = Modifier) {
                 painter = painterResource(id = local),
                 contentDescription = channel.name,
                 modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Fit
+                contentScale = scale
             )
             !channel.logoUrl.isNullOrBlank() -> AsyncImage(
                 model = channel.logoUrl,
                 contentDescription = channel.name,
                 modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Fit
+                contentScale = scale
             )
             else -> Text(
                 channel.name,
