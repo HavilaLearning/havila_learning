@@ -4,6 +4,10 @@ import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
+import androidx.media3.datasource.DataSource
+import androidx.media3.datasource.okhttp.OkHttpDataSource
+import okhttp3.OkHttpClient
+import java.util.concurrent.TimeUnit
 import android.os.Bundle
 import android.view.Gravity
 import android.view.KeyEvent
@@ -49,6 +53,10 @@ class PlayerActivity : ComponentActivity() {
     private var currentStreamUrl: String? = null
     private var hasStartedOnce = false
     private var activityStarted = false
+    private val okHttpClient = OkHttpClient.Builder()
+        .connectTimeout(6, TimeUnit.SECONDS)
+        .readTimeout(15, TimeUnit.SECONDS)
+        .build()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -134,9 +142,7 @@ class PlayerActivity : ComponentActivity() {
             playbackFailed = false
             changingChannel = false
             releasePlayerOnly()
-            val dataSourceFactory = DefaultHttpDataSource.Factory()
-                .setConnectTimeoutMs(12_000)
-                .setReadTimeoutMs(20_000)
+            val dataSourceFactory = OkHttpDataSource.Factory(okHttpClient)
                 .setUserAgent("HavilaTV/1.0 AndroidTV")
             val uri = Uri.parse(safeUrl)
             val mediaItem = MediaItem.Builder().setUri(uri).apply {
@@ -146,16 +152,15 @@ class PlayerActivity : ComponentActivity() {
                 }
             }.build()
             val loadControl = DefaultLoadControl.Builder()
-                .setBufferDurationsMs(
-                    15_000,
-                    60_000,
-                    2_500,
-                    5_000
-                )
+                .setBufferDurationsMs(5_000, 20_000, 1_000, 2_000)
                 .setPrioritizeTimeOverSizeThresholds(true)
                 .build()
             val newPlayer = ExoPlayer.Builder(this)
                 .setLoadControl(loadControl)
+                .build()            
+                 newPlayer.trackSelectionParameters = newPlayer.trackSelectionParameters
+                .buildUpon()
+                .setMaxVideoSize(1280, 720)
                 .build()
             val listener = object : Player.Listener {
                 override fun onPlaybackStateChanged(playbackState: Int) {
@@ -206,7 +211,7 @@ class PlayerActivity : ComponentActivity() {
         }
     }
 
-    private fun createMediaSource(item: MediaItem, factory: DefaultHttpDataSource.Factory): MediaSource {
+    private fun createMediaSource(item: MediaItem, factory: DataSource.Factory): MediaSource {
         return when (item.localConfiguration?.mimeType) {
             MimeTypes.APPLICATION_M3U8 -> HlsMediaSource.Factory(factory).createMediaSource(item)
             MimeTypes.APPLICATION_MPD -> DashMediaSource.Factory(factory).createMediaSource(item)
