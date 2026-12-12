@@ -32,6 +32,7 @@ jobs:
           echo "/tmp/gradle-8.13/bin" >> "$GITHUB_PATH"
 
       - name: Build debug APK
+        timeout-minutes: 4
         working-directory: HavilaTV/android
         run: gradle --no-daemon assembleDebug --stacktrace
 
@@ -51,10 +52,15 @@ jobs:
       - name: Create and boot Android TV emulator
         timeout-minutes: 4
         run: |
-          set -o pipefail
+          set -euo pipefail
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
             --force --name HavilaTV_Test --package "system-images;android-35;google_apis;x86_64" \
-            --device "tv_1080p"
+            --device "tv_1080p" --path "$ANDROID_AVD_HOME/HavilaTV_Test.avd"
+          test -f "$ANDROID_AVD_HOME/HavilaTV_Test.ini"
+          cat "$ANDROID_AVD_HOME/HavilaTV_Test.ini"
           "$ANDROID_HOME/emulator/emulator" -list-avds
           nohup "$ANDROID_HOME/emulator/emulator" -avd HavilaTV_Test \
             -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data \
