@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - fix-havila-tv-channels
+      - fix-havila-tv-image-loading
   workflow_dispatch:
 
 permissions:
@@ -21,7 +22,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: fix-havila-tv-channels
+          ref: fix-havila-tv-image-loading
           fetch-depth: 1
 
       # --------------------------------------------------
