@@ -880,7 +880,7 @@ jobs:
             echo "No source or artwork changes to commit."
           else
             git commit -m "Update Havila TV category resources and catalog"
-            git push origin HEAD:fix-havila-tv-channels
+            git push origin HEAD:fix-havila-tv-image-loading
           fi
 
       # --------------------------------------------------
