@@ -179,8 +179,7 @@ private fun ChannelTile(
             }
             .shadow(if (focused) 16.dp else 0.dp, shape, clip = false)
             .clip(shape)
-            .background(Color(0xFF0B1220))
-            .border(if (focused) 3.dp else 0.dp, if (focused) FocusGold else Color.Transparent, shape)
+            .border(if (focused) 3.dp else 0.dp, if (focused) FocusGold else Color.Transparent,shape)
             .onFocusChanged { focused = it.isFocused }
             .then(if (focusLeftTo != null) Modifier.focusProperties { left = focusLeftTo } else Modifier)
             .then(if (isFirst && firstRequester != null) Modifier.focusRequester(firstRequester) else Modifier)
