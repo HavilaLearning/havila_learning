@@ -339,7 +339,7 @@ private fun Hero(modifier: Modifier = Modifier, horizontalPadding: Dp) {
     LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(4_000); currentIndex = (currentIndex + 1) % heroSlides.size } }
     val slide = heroSlides[currentIndex]
     Box(modifier.clip(RoundedCornerShape(0.dp, 0.dp, 14.dp, 14.dp))) {
-        Crossfade(targetState = slide, animationSpec = tween(900), label = "hero-background") { activeSlide -> Image(painter = painterResource(id = activeSlide.imageRes), contentDescription = activeSlide.title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+        Crossfade(targetState = slide, animationSpec = tween(900), label = "hero-background") { activeSlide -> AsyncImage(model = activeSlide.imageRes, contentDescription = activeSlide.title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
         Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Bg.copy(alpha = .98f), Bg.copy(alpha = .78f), Bg.copy(alpha = .30f), Color.Transparent))))
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent, Bg.copy(alpha = .48f)))))
         HeroCaption(slide.title, Modifier.align(Alignment.BottomStart).padding(start = horizontalPadding, bottom = 14.dp))
@@ -408,7 +408,7 @@ private fun ScreenBackground(
 ) {
     Box(modifier.fillMaxSize()) {
         Crossfade(targetState = imageRes, animationSpec = tween(900), label = "screen-background") { res ->
-            Image(painter = painterResource(id = res), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            AsyncImage(model = res, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
         Box(
             Modifier.fillMaxSize().background(
@@ -437,7 +437,7 @@ private fun CategoryContent(context: Context, menuRequester: FocusRequester, ini
 
     Box(Modifier.fillMaxSize()) {
         backgrounds.firstOrNull()?.let { backgroundRes ->
-            Image(painter = painterResource(id = backgroundRes), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            AsyncImage(model = backgroundRes, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(NavyTop.copy(alpha = .88f), NavyBottom.copy(alpha = .96f)))))
         Column(
@@ -548,7 +548,7 @@ private fun CategoryCard(category: CategoryDefinition, selected: Boolean, onSele
             .focusProperties { left = menuRequester }
     ) {
         photo?.let {
-            Image(painter = painterResource(id = it), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            AsyncImage(model = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
         Box(
             Modifier
