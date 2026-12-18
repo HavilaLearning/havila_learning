@@ -614,36 +614,18 @@ private fun ChannelLogo(channel: Channel, modifier: Modifier = Modifier) {
     val local = localLogoResource(channel.id)
     Box(modifier, contentAlignment = Alignment.Center) {
         when {
-            local != null -> {
-                Image(
-                    painter = painterResource(id = local),
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop,
-                    alpha = .35f
-                )
-                Image(
-                    painter = painterResource(id = local),
-                    contentDescription = channel.name,
-                    modifier = Modifier.fillMaxSize().padding(6.dp),
-                    contentScale = ContentScale.Fit
-                )
-            }
-            !channel.logoUrl.isNullOrBlank() -> {
-                AsyncImage(
-                    model = channel.logoUrl,
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop,
-                    alpha = .35f
-                )
-                AsyncImage(
-                    model = channel.logoUrl,
-                    contentDescription = channel.name,
-                    modifier = Modifier.fillMaxSize().padding(6.dp),
-                    contentScale = ContentScale.Fit
-                )
-            }
+            local != null -> Image(
+                painter = painterResource(id = local),
+                contentDescription = channel.name,
+                modifier = Modifier.fillMaxSize().padding(6.dp),
+                contentScale = ContentScale.Fit
+            )
+            !channel.logoUrl.isNullOrBlank() -> AsyncImage(
+                model = channel.logoUrl,
+                contentDescription = channel.name,
+                modifier = Modifier.fillMaxSize().padding(6.dp),
+                contentScale = ContentScale.Fit
+            )
             else -> Text(
                 channel.name,
                 color = Ink,
